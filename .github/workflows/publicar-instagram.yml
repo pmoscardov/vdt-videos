@@ -1,0 +1,40 @@
+# Reloj del publicador propio de Instagram (VDT). Va en .github/workflows/ del repo vdt-videos.
+# Cada 10 minutos mira docs/cola-c5367a3bba/cola.json (la misma cola que enseña el panel) y publica lo que toque.
+# No publica nada mientras publicador/config.json tenga "activo": false o falten los secretos.
+name: Publicar Instagram
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicador-instagram
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            publicador
+            docs
+      - name: Publicar lo que toque
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_ID: ${{ secrets.IG_ID }}
+        run: python3 publicador/publicar.py --cola docs/cola-c5367a3bba/cola.json
+      - name: Guardar el estado de la cola
+        run: |
+          if git diff --quiet -- docs/cola-c5367a3bba/cola.json; then exit 0; fi
+          git config user.name "publicador-vdt"
+          git config user.email "publicador-vdt@users.noreply.github.com"
+          git add docs/cola-c5367a3bba/cola.json
+          git commit -m "publicador: estado de la cola"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

@@ -1,0 +1,6 @@
+{
+  "activo": false,
+  "nota": "Mientras activo=false el publicador NO publica nada (modo prueba). Se pone a true solo con el OK de Pablo, después de la primera prueba real.",
+  "cuenta": "lavueltadeltraje",
+  "trial_por_defecto": "auto"
+}
