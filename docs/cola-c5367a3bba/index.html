@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VDT · Cola de Instagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--a:#223668;--b:#101c40;--marino:#0c1634;--rojo:#E8403C;--gris:#aab6cd;--linea:rgba(255,255,255,.12);--ok:#4fd08a}
+*{box-sizing:border-box}
+html{background:var(--b)}
+body{margin:0;min-height:100vh;color:#fff;font-family:Inter,system-ui,sans-serif;
+  background:radial-gradient(ellipse 90% 40% at 50% -5%,rgba(90,120,190,.35),transparent 70%),linear-gradient(var(--a),var(--b)) fixed}
+.ancho{max-width:1100px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:rgba(16,28,64,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.logo small{display:block;font-family:"Playfair Display",serif;font-style:italic;color:var(--gris);font-size:14px;line-height:1}
+.logo b{font-family:Anton,sans-serif;font-weight:400;color:var(--rojo);font-size:28px;line-height:1;letter-spacing:.5px}
+.etq{font-family:Anton,sans-serif;background:var(--rojo);padding:5px 10px;font-size:15px;letter-spacing:.5px;box-shadow:4px 4px 0 -1px var(--b),4px 4px 0 1px #fff;white-space:nowrap}
+.dias{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.dias::-webkit-scrollbar{display:none}
+.dia{flex:0 0 auto;min-width:64px;border:1px solid var(--linea);background:var(--marino);color:#fff;border-radius:12px;padding:7px 10px;text-align:center;cursor:pointer;font:inherit}
+.dia .n{font-family:Anton,sans-serif;font-size:22px;line-height:1.1}
+.dia .s{font-size:11px;color:var(--gris);text-transform:uppercase;letter-spacing:.6px}
+.dia .c{font-size:11px;font-weight:800;margin-top:2px}
+.dia[aria-pressed=true]{background:#fff;color:var(--b);border-color:#fff}
+.dia[aria-pressed=true] .s{color:#4a5a80}
+.dia.hoy .s::after{content:" · hoy"}
+main{padding:16px 0 60px}
+.resumen{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.dato{background:var(--marino);border:1px solid var(--linea);border-radius:12px;padding:10px 12px}
+.dato .v{font-family:Anton,sans-serif;font-size:30px;line-height:1}
+.dato .v em{font-style:normal;color:var(--gris);font-size:18px}
+.dato .t{font-size:11px;color:var(--gris);text-transform:uppercase;letter-spacing:.6px;margin-top:4px}
+.avisos{margin:0 0 14px;padding:0;list-style:none}
+.avisos li{background:rgba(232,64,60,.14);border:1px solid rgba(232,64,60,.5);border-radius:10px;padding:8px 12px;font-size:14px;margin-bottom:6px}
+h2{font-family:Anton,sans-serif;font-weight:400;font-size:18px;letter-spacing:.6px;margin:20px 0 8px;display:flex;align-items:baseline;gap:8px}
+h2 span{font-family:Inter,sans-serif;font-size:12px;color:var(--gris);letter-spacing:0}
+.item{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;color:#fff;font:inherit;
+  background:var(--marino);border:1px solid var(--linea);border-left:4px solid var(--gris);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.item:hover{border-color:rgba(255,255,255,.35)}
+.item .h{font-family:Anton,sans-serif;font-size:24px;line-height:1}
+.item .tema{font-weight:800;font-size:15px;line-height:1.25}
+.item .sub{font-size:12px;color:var(--gris);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;border-radius:99px;padding:4px 9px;white-space:nowrap;border:1px solid var(--linea)}
+.e-pendiente{border-left-color:#fff}.e-pendiente .pill{background:#fff;color:var(--b)}
+.e-en_buffer{border-left-color:#7fa0e8}.e-en_buffer .pill{background:#2b448a}
+.e-borrador_buffer{border-left-color:var(--gris)}.e-borrador_buffer .pill{background:transparent;color:var(--gris)}
+.e-publicado{border-left-color:var(--ok)}.e-publicado .pill{background:var(--ok);color:#06301a;border-color:var(--ok)}
+.e-publicando{border-left-color:var(--ok)}.e-publicando .pill{background:transparent;color:var(--ok);border-color:var(--ok)}
+.e-error,.e-caducado{border-left-color:var(--rojo)}.e-error .pill,.e-caducado .pill{background:var(--rojo);border-color:var(--rojo)}
+.e-pausado{opacity:.6}
+.vacio{color:var(--gris);font-family:"Playfair Display",serif;font-style:italic;font-size:18px;padding:30px 0;text-align:center}
+.pie{color:var(--gris);font-size:12px;margin-top:24px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pie button{background:none;border:1px solid var(--linea);color:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
+dialog{border:1px solid var(--linea);border-radius:16px;background:var(--b);color:#fff;padding:0;width:min(560px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(4,8,20,.75)}
+.det{padding:16px}
+.det h3{font-family:Anton,sans-serif;font-weight:400;font-size:24px;margin:0 30px 4px 0;line-height:1.15}
+.det .meta{color:var(--gris);font-size:13px;margin-bottom:12px}
+.det video{width:100%;max-height:52vh;background:#000;border-radius:10px;display:block}
+.det pre{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.45;background:var(--marino);border:1px solid var(--linea);border-radius:10px;padding:12px;margin:12px 0 0;max-height:30vh;overflow:auto}
+.det .acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.det .acc a,.det .acc button{background:var(--marino);border:1px solid var(--linea);color:#fff;border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
+.cerrar{position:absolute;top:10px;right:10px;background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
+.err{color:#ffb3b1;font-size:13px;margin-top:8px}
+@media (max-width:560px){.resumen{grid-template-columns:repeat(2,1fr)}.item{grid-template-columns:54px 1fr}.item .pill{grid-column:2;justify-self:start}}
+@media (min-width:900px){.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}.cols h2{margin-top:6px}}
+</style>
+</head>
+<body>
+<header><div class="ancho">
+  <div class="cab">
+    <div class="logo"><small>La vuelta del</small><b>TRAJE</b></div>
+    <div class="etq">COLA DE INSTAGRAM</div>
+  </div>
+  <div class="dias" id="dias" role="group" aria-label="Días"></div>
+</div></header>
+<main class="ancho">
+  <div class="resumen" id="resumen"></div>
+  <ul class="avisos" id="avisos"></ul>
+  <div class="cols" id="lista"></div>
+  <div class="pie"><span id="sello">Cargando…</span><button id="recargar" type="button">Actualizar</button></div>
+</main>
+<dialog id="dlg"><div class="det" id="det"></div></dialog>
+<script>
+const TZ = "Europe/Madrid", OBJETIVO = 20;
+const NOMBRE = {pendiente:"Programado", en_buffer:"En Buffer", borrador_buffer:"En cola", publicando:"Publicando", publicado:"Publicado", error:"Error", caducado:"Caducado", pausado:"Pausado"};
+const CUENTAN = ["pendiente","en_buffer","borrador_buffer","publicando","publicado"];
+const FRANJAS = [["Madrugada · Latinoamérica", 0, 7], ["Mañana · España", 7, 16], ["Tarde-noche · todos", 16, 24]];
+const fDia = new Intl.DateTimeFormat("en-CA", {timeZone: TZ, year:"numeric", month:"2-digit", day:"2-digit"});
+const fHora = new Intl.DateTimeFormat("es-ES", {timeZone: TZ, hour:"2-digit", minute:"2-digit", hour12:false});
+const fSem = new Intl.DateTimeFormat("es-ES", {timeZone: TZ, weekday:"short"});
+const fLargo = new Intl.DateTimeFormat("es-ES", {timeZone: TZ, weekday:"long", day:"numeric", month:"long"});
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+let cola = null, sel = null;
+
+const dia = it => fDia.format(new Date(it.hora));
+const horaNum = it => Number(new Intl.DateTimeFormat("en-GB", {timeZone: TZ, hour:"2-digit", hour12:false}).format(new Date(it.hora))) % 24;
+const hoy = () => fDia.format(new Date());
+
+function avisosDe(items) {
+  const out = [], vivos = items.filter(i => CUENTAN.includes(i.estado)).sort((a, b) => a.hora.localeCompare(b.hora));
+  if (vivos.length < OBJETIVO) out.push(`Faltan ${OBJETIVO - vivos.length} para llegar a ${OBJETIVO}.`);
+  const porTema = {};
+  vivos.forEach(i => (porTema[i.tema] = porTema[i.tema] || []).push(i));
+  for (const [tema, l] of Object.entries(porTema))
+    for (let k = 1; k < l.length; k++)
+      if ((new Date(l[k].hora) - new Date(l[k - 1].hora)) / 36e5 < 4)
+        out.push(`«${tema}»: las de las ${fHora.format(new Date(l[k - 1].hora))} y las ${fHora.format(new Date(l[k].hora))} están a menos de 4 h.`);
+  const arch = {};
+  vivos.forEach(i => { if (i.archivo) (arch[i.archivo] = arch[i.archivo] || []).push(i); });
+  for (const [a, l] of Object.entries(arch)) if (l.length > 1) out.push(`El archivo ${a} está dos veces.`);
+  items.filter(i => i.estado === "error" || i.estado === "caducado").forEach(i => out.push(`${i.tema} ${i.version}: ${NOMBRE[i.estado].toLowerCase()}.`));
+  return out;
+}
+
+function pintar() {
+  const items = cola.items || [], h = hoy();
+  const dias = [...new Set(items.map(dia).concat(h))].sort();
+  if (!sel || !dias.includes(sel)) sel = dias.includes(h) ? h : dias[dias.length - 1];
+  const barra = $("dias"); barra.replaceChildren();
+  dias.forEach(d => {
+    const f = new Date(d + "T12:00:00Z"), n = items.filter(i => dia(i) === d && CUENTAN.includes(i.estado)).length;
+    const b = el("button", "dia" + (d === h ? " hoy" : "")); b.type = "button"; b.setAttribute("aria-pressed", d === sel);
+    b.append(el("div", "s", fSem.format(f).replace(".", "")), el("div", "n", String(Number(d.slice(8)))), el("div", "c", `${n}/${OBJETIVO}`));
+    b.onclick = () => { sel = d; pintar(); };
+    barra.append(b);
+    if (d === sel) requestAnimationFrame(() => b.scrollIntoView({inline: "center", block: "nearest"}));
+  });
+  const del = items.filter(i => dia(i) === sel).sort((a, b) => a.hora.localeCompare(b.hora));
+  const vivos = del.filter(i => CUENTAN.includes(i.estado));
+  const res = $("resumen"); res.replaceChildren();
+  const dato = (v, de, t) => { const d = el("div", "dato"), x = el("div", "v", String(v)); if (de) x.append(el("em", "", "/" + de)); d.append(x, el("div", "t", t)); return d; };
+  res.append(dato(vivos.length, OBJETIVO, "vídeos del día"), dato(new Set(vivos.map(i => i.tema)).size, 7, "temas"),
+    dato(vivos.filter(i => i.estado === "publicado").length, null, "publicados"), dato(vivos.filter(i => i.estado !== "publicado").length, null, "por salir"));
+  const av = $("avisos"); av.replaceChildren(...avisosDe(del).map(t => el("li", "", t)));
+  const lista = $("lista"); lista.replaceChildren();
+  if (!del.length) { lista.append(el("div", "vacio", "Nada programado este día.")); }
+  FRANJAS.forEach(([nombre, a, b]) => {
+    const g = del.filter(i => horaNum(i) >= a && horaNum(i) < b);
+    if (!del.length) return;
+    const col = el("section"), t = el("h2", "", nombre); t.append(el("span", "", `${g.length}`)); col.append(t);
+    if (!g.length) col.append(el("div", "sub", "—"));
+    g.forEach(i => {
+      const c = el("button", "item e-" + i.estado); c.type = "button";
+      const medio = el("div"), sub = el("div", "sub");
+      sub.append(el("span", "", i.version || ""), el("span", "", i.trial && i.trial !== "no" ? "Trial " + i.trial : "Sin trial"));
+      medio.append(el("div", "tema", i.tema), sub);
+      c.append(el("div", "h", fHora.format(new Date(i.hora))), medio, el("span", "pill", NOMBRE[i.estado] || i.estado));
+      c.onclick = () => detalle(i);
+      col.append(c);
+    });
+    lista.append(col);
+  });
+  $("sello").textContent = "Cola actualizada: " + (cola.actualizado ? new Intl.DateTimeFormat("es-ES", {timeZone: TZ, dateStyle: "short", timeStyle: "short"}).format(new Date(cola.actualizado)) : "—") + " · horas de Madrid";
+}
+
+function detalle(i) {
+  const d = $("det"); d.replaceChildren();
+  const x = el("button", "cerrar", "×"); x.type = "button"; x.setAttribute("aria-label", "Cerrar"); x.onclick = () => $("dlg").close();
+  d.append(x, el("h3", "", `${i.tema} · ${i.version || ""}`),
+    el("div", "meta", `${fLargo.format(new Date(i.hora))}, ${fHora.format(new Date(i.hora))} · ${NOMBRE[i.estado] || i.estado}`));
+  if (i.video_url) { const v = el("video"); v.controls = true; v.playsInline = true; v.preload = "metadata"; v.src = i.video_url; d.append(v); }
+  if (i.error) d.append(el("div", "err", i.error));
+  if (i.texto) d.append(el("pre", "", i.texto));
+  const acc = el("div", "acc");
+  if (i.enlace) { const a = el("a", "", "Ver en Instagram"); a.href = i.enlace; a.target = "_blank"; a.rel = "noopener"; acc.append(a); }
+  if (i.texto) { const b = el("button", "", "Copiar texto"); b.type = "button"; b.onclick = () => navigator.clipboard.writeText(i.texto).then(() => b.textContent = "Copiado", () => b.textContent = "No se pudo copiar"); acc.append(b); }
+  d.append(acc);
+  $("dlg").showModal();
+}
+$("dlg").addEventListener("close", () => $("det").replaceChildren());
+$("dlg").addEventListener("click", e => { if (e.target === $("dlg")) $("dlg").close(); });
+
+async function cargar() {
+  try {
+    const r = await fetch("cola.json?t=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    cola = await r.json();
+    pintar();
+  } catch (e) {
+    $("sello").textContent = "No se ha podido leer la cola (" + e.message + ").";
+  }
+}
+$("recargar").onclick = cargar;
+cargar();
+setInterval(() => { if (!$("dlg").open) cargar(); }, 120000);
+</script>
+</body>
+</html>
