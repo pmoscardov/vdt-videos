@@ -117,6 +117,36 @@ def main():
                 reg[{"views": "vistas", "reach": "alcance", "saved": "guardados", "shares": "compartidos",
                      "total_interactions": "interacciones", "ig_reels_avg_watch_time": "ms_medio"}[d["name"]]] = v
         reg["medido"] = sello
+    # --- totales de la cuenta por día (de 00:00 a 24:00, hora de España) ---
+    import zoneinfo
+    tz = zoneinfo.ZoneInfo("Europe/Madrid")
+    f_d = os.path.join(a.dir, "dias.json")
+    dias = leer(f_d, {"dias": {}})
+    hoy = ahora.astimezone(tz).replace(hour=0, minute=0, second=0, microsecond=0)
+    atras = 2 if len(dias["dias"]) > 20 else 35      # la primera vez, el historial; luego hoy y ayer
+    for k in range(atras):
+        d0 = hoy - dt.timedelta(days=k)
+        d1 = d0 + dt.timedelta(days=1)
+        r = get(f"{uid}/insights", {"metric": "views,likes,comments,shares,saves", "period": "day",
+                                    "metric_type": "total_value", "since": int(d0.timestamp()), "until": int(d1.timestamp())}, token)
+        if "error" in r:
+            print("días: ERROR", d0.date(), r["error"].get("message"))
+            break
+        reg = dias["dias"].setdefault(d0.strftime("%Y-%m-%d"), {})
+        for x in r.get("data", []):
+            reg[{"views": "vistas", "likes": "likes", "comments": "comentarios", "shares": "compartidos",
+                 "saves": "guardados"}[x["name"]]] = (x.get("total_value") or {}).get("value", 0)
+    r = get(f"{uid}/insights", {"metric": "follower_count", "period": "day",
+                                "since": int((hoy - dt.timedelta(days=min(atras, 29))).timestamp()),
+                                "until": int((hoy + dt.timedelta(days=1)).timestamp())}, token)
+    for v in ((r.get("data") or [{}])[0].get("values") or []):
+        d = v["end_time"][:10]
+        if d < hoy.strftime("%Y-%m-%d") and d in dias["dias"]:     # el de hoy aún no está cerrado: lo saca el panel de los apuntes horarios
+            dias["dias"][d]["seguidores"] = v["value"]
+    dias["actualizado"] = sello
+    guardar(f_d, dias)
+    print("días con totales:", len(dias["dias"]))
+
     st["media"] = sorted(por_id.values(), key=lambda m: m["hora"])
     st["actualizado"] = sello
     st["con_estadisticas"] = not sin_permiso

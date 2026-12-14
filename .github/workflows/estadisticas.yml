@@ -31,7 +31,7 @@ jobs:
         run: python3 publicador/estadisticas.py --dir docs/cola-c5367a3bba
       - name: Guardar
         run: |
-          git add docs/cola-c5367a3bba/stats.json docs/cola-c5367a3bba/seguidores.json
+          git add docs/cola-c5367a3bba/stats.json docs/cola-c5367a3bba/seguidores.json docs/cola-c5367a3bba/dias.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "publicador-vdt"
           git config user.email "publicador-vdt@users.noreply.github.com"

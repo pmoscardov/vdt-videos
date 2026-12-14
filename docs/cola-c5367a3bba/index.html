@@ -107,7 +107,7 @@ const fSem = new Intl.DateTimeFormat("es-ES", {timeZone: TZ, weekday:"short"});
 const fLargo = new Intl.DateTimeFormat("es-ES", {timeZone: TZ, weekday:"long", day:"numeric", month:"long"});
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-let cola = null, sel = null, stats = {media: []}, seg = {puntos: []}, orden = "hora";
+let cola = null, sel = null, stats = {media: []}, seg = {puntos: []}, dias = {dias: {}}, orden = "hora";
 const nf = new Intl.NumberFormat("es-ES");
 const num = v => v == null ? "—" : nf.format(v);
 const CIFRAS = [["vistas", "vistas"], ["alcance", "alcance"], ["likes", "likes"], ["comentarios", "coment."], ["compartidos", "compart."], ["guardados", "guard."]];
@@ -184,10 +184,18 @@ function pintar() {
   res.append(dato(vivos.length, OBJETIVO, "vídeos del día"), dato(new Set(vivos.map(i => i.tema)).size, 7, "temas"),
     dato(vivos.filter(i => i.estado === "publicado").length, null, "publicados"), dato(vivos.filter(i => i.estado !== "publicado").length, null, "por salir"));
   const conM = del.filter(i => i.m), suma = k => conM.reduce((t, i) => t + (i.m[k] || 0), 0);
-  if (conM.some(i => i.m.vistas != null)) res.append(dato(num(suma("vistas")), null, "vistas"));
-  if (conM.length) res.append(dato(num(suma("likes")), null, "likes"), dato(num(suma("comentarios")), null, "comentarios"));
-  const gan = seguidoresDe(sel);
-  if (gan != null) { const d = dato((gan > 0 ? "+" : "") + num(gan), null, "seguidores"); d.firstChild.classList.add(gan >= 0 ? "sube" : "baja"); res.append(d); }
+  // Totales de la cuenta en ese día (00:00-24:00, España): todo lo que pasó ese día, salga de vídeos de hoy o de antes.
+  const dd = (dias.dias || {})[sel] || {};
+  const gan = dd.seguidores != null ? dd.seguidores : seguidoresDe(sel);
+  const total = (v, t, cls) => { if (v == null) return; const d = dato((cls && v > 0 ? "+" : "") + num(v), null, t); if (cls) d.firstChild.classList.add(v >= 0 ? "sube" : "baja"); res.append(d); };
+  if (dd.vistas != null) {
+    total(dd.vistas, "vistas del día"); total(gan, "seguidores", true); total(dd.comentarios, "comentarios");
+    total(dd.guardados, "guardados"); total(dd.compartidos, "compartidos"); total(dd.likes, "likes");
+  } else {
+    if (conM.some(i => i.m.vistas != null)) total(suma("vistas"), "vistas");
+    if (conM.length) { total(suma("likes"), "likes"); total(suma("comentarios"), "comentarios"); }
+    total(gan, "seguidores", true);
+  }
   const ord = $("orden"); ord.replaceChildren();
   if (conM.length > 1) [["hora", "Por hora"], [conM.some(i => i.m.vistas != null) ? "vistas" : "likes", "Mejores primero"]].forEach(([k, t]) => {
     const b = el("button", "", t); b.type = "button"; b.setAttribute("aria-pressed", (orden === "hora") === (k === "hora"));
@@ -246,6 +254,7 @@ async function cargar() {
     const opc = async f => { try { const x = await fetch(f + "?t=" + Date.now(), {cache: "no-store"}); return x.ok ? await x.json() : null; } catch (e) { return null; } };
     stats = (await opc("stats.json")) || stats;
     seg = (await opc("seguidores.json")) || seg;
+    dias = (await opc("dias.json")) || dias;
     pintar();
   } catch (e) {
     $("sello").textContent = "No se ha podido leer la cola (" + e.message + ").";
