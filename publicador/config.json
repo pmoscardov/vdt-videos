@@ -1,6 +1,6 @@
 {
-  "activo": false,
-  "nota": "Mientras activo=false el publicador NO publica nada (modo prueba). Se pone a true solo con el OK de Pablo, después de la primera prueba real.",
+  "activo": true,
+  "nota": "activo=true desde el 14/12/2026 (prueba aprobada por Pablo). Solo publica los elementos en estado 'pendiente'; lo que está 'en_buffer' lo publica Buffer.",
   "cuenta": "lavueltadeltraje",
   "trial_por_defecto": "auto"
 }
