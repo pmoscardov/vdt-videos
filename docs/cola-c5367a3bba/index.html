@@ -107,7 +107,7 @@ const fSem = new Intl.DateTimeFormat("es-ES", {timeZone: TZ, weekday:"short"});
 const fLargo = new Intl.DateTimeFormat("es-ES", {timeZone: TZ, weekday:"long", day:"numeric", month:"long"});
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-let cola = null, sel = null, stats = {media: []}, seg = {puntos: []}, dias = {dias: {}}, orden = "hora";
+let cola = null, sel = null, stats = {media: []}, seg = {puntos: []}, totales = {dias: {}}, orden = "hora";
 const nf = new Intl.NumberFormat("es-ES");
 const num = v => v == null ? "—" : nf.format(v);
 const CIFRAS = [["vistas", "vistas"], ["alcance", "alcance"], ["likes", "likes"], ["comentarios", "coment."], ["compartidos", "compart."], ["guardados", "guard."]];
@@ -185,7 +185,7 @@ function pintar() {
     dato(vivos.filter(i => i.estado === "publicado").length, null, "publicados"), dato(vivos.filter(i => i.estado !== "publicado").length, null, "por salir"));
   const conM = del.filter(i => i.m), suma = k => conM.reduce((t, i) => t + (i.m[k] || 0), 0);
   // Totales de la cuenta en ese día (00:00-24:00, España): todo lo que pasó ese día, salga de vídeos de hoy o de antes.
-  const dd = (dias.dias || {})[sel] || {};
+  const dd = (totales.dias || {})[sel] || {};
   const gan = dd.seguidores != null ? dd.seguidores : seguidoresDe(sel);
   const total = (v, t, cls) => { if (v == null) return; const d = dato((cls && v > 0 ? "+" : "") + num(v), null, t); if (cls) d.firstChild.classList.add(v >= 0 ? "sube" : "baja"); res.append(d); };
   if (dd.vistas != null) {
@@ -254,7 +254,7 @@ async function cargar() {
     const opc = async f => { try { const x = await fetch(f + "?t=" + Date.now(), {cache: "no-store"}); return x.ok ? await x.json() : null; } catch (e) { return null; } };
     stats = (await opc("stats.json")) || stats;
     seg = (await opc("seguidores.json")) || seg;
-    dias = (await opc("dias.json")) || dias;
+    totales = (await opc("dias.json")) || totales;
     pintar();
   } catch (e) {
     $("sello").textContent = "No se ha podido leer la cola (" + e.message + ").";
