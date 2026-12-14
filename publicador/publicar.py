@@ -23,6 +23,7 @@ import urllib.request, urllib.parse, urllib.error
 API = "https://graph.facebook.com/v27.0"   # 14/12/2026: token de usuario del sistema (inicio de sesión unificado de Meta)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 VENTANA_MIN = 90          # minutos de margen para publicar algo que se retrasó (cron de GitHub)
+INTENTOS_MAX = 3          # intentos si falla al preparar el vídeo (antes de publicar)
 ESPERA_MAX_S = 12 * 60    # tiempo máximo esperando a que Instagram procese el vídeo
 MADRID = dt.timezone(dt.timedelta(hours=1))  # diciembre-marzo: CET (+01:00). Las horas de la cola llevan su desfase.
 
@@ -89,6 +90,7 @@ def publicar_reel(item, ig_id, token, log):
         if time.time() - t0 > ESPERA_MAX_S:
             raise RuntimeError(f"contenedor {cont} sigue en {code} tras {ESPERA_MAX_S//60} min")
         time.sleep(30)
+    item["contenedor"] = cont; item["fase"] = "publicar"   # a partir de aquí ya no se reintenta: podría duplicarse
     media = api("POST", f"{ig_id}/media_publish", {"creation_id": cont}, token)["id"]
     enlace = None
     try:
@@ -142,8 +144,13 @@ def main():
                       publicado=ahora().isoformat(timespec="seconds"))
             log(f"  PUBLICADO {media} {enlace or ''}")
         except Exception as e:
-            it.update(estado="error", error=str(e)[:600])
-            log(f"  ERROR: {e}")
+            it["intentos"] = it.get("intentos", 0) + 1
+            if it.get("fase") != "publicar" and it["intentos"] < INTENTOS_MAX:
+                it.update(estado="pendiente", error=f"intento {it['intentos']}: {str(e)[:400]}")   # falló al preparar: se reintenta en la próxima pasada
+                log(f"  FALLO al preparar (intento {it['intentos']} de {INTENTOS_MAX}); se reintenta: {e}")
+            else:
+                it.update(estado="error", error=str(e)[:600])
+                log(f"  ERROR: {e}")
         guardar(a.cola, cola); tocados += 1
     if tocados == 0:
         log("Nada que publicar ahora.")
