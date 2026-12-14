@@ -1,0 +1,39 @@
+# Cifras de Instagram para el panel de VDT. Va en .github/workflows/ del repo vdt-videos.
+# Cada hora apunta los seguidores y las cifras de los vídeos. Solo lee de Instagram: no publica nada.
+name: Cifras Instagram
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cifras-instagram
+  cancel-in-progress: false
+
+jobs:
+  cifras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            publicador
+            docs
+      - name: Recoger cifras
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_ID: ${{ secrets.IG_ID }}
+        run: python3 publicador/estadisticas.py --dir docs/cola-c5367a3bba
+      - name: Guardar
+        run: |
+          git add docs/cola-c5367a3bba/stats.json docs/cola-c5367a3bba/seguidores.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "publicador-vdt"
+          git config user.email "publicador-vdt@users.noreply.github.com"
+          git commit -q -m "cifras: actualización"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

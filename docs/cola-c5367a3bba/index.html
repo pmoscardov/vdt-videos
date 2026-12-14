@@ -35,7 +35,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(16,28,64,.92);backdrop-fi
 .dia[aria-pressed=true] .s{color:#4a5a80}
 .dia.hoy .s::after{content:" · hoy"}
 main{padding:16px 0 60px}
-.resumen{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:14px}
 .dato{background:var(--marino);border:1px solid var(--linea);border-radius:12px;padding:10px 12px}
 .dato .v{font-family:Anton,sans-serif;font-size:30px;line-height:1}
 .dato .v em{font-style:normal;color:var(--gris);font-size:18px}
@@ -58,6 +58,10 @@ h2 span{font-family:Inter,sans-serif;font-size:12px;color:var(--gris);letter-spa
 .e-publicando{border-left-color:var(--ok)}.e-publicando .pill{background:transparent;color:var(--ok);border-color:var(--ok)}
 .e-error,.e-caducado{border-left-color:var(--rojo)}.e-error .pill,.e-caducado .pill{background:var(--rojo);border-color:var(--rojo)}
 .e-pausado{opacity:.6}
+.cifras{font-size:12px;margin-top:5px;display:flex;gap:10px;flex-wrap:wrap;color:#fff}.cifras b{font-weight:800}.cifras span{color:var(--gris)}
+.dato .v.sube{color:var(--ok)}.dato .v.baja{color:var(--rojo)}
+.orden{display:flex;gap:6px;margin:0 0 12px}.orden button{background:var(--marino);border:1px solid var(--linea);color:var(--gris);border-radius:99px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}.orden button[aria-pressed=true]{background:#fff;color:var(--b);border-color:#fff}
+.tabla{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.tabla div{background:var(--marino);border:1px solid var(--linea);border-radius:10px;padding:8px 10px}.tabla b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:22px}.tabla span{font-size:11px;color:var(--gris);text-transform:uppercase;letter-spacing:.5px}
 .vacio{color:var(--gris);font-family:"Playfair Display",serif;font-style:italic;font-size:18px;padding:30px 0;text-align:center}
 .pie{color:var(--gris);font-size:12px;margin-top:24px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .pie button{background:none;border:1px solid var(--linea);color:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
@@ -87,6 +91,7 @@ dialog::backdrop{background:rgba(4,8,20,.75)}
 <main class="ancho">
   <div class="resumen" id="resumen"></div>
   <ul class="avisos" id="avisos"></ul>
+  <div class="orden" id="orden" role="group" aria-label="Orden"></div>
   <div class="cols" id="lista"></div>
   <div class="pie"><span id="sello">Cargando…</span><button id="recargar" type="button">Actualizar</button></div>
 </main>
@@ -102,7 +107,42 @@ const fSem = new Intl.DateTimeFormat("es-ES", {timeZone: TZ, weekday:"short"});
 const fLargo = new Intl.DateTimeFormat("es-ES", {timeZone: TZ, weekday:"long", day:"numeric", month:"long"});
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-let cola = null, sel = null;
+let cola = null, sel = null, stats = {media: []}, seg = {puntos: []}, orden = "hora";
+const nf = new Intl.NumberFormat("es-ES");
+const num = v => v == null ? "—" : nf.format(v);
+const CIFRAS = [["vistas", "vistas"], ["alcance", "alcance"], ["likes", "likes"], ["comentarios", "coment."], ["compartidos", "compart."], ["guardados", "guard."]];
+
+// Une cada vídeo publicado (stats.json) con su elemento de la cola; lo que no está en la cola se añade tal cual.
+function unir() {
+  const items = (cola.items || []).map(i => ({...i}));
+  const libres = new Set(items.map((_, k) => k));
+  for (const m of stats.media || []) {
+    const t = new Date(m.hora).getTime(), ini = (m.texto || "").slice(0, 40);
+    let mejor = -1, dist = 60 * 60e3;
+    for (const k of libres) {
+      const i = items[k];
+      if ((i.media_id && i.media_id === m.id) || (i.enlace && i.enlace === m.enlace)) { mejor = k; break; }
+      const d = Math.abs(new Date(i.hora).getTime() - t);
+      if (d < dist && ini && (i.texto || "").startsWith(ini)) { mejor = k; dist = d; }
+    }
+    if (mejor >= 0) {
+      libres.delete(mejor);
+      Object.assign(items[mejor], {m, enlace: items[mejor].enlace || m.enlace, estado: "publicado", hora: m.hora});
+    } else {
+      items.push({id: "ig_" + m.id, tema: m.texto || "(sin texto)", version: "", hora: m.hora, estado: "publicado", enlace: m.enlace, trial: m.prueba ? "auto" : "no", m});
+    }
+  }
+  // restos viejos de la cola (marcados «en Buffer» pero ya pasados y sin vídeo publicado que casar): fuera
+  const hace3h = Date.now() - 3 * 36e5;
+  return items.filter(i => i.m || new Date(i.hora).getTime() > hace3h || !["en_buffer", "borrador_buffer"].includes(i.estado));
+}
+
+function seguidoresDe(d) {
+  const p = seg.puntos || [];
+  let fin = null, antes = null;
+  for (const [f, n] of p) { const dd = fDia.format(new Date(f)); if (dd < d) antes = n; else if (dd === d) fin = n; }
+  return fin != null && antes != null ? fin - antes : null;
+}
 
 const dia = it => fDia.format(new Date(it.hora));
 const horaNum = it => Number(new Intl.DateTimeFormat("en-GB", {timeZone: TZ, hour:"2-digit", hour12:false}).format(new Date(it.hora))) % 24;
@@ -125,7 +165,7 @@ function avisosDe(items) {
 }
 
 function pintar() {
-  const items = cola.items || [], h = hoy();
+  const items = unir(), h = hoy();
   const dias = [...new Set(items.map(dia).concat(h))].sort();
   if (!sel || !dias.includes(sel)) sel = dias.includes(h) ? h : dias[dias.length - 1];
   const barra = $("dias"); barra.replaceChildren();
@@ -137,17 +177,31 @@ function pintar() {
     barra.append(b);
     if (d === sel) requestAnimationFrame(() => b.scrollIntoView({inline: "center", block: "nearest"}));
   });
-  const del = items.filter(i => dia(i) === sel).sort((a, b) => a.hora.localeCompare(b.hora));
+  const del = items.filter(i => dia(i) === sel).sort((a, b) => new Date(a.hora) - new Date(b.hora));
   const vivos = del.filter(i => CUENTAN.includes(i.estado));
   const res = $("resumen"); res.replaceChildren();
   const dato = (v, de, t) => { const d = el("div", "dato"), x = el("div", "v", String(v)); if (de) x.append(el("em", "", "/" + de)); d.append(x, el("div", "t", t)); return d; };
   res.append(dato(vivos.length, OBJETIVO, "vídeos del día"), dato(new Set(vivos.map(i => i.tema)).size, 7, "temas"),
     dato(vivos.filter(i => i.estado === "publicado").length, null, "publicados"), dato(vivos.filter(i => i.estado !== "publicado").length, null, "por salir"));
+  const conM = del.filter(i => i.m), suma = k => conM.reduce((t, i) => t + (i.m[k] || 0), 0);
+  if (conM.some(i => i.m.vistas != null)) res.append(dato(num(suma("vistas")), null, "vistas"));
+  if (conM.length) res.append(dato(num(suma("likes")), null, "likes"), dato(num(suma("comentarios")), null, "comentarios"));
+  const gan = seguidoresDe(sel);
+  if (gan != null) { const d = dato((gan > 0 ? "+" : "") + num(gan), null, "seguidores"); d.firstChild.classList.add(gan >= 0 ? "sube" : "baja"); res.append(d); }
+  const ord = $("orden"); ord.replaceChildren();
+  if (conM.length > 1) [["hora", "Por hora"], [conM.some(i => i.m.vistas != null) ? "vistas" : "likes", "Mejores primero"]].forEach(([k, t]) => {
+    const b = el("button", "", t); b.type = "button"; b.setAttribute("aria-pressed", (orden === "hora") === (k === "hora"));
+    b.onclick = () => { orden = k; pintar(); }; ord.append(b);
+  });
+  const clave = conM.some(i => i.m.vistas != null) ? "vistas" : "likes";
   const av = $("avisos"); av.replaceChildren(...avisosDe(del).map(t => el("li", "", t)));
   const lista = $("lista"); lista.replaceChildren();
   if (!del.length) { lista.append(el("div", "vacio", "Nada programado este día.")); }
-  FRANJAS.forEach(([nombre, a, b]) => {
+  const franjas = orden === "hora" || conM.length < 2 ? FRANJAS : [["Mejores primero", 0, 24]];
+  lista.classList.toggle("cols", franjas.length > 1);
+  franjas.forEach(([nombre, a, b]) => {
     const g = del.filter(i => horaNum(i) >= a && horaNum(i) < b);
+    if (franjas.length === 1) g.sort((x, y) => ((y.m || {})[clave] || 0) - ((x.m || {})[clave] || 0));
     if (!del.length) return;
     const col = el("section"), t = el("h2", "", nombre); t.append(el("span", "", `${g.length}`)); col.append(t);
     if (!g.length) col.append(el("div", "sub", "—"));
@@ -156,13 +210,14 @@ function pintar() {
       const medio = el("div"), sub = el("div", "sub");
       sub.append(el("span", "", i.version || ""), el("span", "", i.trial && i.trial !== "no" ? "Trial " + i.trial : "Sin trial"));
       medio.append(el("div", "tema", i.tema), sub);
+      if (i.m) { const c = el("div", "cifras"); CIFRAS.forEach(([k, t]) => { if (i.m[k] != null) { const x = el("span", "", " " + t); x.prepend(el("b", "", num(i.m[k]))); c.append(x); } }); medio.append(c); }
       c.append(el("div", "h", fHora.format(new Date(i.hora))), medio, el("span", "pill", NOMBRE[i.estado] || i.estado));
       c.onclick = () => detalle(i);
       col.append(c);
     });
     lista.append(col);
   });
-  $("sello").textContent = "Cola actualizada: " + (cola.actualizado ? new Intl.DateTimeFormat("es-ES", {timeZone: TZ, dateStyle: "short", timeStyle: "short"}).format(new Date(cola.actualizado)) : "—") + " · horas de Madrid";
+  $("sello").textContent = (stats.actualizado ? "Cifras: " + new Intl.DateTimeFormat("es-ES", {timeZone: TZ, dateStyle: "short", timeStyle: "short"}).format(new Date(stats.actualizado)) + " · " : "") + "Cola: " + (cola.actualizado ? new Intl.DateTimeFormat("es-ES", {timeZone: TZ, dateStyle: "short", timeStyle: "short"}).format(new Date(cola.actualizado)) : "—") + " · horas de Madrid";
 }
 
 function detalle(i) {
@@ -171,6 +226,7 @@ function detalle(i) {
   d.append(x, el("h3", "", `${i.tema} · ${i.version || ""}`),
     el("div", "meta", `${fLargo.format(new Date(i.hora))}, ${fHora.format(new Date(i.hora))} · ${NOMBRE[i.estado] || i.estado}`));
   if (i.video_url) { const v = el("video"); v.controls = true; v.playsInline = true; v.preload = "metadata"; v.src = i.video_url; d.append(v); }
+  if (i.m) { const t = el("div", "tabla"); [...CIFRAS, ["ms_medio", "seg. medios"]].forEach(([k, n]) => { if (i.m[k] != null) { const c = el("div"); c.append(el("b", "", k === "ms_medio" ? (i.m[k] / 1000).toFixed(1).replace(".", ",") : num(i.m[k])), el("span", "", n)); t.append(c); } }); d.append(t); }
   if (i.error) d.append(el("div", "err", i.error));
   if (i.texto) d.append(el("pre", "", i.texto));
   const acc = el("div", "acc");
@@ -187,6 +243,9 @@ async function cargar() {
     const r = await fetch("cola.json?t=" + Date.now(), {cache: "no-store"});
     if (!r.ok) throw new Error("HTTP " + r.status);
     cola = await r.json();
+    const opc = async f => { try { const x = await fetch(f + "?t=" + Date.now(), {cache: "no-store"}); return x.ok ? await x.json() : null; } catch (e) { return null; } };
+    stats = (await opc("stats.json")) || stats;
+    seg = (await opc("seguidores.json")) || seg;
     pintar();
   } catch (e) {
     $("sello").textContent = "No se ha podido leer la cola (" + e.message + ").";
