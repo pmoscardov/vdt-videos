@@ -102,7 +102,7 @@ def main():
     sin_permiso = False
     for reg in por_id.values():
         edad = (ahora - dt.datetime.fromisoformat(reg["hora"])).total_seconds() / 86400
-        if edad > 14 or (edad > 3 and ahora.hour % 6 != 0) or sin_permiso:
+        if edad > 14 or (edad > 3 and ahora.hour % 6 != 0 and not os.environ.get("TODO")) or sin_permiso:
             continue
         r = get(f"{reg['id']}/insights", {"metric": METRICAS}, token)
         pedidas += 1
