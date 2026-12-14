@@ -38,3 +38,4 @@ jobs:
           git add docs/cola-c5367a3bba/cola.json
           git commit -m "publicador: estado de la cola"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+# reactivado 14/12

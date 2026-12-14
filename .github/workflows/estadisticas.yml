@@ -37,3 +37,4 @@ jobs:
           git config user.email "publicador-vdt@users.noreply.github.com"
           git commit -q -m "cifras: actualización"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+# reactivado 14/12
