@@ -23,7 +23,7 @@ const PASOS = {
     { k:'espacio', t:'uno', q:'¿Cuánto espacio tenéis para entrenar?', ops:() => S.eq.modalidad === 'sala' ? [['pista','Pista entera'],['mediapista','Media pista','Lo normal cuando se comparte con otro equipo'],['tercio','Un tercio de pista o menos'],['patio','Patio o espacio pequeño']] : [['entero','Campo entero'],['medio','Medio campo'],['cuarto','Un cuarto de campo','Lo normal cuando se comparte con otros equipos'],['pista','Pista de fútbol sala entera'],['mediapista','Media pista de fútbol sala'],['patio','Patio o espacio pequeño']] },
     { k:'material', t:'multi', q:'¿Qué material tienes?', sub:'Marca todo lo que haya. Si falta algo, te digo con qué sustituirlo.', ops:[['conos','Conos'],['petos','Petos'],['porteria','Portería grande'],['miniporterias','Miniporterías'],['balon_por_jugador','Un balón por jugador'],['picas','Picas'],['aros','Aros'],['escalera','Escalera de coordinación'],['vallas','Vallas pequeñas'],['pared','Pared o rebotador']] },
     { k:'lista', t:'fichas', q:'¿Cómo son tus jugadores?', sub:'Pon el dorsal o el mote y toca lo que le define. No hace falta rellenarlos todos.' },
-    { k:'problema', t:'uno', q:'¿Qué es lo que más os cuesta ahora?', ops:Object.entries(PROBLEMAS).map(([k, v]) => [k, v.t]) },
+    { k:'problema', t:'dos', q:'¿Qué es lo que más os cuesta ahora?', sub:'Puedes elegir hasta dos. El primero que toques es el principal.', ops:Object.entries(PROBLEMAS).map(([k, v]) => [k, v.t]) },
     { k:'datos', t:'uno', q:'¿Vais a apuntar datos en los partidos?', ops:[['si','Sí, el banquillo apunta','Los entrenos se ajustan solos a lo que pase en los partidos'],['no','De momento no','El plan sale de lo que tú nos cuentas. Puedes activarlo cuando quieras']] },
   ],
   jugador:[
@@ -134,7 +134,7 @@ function hacerPlan(eq) {
   const js = eq.lista.map((j, i) => ({ mote:(j.mote || '').trim() || 'J' + (i + 1), r:{ ...j.r } })).filter(j => Object.keys(j.r).length), c = k => js.filter(j => j.r[k]).length;
   const [sistema, porque] = elegirSistema(eq, js);
   const { roles, suplentes } = asignar(SISTEMAS[eq.modalidad][sistema], js);
-  const prios = [PROBLEMAS[eq.problema].prio];
+  const prios = [PROBLEMAS[eq.problema].prio]; if (eq.problema2 && eq.problema2 !== eq.problema) prios.push(PROBLEMAS[eq.problema2].prio);
   const nd = js.find(j => j.r.nodefiende), lento = js.find(j => j.r.lento && (j.r.defiende || j.r.fuerte)), flecha = js.find(j => j.r.rapido && !j.r.portero && !j.r.defiende);
   if (lento) prios.push(`Con el ${lento.mote} atrás, defended unos metros más cerca de vuestra portería: que no haya espacio a su espalda.`);
   if (nd) prios.push(`Al ${nd.mote} no le pidas defender atrás: que presione arriba y tenga siempre una ayuda por detrás.`);
@@ -149,7 +149,11 @@ function hacerSemana(eq, o = {}) {
   const pequeno = ['cuarto', 'pista', 'mediapista', 'tercio', 'patio'].includes(eq.espacio);
   const iE = Math.max(0, ['6-9', '10-11', '12-13', '14-18', 'adultos'].indexOf(eq.edad)), edadOk = e => (e.desde || 0) <= iE && (e.hasta == null || e.hasta >= iE);
   const todos = EJERCICIOS.filter(e => e.fase === 'principal' && e.min <= n && !(pequeno && e.grande) && (!e.solo || e.solo === eq.modalidad) && edadOk(e));
-  const nota = e => e.tags.filter(t => P.tags.includes(t)).length + (e.tags.includes(P.tags[0]) ? 1 : 0) + (vale(e) ? 0.5 : 0) + (e.solo ? 0.25 : 0) - (pequeno && e.grande ? 5 : 0);
+  const P2 = eq.problema2 && eq.problema2 !== eq.problema ? PROBLEMAS[eq.problema2] : null;
+  const notaP = Q => e => e.tags.filter(t => Q.tags.includes(t)).length + (e.tags.includes(Q.tags[0]) ? 1 : 0) + (vale(e) ? 0.5 : 0) + (e.solo ? 0.25 : 0) - (pequeno && e.grande ? 5 : 0);
+  const nota = P2 && +eq.dias === 1 ? e => notaP(P)(e) + 0.8 * notaP(P2)(e) : notaP(P);
+  const ordenar = f => { let r = todos.slice().sort((a, b) => f(b) - f(a)); const sinE = r.filter(e => !(o.evitar || []).includes(e.id)); if (sinE.length >= 2) r = sinE; const g = ((o.offset || 0) * 2) % r.length; return r.slice(g).concat(r.slice(0, g)); };
+  const orden2 = P2 && +eq.dias > 1 ? ordenar(notaP(P2)) : null;
   let orden = todos.slice().sort((a, b) => nota(b) - nota(a));
   const sinEvitar = orden.filter(e => !(o.evitar || []).includes(e.id));
   if (sinEvitar.length >= 2) orden = sinEvitar;
@@ -162,7 +166,10 @@ function hacerSemana(eq, o = {}) {
   const mins = { 45:[8, 10, 10, 12, 5], 60:[10, 15, 15, 15, 5], 75:[12, 18, 18, 20, 7], 90:[15, 22, 22, 24, 7], 120:[18, 30, 30, 34, 8] }[+eq.dur];
   const ses = [];
   for (let d = 0; d < +eq.dias; d++) {
-    const ids = [(cal[(d + sem * 3) % (cal.length || 1)] || EJ('rueda')).id, orden[(2 * d) % orden.length].id, orden[(2 * d + 1) % orden.length].id, 'partido', 'calma'];
+    const O = orden2 && d % 2 === 1 ? orden2 : orden, j = orden2 ? Math.floor(d / 2) : d, usados = new Set(ses.flatMap(s => s.map(b => b.id)));
+    let e1 = O[(2 * j) % O.length], e2 = O[(2 * j + 1) % O.length];
+    if (orden2) { const libres = O.filter(e => !usados.has(e.id)); if (libres.length >= 2) [e1, e2] = libres; }
+    const ids = [(cal[(d + sem * 3) % (cal.length || 1)] || EJ('rueda')).id, e1.id, e2.id, 'partido', 'calma'];
     ses.push(ids.map((id, i) => ({ id, min:mins[i] })));
   }
   return ses;
@@ -219,6 +226,7 @@ function pQuiz() {
   let h = cab(true) + `<div class="barra"><div style="width:${Math.round((S.paso + 1) / lista.length * 100)}%"></div></div><h2>${p.q}</h2>${p.sub ? `<p class="gris" style="margin-top:8px">${p.sub}</p>` : ''}`;
   let listo = true;
   if (p.t === 'uno') { h += ops.map(([k, t, s]) => `<button class="op ${String(v) === k ? 'si' : ''}" data-a="uno" data-v="${k}">${t}${s ? `<small>${s}</small>` : ''}</button>`).join(''); listo = v != null; }
+  if (p.t === 'dos') { const sel = [o.problema, o.problema2].filter(Boolean); h += ops.map(([k, t]) => { const i = sel.indexOf(k); return `<button class="op ${i >= 0 ? 'si' : ''}" data-a="dos" data-v="${k}">${i === 0 && sel.length > 1 ? '<span class="pill">Principal</span> ' : i === 1 ? '<span class="pill">También</span> ' : ''}${t}</button>`; }).join(''); listo = sel.length > 0; }
   if (p.t === 'multi') h += '<div class="dos">' + ops.map(([k, t]) => `<button class="op ${v.includes(k) ? 'si' : ''}" data-a="multi" data-v="${k}">${v.includes(k) ? '✓ ' : ''}${t}</button>`).join('') + '</div>';
   if (p.t === 'fichas') return h + pFichas(o);
   if (p.t === 'num') h += `<div class="num"><button data-a="num" data-v="-1" aria-label="Menos">−</button><b>${v}</b><button data-a="num" data-v="1" aria-label="Más">+</button></div>`;
@@ -253,7 +261,7 @@ function pListoEq() {
     <div class="tarjeta"><div class="eti">Entrenos</div><b>${e.dias} × ${e.dur} min</b></div><div class="tarjeta"><div class="eti">En el entreno</div><b>${e.num} jugadores</b></div>
     <div class="tarjeta"><div class="eti">Espacio</div><b>${TXT(e.espacio === 'medio' ? 'medio_campo' : e.espacio)}</b></div><div class="tarjeta"><div class="eti">Material</div><b>${e.material.length} cosa${e.material.length === 1 ? '' : 's'}</b></div>
   </div>
-  <div class="tarjeta"><div class="eti">Porque dijiste</div><p>${PROBLEMAS[e.problema].dijiste}</p></div>
+  <div class="tarjeta"><div class="eti">Porque dijiste</div><p>${PROBLEMAS[e.problema].dijiste}</p>${e.problema2 && e.problema2 !== e.problema ? `<p style="margin-top:8px">${PROBLEMAS[e.problema2].dijiste.replace('así que la semana', 'así que la mitad de los entrenos')}</p>` : ''}</div>
   <div class="tarjeta"><div class="eti">Cómo jugar</div><h2>${P.sistema}</h2><p style="margin-top:8px">${P.porque}</p>${campo(P.roles)}
     <div style="margin-top:12px">${P.roles.map(r => `<div class="fila"><span class="dorsal ${r.mote ? '' : 'vacio'}">${r.mote ? esc(r.mote) : '?'}</span><div><b>${r.puesto}</b><p class="peq gris">${!r.mote ? 'Por definir: describe a más jugadores.' : r.tipo === 'POR' && !r.por.includes('portero') ? 'No me has dicho quién es portero: mejor rotar.' : r.dudoso || !r.por.length ? 'Por descarte: pruébalo aquí y ajusta.' : r.por.join(' · ')}</p></div></div>`).join('')}</div>
     ${P.suplentes.length ? `<p class="peq gris" style="margin-top:10px">Entran de refresco: ${P.suplentes.map(esc).join(', ')}.</p>` : ''}</div>
@@ -277,7 +285,7 @@ function pSemana() {
   const ses = S.plan.sesiones, s = ses[S.ses];
   const txt = `*${S.eq.nombre} · ${NOMBRE_DIA[S.ses]}* (${S.eq.dur} min)\n` + s.map((b, i) => `${b.min}' ${EJ(S.cambios[S.ses + '-' + i] || b.id).nombre}`).join('\n') + `\n${NORMA_PARTIDO[S.eq.problema]}`;
   return cab(true) + `<div class="eti">Semana ${S.semana}</div><h1>La semana de <span class="rojo">${esc(S.eq.nombre)}</span></h1>${S.notaSemana ? `<div class="tarjeta" style="border-color:var(--rojo)"><div class="eti rojo">Qué ha cambiado</div><p>${S.notaSemana}</p></div>` : ''}
-  <div style="margin-top:10px">${ses.map((_, d) => `<button class="mini ${d === S.ses ? 'on' : ''}" data-a="dia" data-v="${d}">${NOMBRE_DIA[d]}${d > 0 && !S.pro ? ' · Pro' : ''}</button>`).join('')}</div>
+  <div style="margin-top:10px">${ses.map((_, d) => `<button class="mini ${d === S.ses ? 'on' : ''}" data-a="sesDia" data-v="${d}">${NOMBRE_DIA[d]}${d > 0 && !S.pro ? ' · Pro' : ''}</button>`).join('')}</div>
   <p class="peq gris" style="margin-top:12px">${CONSEJO_ESPACIO[S.eq.espacio]}</p>
   ${S.eq.edad === '6-9' ? '<p class="peq gris" style="margin-top:12px">Con 6 a 9 años: explica en 30 segundos y que jueguen. Corrige mientras juegan.</p>' : ''}
   ${s.map(bloque).join('')}
@@ -456,6 +464,7 @@ const ACC = {
     pintar(true);
   },
   uno(v) { const k = PASOS[S.rama][S.paso].k; if (k === 'modalidad' && obj().modalidad !== v) { S.eq.lista = S.rama === 'entrenador' ? [] : S.eq.lista; if (S.rama === 'jugador') S.yo.pos = null; } obj()[k] = v; avanzar(); },
+  dos(v) { const o = S.eq, sel = [o.problema, o.problema2].filter(Boolean), i = sel.indexOf(v); if (i >= 0) sel.splice(i, 1); else if (sel.length < 2) sel.push(v); else sel[1] = v; o.problema = sel[0] || null; o.problema2 = sel[1] || null; pintar(); },
   multi(v) { const a = obj()[PASOS[S.rama][S.paso].k], i = a.indexOf(v); i < 0 ? a.push(v) : a.splice(i, 1); pintar(); },
   num(v) { const p = PASOS[S.rama][S.paso]; S.eq.num = Math.max(p.min, Math.min(p.max, S.eq.num + +v)); pintar(); },
   ejemplo() { S.eq.lista = leerJugadores(EJEMPLO[S.eq.modalidad || 'f7']).map(j => ({ mote:j.mote, r:j.r })); pintar(); },
@@ -500,7 +509,7 @@ const ACC = {
   hacersePro() { S.pro = true; S.v = S.vuelve; pintar(true); },
   dictar, sig: avanzar,
   ir(v) { S.v = v; pintar(true); },
-  dia(v) { if (+v > 0 && !S.pro) return ACC.pro(); S.ses = +v; S.abierto = -1; pintar(true); },
+  sesDia(v) { if (+v > 0 && !S.pro) return ACC.pro(); S.ses = +v; S.abierto = -1; pintar(true); },
   abre(v) { S.abierto = S.abierto === +v ? -1 : +v; guardar(); },
   nivel(v) { const [i, n] = v.split(',').map(Number), k = S.ses + '-' + i; S.nivelEj[k] = S.nivelEj[k] === n ? 0 : n; S.abierto = i; pintar(); },
   cambiar(v) {

@@ -118,4 +118,3 @@ document.addEventListener('change', ev => {
   if (viejo) { S.diario.forEach(d => { if (d.quien) d.quien = d.quien.map(m => m === viejo ? nuevo : m); }); S.partidos.forEach(p => Object.values(p.q || {}).forEach(o => { if (viejo in o) { o[nuevo] = o[viejo]; delete o[viejo]; } })); }
   j.mote = nuevo; replan(); pintar();
 });
-pintar();

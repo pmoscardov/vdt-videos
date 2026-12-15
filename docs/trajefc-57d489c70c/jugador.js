@@ -105,7 +105,7 @@ function calendario() {
   const y = b.getFullYear(), m = b.getMonth(), ini = (new Date(y, m, 1).getDay() + 6) % 7, nd = new Date(y, m + 1, 0).getDate(), hechos = new Set(S.diario.map(x => x.f)), ent = S.rama === 'entrenador';
   let c = ['L','M','X','J','V','S','D'].map(x => `<span class="cd">${x}</span>`).join('') + '<span></span>'.repeat(ini);
   for (let i = 1; i <= nd; i++) { const iso = ISO(new Date(y, m, i));
-    c += `<button class="dia ${iso === HOY() ? 'hoy' : ''} ${iso === S.diaSel ? 'sel' : ''}" data-a="dia" data-v="${iso}">${i}<i>${hechos.has(iso) ? '<u class="h"></u>' : ''}${hayPartido(iso) ? '<u class="p"></u>' : ''}${S.cal[iso] === 'entreno' ? '<u class="e"></u>' : ''}</i></button>`; }
+    c += `<button class="dia ${iso === HOY() ? 'hoy' : ''} ${iso === S.diaSel ? 'sel' : ''} ${hayPartido(iso) ? 'par' : ''}" data-a="dia" data-v="${iso}">${i}<i>${hechos.has(iso) ? '<u class="h"></u>' : ''}${hayPartido(iso) ? '<u class="p"></u>' : ''}${S.cal[iso] === 'entreno' ? '<u class="e"></u>' : ''}</i></button>`; }
   const s = S.diaSel, dd = s && S.diario.find(x => x.f === s), pp = s && S.partidos.filter(p => p.iso === s && p.ent === ent);
   return `<div class="tarjeta"><div class="calcab"><button class="mini" data-a="mes" data-v="-1" aria-label="Mes anterior">‹</button><b>${(t => t[0].toUpperCase() + t.slice(1))(b.toLocaleDateString('es-ES', { month:'long', year:'numeric' }))}</b><button class="mini" data-a="mes" data-v="1" aria-label="Mes siguiente">›</button></div>
     <div class="cal">${c}</div><p class="peq gris ley"><u class="h"></u>${ent ? 'Sesión dada' : 'Sesión hecha'} <u class="p"></u>Partido <u class="e"></u>${ent ? 'Entreno' : 'Entreno con el equipo'}</p>
