@@ -384,7 +384,7 @@ function pDatos() {
   }
   return cab(true) + `<h1>Datos del <span class="rojo">partido</span></h1><p class="gris" style="margin-top:8px">${ent ? 'Deja el móvil al banquillo: el que no juega apunta, y se van turnando.' : 'Pásale el móvil a quien te vea jugar: un toque cada vez que pase algo.'}</p>
   <input id="rivalNom" maxlength="30" placeholder="Rival (opcional)" style="width:100%;margin-top:14px;background:var(--marino);border:1.5px solid var(--linea);border-radius:14px;color:#fff;font:inherit;padding:14px">
-  ${(ent ? ['eq_facil', 'eq_medio', 'eq_completo'] : ['yo']).map(k => `<button class="op" data-a="empezarPartido" data-v="${k}"><b>${ent ? DATOS[k].t : 'Empezar a apuntar'}</b>${DATOS[k].d ? `<span class="peq gris" style="display:block">${DATOS[k].d}</span>` : ''}</button>`).join('')}
+  ${(ent ? ['eq_facil', 'eq_medio', 'eq_completo'] : [typeof nivelYo === 'function' ? nivelYo() : 'yo']).map(k => `<button class="op" data-a="empezarPartido" data-v="${k}"><b>${ent ? DATOS[k].t : 'Empezar a apuntar'}</b>${DATOS[k].d ? `<span class="peq gris" style="display:block">${DATOS[k].d}</span>` : ''}</button>`).join('')}
   ${ps.length ? `<div class="tarjeta" style="border-color:var(--rojo)"><div class="eti rojo">Tus ${ps.length} ${ps.length === 1 ? 'partido' : 'partidos'}${S.pro ? '' : ' · Pro'}</div>${S.pro ? `<ul>${analisis(ps, ent).map(x => `<li>${x}</li>`).join('')}</ul>${ent && problemaDeDatos(ps) ? `<p style="margin-top:10px"><b>La semana siguiente trabajará:</b> ${PROBLEMAS[problemaDeDatos(ps)].t.toLowerCase()}.</p>` : ''}` : `<p class="peq gris">El análisis de toda la temporada es parte de Pro.</p><button class="mini on" data-a="pro">Ver Pro</button>`}</div>` : ''}
   ${ps.length ? historial(ps, ent) : ''}
   <button class="mini" data-a="salirDatos">Volver</button>`;
@@ -402,7 +402,7 @@ function pPro() {
   <p class="aviso">Demostración: aquí no se cobra nada y los precios son provisionales. El botón solo desbloquea el contenido para que veas cómo quedaría.</p>` + pie('<button class="btn" data-a="hacersePro">Probar 7 días gratis</button>');
 }
 const PANT = { datos:pDatos, pro:pPro, inicio:pInicio, quiz:pQuiz, listoEq:pListoEq, semana:pSemana, listoYo:pListoYo, ruta:pRuta, ejercicio:pEjercicio };
-function pintar(arriba) { const a = $('#app'); a.innerHTML = PANT[S.v](); guardar(); if (arriba) { window.scrollTo(0, 0); a.classList.remove('entra'); void a.offsetWidth; a.classList.add('entra'); } }
+function pintar(arriba) { const a = $('#app'); a.innerHTML = (PANT[S.v] || PANT.inicio)(); guardar(); if (arriba) { window.scrollTo(0, 0); a.classList.remove('entra'); void a.offsetWidth; a.classList.add('entra'); } }
 function confeti() {
   const c = document.createElement('div'); c.className = 'confeti';
   c.innerHTML = Array.from({ length:36 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${['#E8403C', '#fff', '#b9c3dc'][i % 3]};animation-delay:${Math.random() * .4}s;animation-duration:${1.2 + Math.random()}s"></i>`).join('');
