@@ -18,9 +18,9 @@ const PASOS = {
     { k:'modalidad', t:'uno', q:'¿A qué jugáis?', ops:[['sala','Fútbol sala'],['f7','Fútbol 7'],['f11','Fútbol 11']] },
     { k:'edad', t:'uno', q:'¿Qué edad tienen?', ops:[['6-9','6 a 9 años'],['10-11','10 y 11 años'],['12-13','12 y 13 años'],['14-18','14 a 18 años'],['adultos','Adultos']] },
     { k:'num', t:'num', q:'¿Cuántos suelen venir a entrenar?', min:5, max:25 },
-    { k:'dias', t:'uno', q:'¿Cuántos días entrenáis a la semana?', ops:[['1','Un día'],['2','Dos días'],['3','Tres días']] },
-    { k:'dur', t:'uno', q:'¿Cuánto dura cada entreno?', ops:[['60','60 minutos'],['75','75 minutos'],['90','90 minutos']] },
-    { k:'espacio', t:'uno', q:'¿Cuánto campo tenéis para entrenar?', ops:[['entero','Campo entero'],['medio','Medio campo'],['cuarto','Un cuarto de campo','Lo normal cuando se comparte con otros equipos'],['pista','Pista de fútbol sala o patio']] },
+    { k:'dias', t:'uno', q:'¿Cuántos días entrenáis a la semana?', ops:[['1','Un día'],['2','Dos días'],['3','Tres días'],['4','Cuatro días'],['5','Cinco días']] },
+    { k:'dur', t:'uno', q:'¿Cuánto dura cada entreno?', ops:[['45','45 minutos'],['60','60 minutos'],['75','75 minutos'],['90','90 minutos'],['120','2 horas']] },
+    { k:'espacio', t:'uno', q:'¿Cuánto espacio tenéis para entrenar?', ops:() => S.eq.modalidad === 'sala' ? [['pista','Pista entera'],['mediapista','Media pista','Lo normal cuando se comparte con otro equipo'],['tercio','Un tercio de pista o menos'],['patio','Patio o espacio pequeño']] : [['entero','Campo entero'],['medio','Medio campo'],['cuarto','Un cuarto de campo','Lo normal cuando se comparte con otros equipos'],['pista','Pista de fútbol sala entera'],['mediapista','Media pista de fútbol sala'],['patio','Patio o espacio pequeño']] },
     { k:'material', t:'multi', q:'¿Qué material tienes?', sub:'Marca todo lo que haya. Si falta algo, te digo con qué sustituirlo.', ops:[['conos','Conos'],['petos','Petos'],['porteria','Portería grande'],['miniporterias','Miniporterías'],['balon_por_jugador','Un balón por jugador'],['picas','Picas'],['aros','Aros'],['escalera','Escalera de coordinación'],['vallas','Vallas pequeñas'],['pared','Pared o rebotador']] },
     { k:'lista', t:'fichas', q:'¿Cómo son tus jugadores?', sub:'Pon el dorsal o el mote y toca lo que le define. No hace falta rellenarlos todos.' },
     { k:'problema', t:'uno', q:'¿Qué es lo que más os cuesta ahora?', ops:Object.entries(PROBLEMAS).map(([k, v]) => [k, v.t]) },
@@ -42,7 +42,7 @@ const EJEMPLO = {
   f7:'1: portero, alto, manda mucho\n4: central fuerte pero lento\n5: defiende bien y es rápido\n3: zurdo, defiende, aguanta todo el partido\n8: buen pase, organiza el juego\n7: zurdo, muy rápido, no defiende\n9: tiene gol, remata todo',
   f11:'1: portero, alto, manda mucho\n2: rápido, defiende, aguanta todo el partido\n4: central fuerte pero lento\n5: central alto, defiende bien\n3: zurdo, defiende, rápido\n6: buen pase, organiza el juego\n8: aguanta todo el partido, roba mucho\n10: técnico, buen pase, bajito\n7: muy rápido, regate, no defiende\n11: zurdo, rápido, tiene gol\n9: tiene gol, fuerte, remata todo',
 };
-const TXT = k => ({ sala:'Fútbol sala', entero:'Campo entero', medio_campo:'Medio campo', cuarto:'Un cuarto de campo', pista:'Pista o patio', cierre:'Cierre', ala:'Ala', pivot:'Pívot', f7:'Fútbol 7', f11:'Fútbol 11', '6-9':'6 a 9 años', '10-11':'10 y 11 años', '12-13':'12 y 13 años', '14-18':'14 a 18 años', adultos:'Adultos',
+const TXT = k => ({ sala:'Fútbol sala', entero:'Campo entero', medio_campo:'Medio campo', cuarto:'Un cuarto de campo', pista:'Pista de fútbol sala', mediapista:'Media pista de sala', tercio:'Un tercio de pista', patio:'Patio o espacio pequeño', cierre:'Cierre', ala:'Ala', pivot:'Pívot', f7:'Fútbol 7', f11:'Fútbol 11', '6-9':'6 a 9 años', '10-11':'10 y 11 años', '12-13':'12 y 13 años', '14-18':'14 a 18 años', adultos:'Adultos',
   portero:'Portero', defensa:'Defensa', medio:'Centrocampista', extremo:'Extremo', delantero:'Delantero', empiezo:'Empezando', equipo:'Juega en un equipo', serio:'Compite en serio',
   casa:'En casa', pared:'Patio con pared', campo:'Parque o campo', control:'el control', pase:'el pase', regate:'el regate', tiro:'el tiro' }[k] || k);
 const CHIPS = [['portero','Portero'],['defiende','Defiende bien'],['nodefiende','No defiende'],['rapido','Rápido'],['lento','Lento'],['fuerte','Fuerte'],['alto','Alto'],['bajo','Bajito'],['tecnico','Técnico'],['pase','Buen pase'],['gol','Tiene gol'],['zurdo','Zurdo'],['lider','Manda'],['resistencia','Aguanta']];
@@ -53,6 +53,9 @@ const CONSEJO_ESPACIO = {
   medio:'Con medio campo, usa una mitad para el ejercicio y deja el siguiente ya montado en la otra.',
   cuarto:'Con un cuarto de campo, ejercicios en espacio reducido y partidos de 3 contra 3 o 4 contra 4 por turnos.',
   pista:'En pista, grupos pequeños y rotaciones cortas: que nadie esté parado más de un minuto.',
+  mediapista:'En media pista, un ejercicio montado a lo ancho y grupos de 3 contra 3 o 4 contra 4: que nadie esté parado más de un minuto.',
+  tercio:'Con tan poco espacio, juegos de 2 contra 2 o 3 contra 3 y porterías pequeñas; si sois muchos, haced dos grupos que roten.',
+  patio:'En un patio o espacio pequeño, porterías de conos, grupos pequeños y rotaciones cortas.',
 };
 const SUSTITUTO = { conos:'botellas o mochilas', petos:'camisetas de dos colores', porteria:'dos conos como portería', balon_por_jugador:'un balón cada dos, por parejas' };
 const NOMBRE_MAT = { conos:'conos', petos:'petos', porteria:'portería', balon_por_jugador:'un balón por jugador' };
@@ -143,7 +146,7 @@ function hacerPlan(eq) {
 }
 function hacerSemana(eq, o = {}) {
   const n = +eq.num, vale = e => e.min <= n && e.material.every(m => eq.material.includes(m)) && (!e.alguno || e.alguno.some(m => eq.material.includes(m))), P = PROBLEMAS[eq.problema];
-  const pequeno = eq.espacio === 'cuarto' || eq.espacio === 'pista';
+  const pequeno = ['cuarto', 'pista', 'mediapista', 'tercio', 'patio'].includes(eq.espacio);
   const iE = Math.max(0, ['6-9', '10-11', '12-13', '14-18', 'adultos'].indexOf(eq.edad)), edadOk = e => (e.desde || 0) <= iE && (e.hasta == null || e.hasta >= iE);
   const todos = EJERCICIOS.filter(e => e.fase === 'principal' && e.min <= n && !(pequeno && e.grande) && (!e.solo || e.solo === eq.modalidad) && edadOk(e));
   const nota = e => e.tags.filter(t => P.tags.includes(t)).length + (e.tags.includes(P.tags[0]) ? 1 : 0) + (vale(e) ? 0.5 : 0) + (e.solo ? 0.25 : 0) - (pequeno && e.grande ? 5 : 0);
@@ -156,7 +159,7 @@ function hacerSemana(eq, o = {}) {
   orden = rep.concat(orden.filter(e => !rep.includes(e)));
   const calTodos = EJERCICIOS.filter(e => e.fase === 'calentamiento' && e.min <= n && edadOk(e) && !(pequeno && e.grande)), calVale = calTodos.filter(vale), cal = calVale.length >= 3 ? calVale : calTodos;
   const sem = o.offset || 0;
-  const mins = { 60:[10, 15, 15, 15, 5], 75:[12, 18, 18, 20, 7], 90:[15, 22, 22, 24, 7] }[+eq.dur];
+  const mins = { 45:[8, 10, 10, 12, 5], 60:[10, 15, 15, 15, 5], 75:[12, 18, 18, 20, 7], 90:[15, 22, 22, 24, 7], 120:[18, 30, 30, 34, 8] }[+eq.dur];
   const ses = [];
   for (let d = 0; d < +eq.dias; d++) {
     const ids = [(cal[(d + sem * 3) % (cal.length || 1)] || EJ('rueda')).id, orden[(2 * d) % orden.length].id, orden[(2 * d + 1) % orden.length].id, 'partido', 'calma'];
@@ -269,7 +272,7 @@ function bloque(b, i) {
     <div>${e.facil ? `<button class="mini ${niv < 0 ? 'on' : ''}" data-a="nivel" data-v="${i},-1">Más fácil</button><button class="mini ${niv > 0 ? 'on' : ''}" data-a="nivel" data-v="${i},1">Más difícil</button>` : ''}
     ${e.fase === 'principal' || e.fase === 'calentamiento' ? `<button class="mini" data-a="cambiar" data-v="${i}">Cambiar ejercicio</button>` : ''}</div></details>`;
 }
-const NOMBRE_DIA = ['Primer entreno', 'Segundo entreno', 'Tercer entreno'];
+const NOMBRE_DIA = ['Primer entreno', 'Segundo entreno', 'Tercer entreno', 'Cuarto entreno', 'Quinto entreno'];
 function pSemana() {
   const ses = S.plan.sesiones, s = ses[S.ses];
   const txt = `*${S.eq.nombre} · ${NOMBRE_DIA[S.ses]}* (${S.eq.dur} min)\n` + s.map((b, i) => `${b.min}' ${EJ(S.cambios[S.ses + '-' + i] || b.id).nombre}`).join('\n') + `\n${NORMA_PARTIDO[S.eq.problema]}`;
