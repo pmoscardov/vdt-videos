@@ -59,4 +59,3 @@ Object.assign(ACC, {
   asisGuardar() { const js = S.eq.lista.filter(j => j.mote), A = S.asis; S.diario.push({ f:HOY(), eq:true, seg:+S.eq.dur * 60, ids:[], nombre:`${NOMBRE_DIA[S.ses] || 'Entreno'}, semana ${S.semana}`, quien:js.length ? A.quien.slice() : null, n:js.length ? A.quien.length : A.n, total:js.length || S.eq.num, nota:A.nota });
     S.cal[HOY()] = S.cal[HOY()] || 'entreno'; S.ses = (S.ses + 1) % S.plan.sesiones.length; S.abierto = -1; S.asis = null; confeti(); S.v = 'panel'; pintar(true); },
 });
-pintar();

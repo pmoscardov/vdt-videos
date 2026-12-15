@@ -128,6 +128,12 @@ u.h,u.p,u.e{display:inline-block;width:6px;height:6px;border-radius:50%;text-dec
 .forma .G{border-color:#6fdc8c}.forma .P{border-color:var(--rojo)}.forma b{display:block;font-family:Anton;font-weight:400;font-size:19px}.forma span{display:block;font-size:10px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px}
 .lista{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.lista button{background:none;border:1.5px dashed var(--linea);border-radius:12px;color:var(--gris);font-family:Anton;font-size:19px;height:52px;cursor:pointer;overflow:hidden;text-decoration:line-through}
 .lista button.on{background:var(--rojo);border:1.5px solid var(--rojo);color:#fff;text-decoration:none}
+.jfila{width:100%;background:none;border-left:0;border-right:0;border-bottom:0;color:#fff;font:inherit;text-align:left;cursor:pointer;align-items:center}.jfila>div{flex:1;min-width:0}
+.jnum{display:flex;gap:12px;flex:none}.jnum b{display:block;font-family:Anton;font-weight:400;font-size:17px;text-align:right}.jnum small{display:block;font-size:10px;color:var(--gris);margin-top:-2px}.jnum span{display:block;text-align:right}
+.temas{display:flex;gap:0;overflow-x:auto;margin:4px -20px 0;padding:0 20px 4px;scrollbar-width:none}.temas::-webkit-scrollbar{display:none}.temas .mini{flex:none}
+.ejfila{display:block;width:100%;text-align:left;background:var(--marino);border:1.5px solid var(--linea);border-radius:14px;color:#fff;font:inherit;padding:13px 15px;margin-top:8px;cursor:pointer}.ejfila[hidden]{display:none}.ejfila b{display:block;font-size:16px}.ejfila span{display:block;margin-top:2px}
+.logros{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.logros div{background:var(--marino);border:1.5px solid var(--linea);border-radius:14px;padding:10px 4px;text-align:center;opacity:.45}.logros div.on{opacity:1;border-color:var(--rojo)}.logros i{display:block;font-style:normal;font-size:22px;color:var(--rojo);line-height:1.1}.logros span{display:block;font-size:10.5px;font-weight:700;line-height:1.2;margin-top:4px}
+.enlaces{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.enlaces button{background:var(--marino);border:1.5px solid var(--linea);border-radius:14px;color:#fff;font:inherit;text-align:left;padding:13px 15px;cursor:pointer}.enlaces b{display:block}.enlaces span{font-size:12px;color:var(--gris)}
 .tabsesp{height:84px}
 .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:rgba(14,24,56,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--linea);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:20}
 .tabs button{flex:1;max-width:120px;background:none;border:0;color:var(--gris);font:inherit;font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;cursor:pointer}.tabs button.on{color:var(--rojo)}
@@ -136,11 +142,13 @@ u.h,u.p,u.e{display:inline-block;width:6px;height:6px;border-radius:50%;text-dec
 <body>
 <div id="app"></div>
 <div id="campo"></div>
-<script src="datos.js?v=1612c"></script>
-<script src="ejercicios2.js?v=1612c"></script>
-<script src="ejercicios3.js?v=1612c"></script>
-<script src="app.js?v=1612c"></script>
-<script src="jugador.js?v=1612c"></script>
-<script src="equipo.js?v=1612c"></script>
+<script src="datos.js?v=1612e"></script>
+<script src="ejercicios2.js?v=1612e"></script>
+<script src="ejercicios3.js?v=1612e"></script>
+<script src="ejercicios4.js?v=1612e"></script>
+<script src="app.js?v=1612e"></script>
+<script src="jugador.js?v=1612e"></script>
+<script src="equipo.js?v=1612e"></script>
+<script src="pro.js?v=1612e"></script>
 </body>
 </html>
