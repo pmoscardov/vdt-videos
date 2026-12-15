@@ -31,6 +31,7 @@ jobs:
           IG_ID: ${{ secrets.IG_ID }}
         run: python3 publicador/publicar.py --cola docs/cola-c5367a3bba/cola.json
       - name: Guardar el estado de la cola
+        if: always()
         run: |
           if git diff --quiet -- docs/cola-c5367a3bba/cola.json; then exit 0; fi
           git config user.name "publicador-vdt"

@@ -159,6 +159,8 @@ def main():
     if resumen:
         with open(resumen, "a", encoding="utf-8") as f:
             f.write("\n".join(lineas) + "\n")
+    if any(l.lstrip().startswith(("ERROR", "- ")) and ("ERROR" in l or "CADUCADO" in l) for l in lineas):
+        sys.exit(1)   # el workflow sale en rojo y GitHub avisa por correo; la cola ya está guardada
 
 
 if __name__ == "__main__":
