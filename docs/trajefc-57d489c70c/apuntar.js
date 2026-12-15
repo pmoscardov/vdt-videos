@@ -9,6 +9,12 @@ const apBase = () => location.origin + location.pathname;
 const apWa = t => 'https://wa.me/?text=' + encodeURIComponent(t);
 const apBotones = (link, texto) => `<a class="btn" style="display:block;text-align:center;text-decoration:none" href="${apWa(texto + '\n' + link)}" target="_blank" rel="noopener">Mandar por WhatsApp</a>
   <button class="mini" data-a="apCopiar" data-v="${esc(link)}" style="margin-top:10px">Copiar el enlace</button>`;
+// Botones de cada puesto del banquillo (los usa puestos.js; van aquí porque el enlace se lee al cargar)
+Object.assign(DATOS, {
+  pu_ataque:{ t:'Ataque nuestro', d:'Goles, tiros y llegadas nuestras', b:[['gf','Gol nuestro'],['tf','Tiro nuestro'],['cf','Córner nuestro'],['lla','Llegada nuestra al área'],['gbp','Gol nuestro a balón parado']] },
+  pu_defensa:{ t:'Defensa nuestra', d:'Lo que nos llega, robos y pérdidas', b:[['gc','Gol de ellos'],['tc','Tiro de ellos'],['rec','Robo en su campo'],['robn','Robo en nuestro campo'],['per','Pérdida en nuestro campo'],['dg','Duelo ganado']] },
+  pu_rival:{ t:'Rival', d:'Por dónde nos atacan y su balón parado', b:[['ai','Nos atacan por nuestra izquierda'],['ac','Nos atacan por el centro'],['ad','Nos atacan por nuestra derecha'],['cc','Córner de ellos'],['bpr','Falta peligrosa de ellos'],['ff','Falta que hacemos']] },
+});
 let MODO_AP = false;
 
 // 1) El que apunta: abre el enlace #ap=… En su móvil no se guarda nada de la app del otro.
@@ -29,7 +35,7 @@ let MODO_AP = false;
       S.recibidos = S.recibidos || [];
       if (S.recibidos.includes(d.i)) { S.aviso = 'Ese partido ya estaba guardado.'; }
       else { S.vuelveDatos = S.v === 'datos' ? S.vuelveDatos : S.v; S.v = 'datos';
-        S.vivo = { nivel:d.k, c:d.c || {}, q:d.q || {}, p:d.p || { 1:{}, 2:{} }, ent:!!d.e, rival:d.r || '', fecha:d.f || '', fin:true, h:[], hp:[], parte:1, deFuera:d.a || 'otra persona', id:d.i }; }
+        S.vivo = { nivel:d.k, c:d.c || {}, q:d.q || {}, p:d.p || { 1:{}, 2:{} }, ent:!!d.e, rival:d.r || '', fecha:d.f || '', fin:true, h:[], hp:[], parte:1, deFuera:d.a || 'otra persona', id:d.i, mid:d.m, pu:d.pu, tr:d.tr || {} }; }
     }
   }
 })();
@@ -87,11 +93,11 @@ Object.assign(ACC, {
     S.vivo = { nivel:d.k, c:{}, h:[], hp:[], parte:1, p:{ 1:{}, 2:{} }, ent:!!d.e, rival:d.r, fecha:new Date().toLocaleDateString('es-ES', { day:'numeric', month:'short' }) };
     S.v = 'datos'; pintar(true); },
   apEnviar() { const V = S.vivo, d = S.ap;
-    S.apLink = apBase() + '#vuelta=' + apEnc({ k:V.nivel, e:d.e, c:V.c, q:V.q || {}, p:V.p, r:V.rival, f:V.fecha, i:d.i, a:'otra persona' });
+    S.apLink = apBase() + '#vuelta=' + apEnc({ k:V.nivel, e:d.e, c:V.c, q:V.q || {}, p:V.p, r:V.rival, f:V.fecha, i:d.i, a:'otra persona', m:d.m, pu:d.pu, tr:V.tr || {} });
     S.vivo = null; S.v = 'apHecho'; pintar(true); },
-  apCopiar(v) { if (navigator.clipboard) navigator.clipboard.writeText(v); const b = document.querySelector('[data-a="apCopiar"]'); if (b) b.textContent = 'Copiado'; },
+  apCopiar(v) { if (navigator.clipboard) navigator.clipboard.writeText(v); const b = [...document.querySelectorAll('[data-a="apCopiar"]')].find(x => x.dataset.v === v); if (b) b.textContent = 'Copiado'; },
 });
 const _guardarAp = ACC.guardarPartido;
-ACC.guardarPartido = function () { const V = S.vivo; if (V && V.id) { S.recibidos = S.recibidos || []; S.recibidos.push(V.id); } _guardarAp.call(ACC); };
+ACC.guardarPartido = function () { const V = S.vivo; if (V && V.id) { S.recibidos = S.recibidos || []; S.recibidos.push(V.id); } _guardarAp.call(ACC); const P = S.partidos[S.partidos.length - 1]; if (V && P) { if (V.mid) P.mid = V.mid; if (V.tr) P.tr = V.tr; if (V.pu) P.pu = [V.pu]; guardar(); } };
 if (MODO_AP) ACC.atras = function () {};
 pintar(true);
