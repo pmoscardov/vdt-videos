@@ -22,7 +22,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
 body{font-family:Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,var(--azul1),var(--azul2)) fixed;line-height:1.45}
-#app{max-width:480px;margin:0 auto;padding:18px 18px 110px;min-height:100vh}
+#app{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 30px) 18px 110px;min-height:100vh}
 h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase;margin:0;line-height:1.08;text-wrap:balance}
 h1{font-size:40px}h2{font-size:28px}h3{font-size:19px}
 p{margin:0}
@@ -30,11 +30,11 @@ p{margin:0}
 .rojo{color:var(--rojo)}
 .gris{color:var(--gris)}
 .peq{font-size:13px}
-.cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;min-height:34px}
+.cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;min-height:44px}
 .logo{line-height:1}
 .logo i{font-family:Playfair,serif;font-style:italic;color:var(--gris);font-size:13px;display:block}
 .logo b{font-family:Anton;font-weight:400;color:var(--rojo);font-size:22px;letter-spacing:1px}
-.atras{background:none;border:0;color:var(--gris);font:inherit;font-size:15px;padding:8px 0;cursor:pointer}
+.atras{background:var(--marino);border:1.5px solid var(--linea);border-radius:999px;color:#fff;font:inherit;font-size:15px;font-weight:700;height:44px;padding:0 18px 0 14px;cursor:pointer}
 .barra{height:5px;background:var(--linea);border-radius:3px;overflow:hidden;margin-bottom:26px}
 .barra div{height:100%;background:var(--rojo);transition:width .25s}
 .tarjeta{background:var(--marino);border:1px solid var(--linea);border-radius:16px;padding:16px;margin-top:14px}
@@ -143,14 +143,14 @@ u.h,u.p,u.e{display:inline-block;width:6px;height:6px;border-radius:50%;text-dec
 <body>
 <div id="app"></div>
 <div id="campo"></div>
-<script src="datos.js?v=1612f"></script>
-<script src="ejercicios2.js?v=1612f"></script>
-<script src="ejercicios3.js?v=1612f"></script>
-<script src="ejercicios4.js?v=1612f"></script>
-<script src="app.js?v=1612f"></script>
-<script src="jugador.js?v=1612f"></script>
-<script src="equipo.js?v=1612f"></script>
-<script src="partido.js?v=1612f"></script>
-<script src="pro.js?v=1612f"></script>
+<script src="datos.js?v=1612g"></script>
+<script src="ejercicios2.js?v=1612g"></script>
+<script src="ejercicios3.js?v=1612g"></script>
+<script src="ejercicios4.js?v=1612g"></script>
+<script src="app.js?v=1612g"></script>
+<script src="jugador.js?v=1612g"></script>
+<script src="equipo.js?v=1612g"></script>
+<script src="partido.js?v=1612g"></script>
+<script src="pro.js?v=1612g"></script>
 </body>
 </html>
