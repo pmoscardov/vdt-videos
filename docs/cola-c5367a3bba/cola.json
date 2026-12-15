@@ -769,12 +769,12 @@
       "buffer_id": "6b200b247183951da0d65eb9",
       "trial": "auto",
       "hora": "2026-12-15T17:45:00+01:00",
-      "estado": "pendiente",
+      "estado": "error",
       "texto": "Si eres extremo y encaras siempre a toda velocidad, el defensor ya sabe lo que vas a hacer 👇\n\n3 trucos para fútbol 7:\n🟥 1 · Cambia de ritmo: llega despacio y, en el último metro, arranca con todo.\n🟥 2 · Toca y sigue: si te cierran, pásala al medio y pica al espacio. Te la devuelve y tu marca queda atrás.\n🟥 3 · Hacia dentro: cuando tu compañero pasa por fuera, conduce hacia dentro. El defensor no sabe a quién seguir.\n\n¿Con cuál te quedas? A, cambio de ritmo. B, toca y sigue. C, hacia dentro.\n\nGuárdalo y mándaselo a ese extremo que siempre encara a toda velocidad 📲\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol7 #pachanga #extremo #futbolamateur #regate",
       "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200a8bb887ecaaffd69ed5",
-      "intento": "2026-12-15T16:50:43+00:00",
-      "intentos": 2,
-      "error": "intento 2: HTTP 400 en 17841414815915822/media: {\"error\":{\"message\":\"API access blocked.\",\"code\":200,\"type\":\"OAuthException\",\"error_subcode\":5258005,\"fbtrace_id\":\"AwgDXaH1W2_9U380OPdfUFb\"}}"
+      "intento": "2026-12-15T16:55:39+00:00",
+      "intentos": 3,
+      "error": "HTTP 400 en 17841414815915822/media: {\"error\":{\"message\":\"API access blocked.\",\"code\":200,\"type\":\"OAuthException\",\"error_subcode\":5258005,\"fbtrace_id\":\"AvjmurQscxI1cmLUKdPBERd\"}}"
     },
     {
       "id": "buffer_6b1ebde674fb1334095edf09",
