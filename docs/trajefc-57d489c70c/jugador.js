@@ -292,7 +292,7 @@ const _pSemana = PANT.semana;
   L[i] = { k:'foco', t:'uno', q:'¿Qué quieres mejorar primero?', sub:'Las opciones cambian según tu posición.', ops:() => cfg().focos };
   L.splice(j + 1, 0, { k:'ayuda', t:'uno', q:'¿Entrenas solo o con alguien?', ops:[['solo','Solo'],['ayuda','Con alguien','Un familiar o un amigo que te pase o te lance el balón']] });
   L.splice(L.findIndex(p => p.k === 'tiempo') + 1, 0, { k:'dias', t:'uno', q:'¿Cuántos días a la semana quieres entrenar por tu cuenta?', sub:'Aparte de los entrenos con tu equipo.', ops:[['2','2 días'],['3','3 días'],['4','4 días'],['5','5 días']] }); })();
-const nivelYo = () => 'yo_' + PK(S.yo.pos);
+const nivelYo = () => (typeof claveYo === 'function' ? claveYo() : 'yo_' + PK(S.yo.pos));
 
 // ---------- Acciones ----------
 const _uno = ACC.uno; ACC.uno = function (v) { if (S.rama === 'jugador' && PASOS.jugador[S.paso].k === 'pos' && S.yo.pos !== v) S.yo.foco = null; if (S.rama === 'jugador' && PASOS.jugador[S.paso].k === 'modalidad' && S.yo.modalidad !== v) S.yo.foco = null; _uno.call(ACC, v); };

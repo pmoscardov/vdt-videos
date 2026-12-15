@@ -64,7 +64,7 @@ PANT.apIntro = function () {
   const d = S.ap;
   return `<div class="eti" style="margin-top:22px">Traje FC · apuntar un partido</div><h1>Vas a apuntar el partido ${d.e ? 'del equipo' : 'de'} <span class="rojo">${esc(d.n || (d.e ? '' : 'tu jugador'))}</span></h1>
   <p class="gris" style="margin-top:8px">Un toque cada vez que pase algo. Al terminar, le mandas los datos con un enlace y le entran en su app. En este móvil no se guarda nada.</p>
-  <div class="tarjeta"><div class="eti">Botones</div><ul>${DATOS[d.k].b.map(([, t]) => `<li>${t}</li>`).join('')}</ul></div>
+  <div class="tarjeta"><div class="eti">Lo que vas a contar</div>${typeof chuleta === 'function' ? chuleta(d.k) : `<ul>${DATOS[d.k].b.map(([, t]) => `<li>${t}</li>`).join('')}</ul>`}</div>
   <input id="rivalNom" maxlength="30" placeholder="Rival (opcional)" value="${esc(d.r || '')}" style="width:100%;margin-top:14px;background:var(--marino);border:1.5px solid var(--linea);border-radius:14px;color:#fff;font:inherit;padding:14px">` + pie('<button class="btn" data-a="apEmpezar">Empezar a apuntar</button>');
 };
 PANT.apHecho = function () {

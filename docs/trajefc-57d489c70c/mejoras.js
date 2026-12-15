@@ -69,6 +69,7 @@ PANT.panel = function () {
 const _tabM = ACC.tab; ACC.tab = function (v) { if (v === 'entrenar') (S.pasos = S.pasos || {}).ent = 1; _tabM.call(ACC, v); };
 
 // ---------- Gráficas ----------
+const clavesYo = ps => { const t = {}; ps.forEach(p => { for (const k in p.c || {}) if (EV[k]) t[k] = (t[k] || 0) + p.c[k]; }); return Object.entries(t).sort((a, b) => b[1] - a[1]).map(([k]) => [k, EV[k][0]]); };
 const GR = { a:'#E8403C', b:'#b9c3dc', c:'#ffffff' };
 function barras(series, etiq, cols) {           // series: [[v por grupo], …]
   const n = etiq.length, k = series.length, mx = Math.max(1, ...series.flat()), gw = 96 / n, bw = Math.min(7, (gw - 2) / k), H = 46;
@@ -102,7 +103,7 @@ PANT.graficas = function () {
       h += `<div class="tarjeta"><div class="eti">Minutos en la temporada · solo lo ves tú</div>${L.map(([m, n]) => `<div class="hbar"><span>${esc(m)}</span><i><u style="width:${Math.round(100 * n / mx)}%"></u></i><b>${n}</b></div>`).join('')}
       <p class="peq gris" style="margin-top:8px">Manda a cada uno solo sus minutos:</p><div>${L.map(([m, n]) => `<a class="mini" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`${m}: llevas ${n} minutos jugados esta temporada con ${S.eq.nombre || 'el equipo'}. ¡Sigue así!`)}">${esc(m)}</a>`).join('')}</div></div>`; }
   } else {
-    const ks = (DATOS[nivelYo()] || DATOS.yo).b.filter(([k]) => ps.some(p => cv(p, k))).slice(0, 4);
+    const ks = clavesYo(ps).slice(0, 4);
     ks.forEach(([k, t]) => { h += `<div class="tarjeta"><div class="eti">${t}</div>${barras([U.map(p => cv(p, k))], U.map(etqP), [GR.a])}</div>`; });
     if (!ks.length) h += '<div class="tarjeta"><p class="gris">Tus partidos no tienen datos todavía.</p></div>';
   }
@@ -129,7 +130,7 @@ function imagen() {
     const tf = tramos(ps.filter(p => p.tr), 'gf');
     if (tf.some(Boolean)) { const mx = Math.max(...tf); T('CUÁNDO MARCAMOS', 100, 1080, '40px Anton, Impact, sans-serif', '#E8403C');
       tf.forEach((n, i) => { const h = n / mx * 110, px = 100 + i * 150; x.fillStyle = '#E8403C'; x.fillRect(px, 1220 - h, 110, h); T(TRAMOS_T[i], px + 55, 1255, '600 20px Inter, sans-serif', '#b9c3dc', 'center'); }); }
-  } else { const ks = (DATOS[nivelYo()] || DATOS.yo).b.slice(0, 3);
+  } else { const ks = clavesYo(ps).slice(0, 3);
     ks.forEach(([k, t], i) => caja(ps.reduce((a, p) => a + cv(p, k), 0), t.toLowerCase().slice(0, 18), 100 + i * 300));
     T(`${S.diario.length} sesiones entrenadas`, 100, 790, '64px Anton, Impact, sans-serif'); }
   T('Ya tienes algo que contar en la próxima cerveza.', 540, 1310, 'italic 26px "Playfair Display", serif', 'rgba(255,255,255,.55)', 'center');
