@@ -123,6 +123,11 @@ u.h,u.p,u.e{display:inline-block;width:6px;height:6px;border-radius:50%;text-dec
 .numgr{width:100%;background:none;border:0;border-bottom:2px solid var(--linea);color:#fff;font-family:Anton;font-size:76px;text-align:center;outline:none;padding:0;margin:6px 0 4px;-moz-appearance:textfield}.numgr:focus{border-color:var(--rojo)}.numgr::-webkit-outer-spin-button,.numgr::-webkit-inner-spin-button{-webkit-appearance:none}
 .ruta .nodo,.ruta .nodo:nth-child(even){width:100%;margin-left:0}
 .tabs svg{width:22px;height:22px;flex:none}
+.aviso2{display:flex;flex-direction:column;gap:2px;padding:12px 16px;margin-top:10px}.aviso2 b{text-transform:none}
+.forma{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.forma div{border-radius:12px;padding:8px 2px;text-align:center;background:rgba(255,255,255,.07);border-bottom:3px solid var(--gris);min-width:0}
+.forma .G{border-color:#6fdc8c}.forma .P{border-color:var(--rojo)}.forma b{display:block;font-family:Anton;font-weight:400;font-size:19px}.forma span{display:block;font-size:10px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px}
+.lista{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.lista button{background:none;border:1.5px dashed var(--linea);border-radius:12px;color:var(--gris);font-family:Anton;font-size:19px;height:52px;cursor:pointer;overflow:hidden;text-decoration:line-through}
+.lista button.on{background:var(--rojo);border:1.5px solid var(--rojo);color:#fff;text-decoration:none}
 .tabsesp{height:84px}
 .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:rgba(14,24,56,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--linea);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:20}
 .tabs button{flex:1;max-width:120px;background:none;border:0;color:var(--gris);font:inherit;font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;cursor:pointer}.tabs button.on{color:var(--rojo)}
@@ -131,10 +136,11 @@ u.h,u.p,u.e{display:inline-block;width:6px;height:6px;border-radius:50%;text-dec
 <body>
 <div id="app"></div>
 <div id="campo"></div>
-<script src="datos.js?v=1612b"></script>
-<script src="ejercicios2.js?v=1612b"></script>
-<script src="ejercicios3.js?v=1612b"></script>
-<script src="app.js?v=1612b"></script>
-<script src="jugador.js?v=1612b"></script>
+<script src="datos.js?v=1612c"></script>
+<script src="ejercicios2.js?v=1612c"></script>
+<script src="ejercicios3.js?v=1612c"></script>
+<script src="app.js?v=1612c"></script>
+<script src="jugador.js?v=1612c"></script>
+<script src="equipo.js?v=1612c"></script>
 </body>
 </html>
