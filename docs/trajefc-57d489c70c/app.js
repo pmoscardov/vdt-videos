@@ -5,7 +5,7 @@ const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const EJ = id => EJERCICIOS.find(e => e.id === id) || INDIVIDUALES.find(e => e.id === id);
 
 const VACIO = () => ({ v:'inicio', rama:null, paso:0,
-  eq:{ nombre:'', modalidad:null, edad:null, num:12, dias:null, dur:null, espacio:null, material:[], jugadores:'', lista:[], modoJug:'fichas', problema:null },
+  eq:{ nombre:'', modalidad:null, edad:null, num:12, dias:null, dur:null, espacio:null, material:[], balones:null, jugadores:'', lista:[], modoJug:'fichas', problema:null },
   yo:{ nombre:'', modalidad:null, pos:null, nivel:null, foco:null, tiempo:null, lugar:null },
   plan:null, ruta:null, hechos:0, ses:0, abierto:-1, cambios:{}, nivelEj:{}, ej:0, pro:false, vuelve:'inicio', post:{}, pasoPartido:null, semana:1, notaSemana:'', rival:[], partidos:[], vivo:null });
 let S = VACIO();
@@ -21,7 +21,8 @@ const PASOS = {
     { k:'dias', t:'uno', q:'¿Cuántos días entrenáis a la semana?', ops:[['1','Un día'],['2','Dos días'],['3','Tres días'],['4','Cuatro días'],['5','Cinco días']] },
     { k:'dur', t:'uno', q:'¿Cuánto dura cada entreno?', ops:[['45','45 minutos'],['60','60 minutos'],['75','75 minutos'],['90','90 minutos'],['120','2 horas']] },
     { k:'espacio', t:'uno', q:'¿Cuánto espacio tenéis para entrenar?', ops:() => S.eq.modalidad === 'sala' ? [['pista','Pista entera'],['mediapista','Media pista','Lo normal cuando se comparte con otro equipo'],['tercio','Un tercio de pista o menos'],['patio','Patio o espacio pequeño']] : [['entero','Campo entero'],['medio','Medio campo'],['cuarto','Un cuarto de campo','Lo normal cuando se comparte con otros equipos'],['pista','Pista de fútbol sala entera'],['mediapista','Media pista de fútbol sala'],['patio','Patio o espacio pequeño']] },
-    { k:'material', t:'multi', q:'¿Qué material tienes?', sub:'Marca todo lo que haya. Si falta algo, te digo con qué sustituirlo.', ops:[['conos','Conos'],['petos','Petos'],['porteria','Portería grande'],['miniporterias','Miniporterías'],['balon_por_jugador','Un balón por jugador'],['picas','Picas'],['aros','Aros'],['escalera','Escalera de coordinación'],['vallas','Vallas pequeñas'],['pared','Pared o rebotador']] },
+    { k:'material', t:'multi', q:'¿Qué material tienes?', sub:'Marca todo lo que haya. Si falta algo, te digo con qué sustituirlo.', ops:[['conos','Conos'],['petos','Petos'],['porteria','Portería grande'],['miniporterias','Miniporterías'],['picas','Picas'],['aros','Aros'],['escalera','Escalera de coordinación'],['vallas','Vallas pequeñas'],['pared','Pared o rebotador']] },
+    { k:'balones', t:'uno', q:'¿Cuántos balones tenéis para entrenar?', sub:'Hay ejercicios que piden un balón por jugador y otros que van con uno solo.', ops:[['pocos','Pocos','De uno a tres, o uno por grupo'],['mitad','Uno por cada dos jugadores'],['todos','Uno por jugador o más']] },
     { k:'lista', t:'fichas', q:'¿Cómo son tus jugadores?', sub:'Pon el dorsal o el mote y toca lo que le define. No hace falta rellenarlos todos.' },
     { k:'problema', t:'dos', q:'¿Qué es lo que más os cuesta ahora?', sub:'Puedes elegir hasta dos. El primero que toques es el principal.', ops:Object.entries(PROBLEMAS).map(([k, v]) => [k, v.t]) },
     { k:'datos', t:'uno', q:'¿Vais a apuntar datos en los partidos?', ops:[['si','Sí, el banquillo apunta','Los entrenos se ajustan solos a lo que pase en los partidos'],['no','De momento no','El plan sale de lo que tú nos cuentas. Puedes activarlo cuando quieras']] },
@@ -58,6 +59,13 @@ const CONSEJO_ESPACIO = {
   patio:'En un patio o espacio pequeño, porterías de conos, grupos pequeños y rotaciones cortas.',
 };
 const SUSTITUTO = { conos:'botellas o mochilas', petos:'camisetas de dos colores', porteria:'dos conos como portería', balon_por_jugador:'un balón cada dos, por parejas' };
+// Balones que pide cada ejercicio: por defecto pocos; los marcados con «un balón por jugador», todos; estos, a mano.
+const BAL_EJ = { c_guia:'mitad', c_relevos_color:'pocos', calma:'mitad', c_puerta:'mitad', c_aereos:'mitad', p_duelo_tiros:'mitad', c_golf:'todos', p_2v1_5balones:'mitad', c_circuito4:'mitad', c_mundialito:'pocos' };
+const NIV_BAL = { pocos:0, mitad:1, todos:2 }, TXT_BAL = { pocos:'pocos balones', mitad:'un balón cada dos', todos:'un balón por jugador' };
+const balNec = e => BAL_EJ[e.id] || (e.material.includes('balon_por_jugador') ? 'todos' : 'pocos');
+const balHay = eq => eq.balones || (eq.material.includes('balon_por_jugador') ? 'todos' : 'mitad');
+const balOk = (e, eq) => NIV_BAL[balNec(e)] <= NIV_BAL[balHay(eq)];
+const tieneMat = (eq, m) => m === 'balon_por_jugador' || eq.material.includes(m);
 const NOMBRE_MAT = { conos:'conos', petos:'petos', porteria:'portería', balon_por_jugador:'un balón por jugador' };
 
 // ---------- Motor: de la descripción al plan ----------
@@ -145,10 +153,11 @@ function hacerPlan(eq) {
   return { sistema, porque, roles, suplentes, prios:prios.slice(0, 3), arquetipo, leidos:js.length, sesiones:hacerSemana(eq), codigo:'VDT-' + Math.random().toString(36).slice(2, 6).toUpperCase() };
 }
 function hacerSemana(eq, o = {}) {
-  const n = +eq.num, vale = e => e.min <= n && e.material.every(m => eq.material.includes(m)) && (!e.alguno || e.alguno.some(m => eq.material.includes(m))), P = PROBLEMAS[eq.problema];
+  const n = +eq.num, vale = e => e.min <= n && balOk(e, eq) && e.material.every(m => tieneMat(eq, m)) && (!e.alguno || e.alguno.some(m => eq.material.includes(m))), P = PROBLEMAS[eq.problema];
   const pequeno = ['cuarto', 'pista', 'mediapista', 'tercio', 'patio'].includes(eq.espacio);
   const iE = Math.max(0, ['6-9', '10-11', '12-13', '14-18', 'adultos'].indexOf(eq.edad)), edadOk = e => (e.desde || 0) <= iE && (e.hasta == null || e.hasta >= iE);
-  const todos = EJERCICIOS.filter(e => e.fase === 'principal' && e.min <= n && !(pequeno && e.grande) && (!e.solo || e.solo === eq.modalidad) && edadOk(e));
+  const conBal = l => { const b = l.filter(e => balOk(e, eq)); return b.length >= 6 ? b : l; };
+  const todos = conBal(EJERCICIOS.filter(e => e.fase === 'principal' && e.min <= n && !(pequeno && e.grande) && (!e.solo || e.solo === eq.modalidad) && edadOk(e)));
   const P2 = eq.problema2 && eq.problema2 !== eq.problema ? PROBLEMAS[eq.problema2] : null;
   const notaP = Q => e => e.tags.filter(t => Q.tags.includes(t)).length + (e.tags.includes(Q.tags[0]) ? 1 : 0) + (vale(e) ? 0.5 : 0) + (e.solo ? 0.25 : 0) - (pequeno && e.grande ? 5 : 0);
   const nota = P2 && +eq.dias === 1 ? e => notaP(P)(e) + 0.8 * notaP(P2)(e) : notaP(P);
@@ -161,7 +170,7 @@ function hacerSemana(eq, o = {}) {
   orden = orden.slice(giro).concat(orden.slice(0, giro));
   const rep = (o.repetir || []).map(EJ).filter(e => e && e.fase === 'principal');
   orden = rep.concat(orden.filter(e => !rep.includes(e)));
-  const calTodos = EJERCICIOS.filter(e => e.fase === 'calentamiento' && e.min <= n && edadOk(e) && !(pequeno && e.grande)), calVale = calTodos.filter(vale), cal = calVale.length >= 3 ? calVale : calTodos;
+  const calTodos = conBal(EJERCICIOS.filter(e => e.fase === 'calentamiento' && e.min <= n && edadOk(e) && !(pequeno && e.grande))), calVale = calTodos.filter(vale), cal = calVale.length >= 3 ? calVale : calTodos;
   const sem = o.offset || 0;
   const mins = { 45:[8, 10, 10, 12, 5], 60:[10, 15, 15, 15, 5], 75:[12, 18, 18, 20, 7], 90:[15, 22, 22, 24, 7], 120:[18, 30, 30, 34, 8] }[+eq.dur];
   const ses = [];
@@ -269,14 +278,14 @@ function pListoEq() {
 }
 function bloque(b, i) {
   const clave = S.ses + '-' + i, e = EJ(S.cambios[clave] || b.id), niv = S.nivelEj[clave] || 0;
-  const falta = e.material.filter(m => !S.eq.material.includes(m));
+  const falta = e.material.filter(m => m !== 'balon_por_jugador' && !S.eq.material.includes(m)), sinBal = !balOk(e, S.eq);
   const fase = { calentamiento:'Calentamiento', principal:'Parte principal', partido:'Partido', calma:'Vuelta a la calma' }[e.fase];
   return `<details class="tarjeta bloque" ${S.abierto === i ? 'open' : ''}><summary data-a="abre" data-v="${i}"><span class="min">${b.min}'<small>min</small></span><span><span class="eti" style="margin:0">${fase}</span><b style="display:block;font-size:17px">${e.nombre}</b></span></summary>
     <p style="margin-top:12px">${e.desc}</p>${e.fase === 'partido' ? `<p style="margin-top:8px"><b>${NORMA_PARTIDO[S.eq.problema]}</b></p>` : ''}
     ${dibujo(e.dib)}
     <div class="eti" style="margin-top:14px">Qué corregir</div><ul>${e.corregir.map(c => `<li>${c}</li>`).join('')}</ul>
     ${niv && (niv < 0 ? e.facil : e.dificil) ? `<p style="margin-top:10px"><b>${niv < 0 ? 'Más fácil' : 'Más difícil'}:</b> ${niv < 0 ? e.facil : e.dificil}</p>` : ''}
-    ${falta.length ? `<p class="peq gris" style="margin-top:10px">Te falta: ${falta.map(m => `${NOMBRE_MAT[m]} (usa ${SUSTITUTO[m]})`).join('; ')}.</p>` : ''}
+    ${balNec(e) !== 'pocos' ? `<p class="chips" style="margin-top:10px"><span>${sinBal ? '⚠ ' : ''}Balones: ${TXT_BAL[balNec(e)]}</span></p>` : ''}${sinBal ? `<p class="peq gris" style="margin-top:6px">No tenéis tantos balones: hacedlo por turnos o en grupos más grandes, compartiendo balón.</p>` : ''}${falta.length ? `<p class="peq gris" style="margin-top:10px">Te falta: ${falta.map(m => `${NOMBRE_MAT[m]} (usa ${SUSTITUTO[m]})`).join('; ')}.</p>` : ''}
     <div>${e.facil ? `<button class="mini ${niv < 0 ? 'on' : ''}" data-a="nivel" data-v="${i},-1">Más fácil</button><button class="mini ${niv > 0 ? 'on' : ''}" data-a="nivel" data-v="${i},1">Más difícil</button>` : ''}
     ${e.fase === 'principal' || e.fase === 'calentamiento' ? `<button class="mini" data-a="cambiar" data-v="${i}">Cambiar ejercicio</button>` : ''}</div></details>`;
 }
