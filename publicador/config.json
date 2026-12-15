@@ -1,6 +1,6 @@
 {
-  "activo": true,
-  "nota": "activo=true desde el 14/12/2026 (prueba aprobada por Pablo). Solo publica los elementos en estado 'pendiente'; lo que está 'en_buffer' lo publica Buffer.",
+  "activo": false,
+  "nota": "activo=false desde el 15/12/2026 (Pablo): Meta bloquea la API («API access blocked», 5258005). Todo vuelve a Buffer hasta saber si se puede arreglar. Antes: activo=true desde el 14/12.",
   "cuenta": "lavueltadeltraje",
   "trial_por_defecto": "auto"
 }
