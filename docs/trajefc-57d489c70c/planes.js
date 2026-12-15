@@ -4,7 +4,7 @@ const GRATIS_PARTIDOS = 1;                       // partidos que se pueden apunt
 const PRO_ACC = ['irConv', 'irAsist', 'cambiar', 'otra', 'usarEj'];   // acciones solo Pro
 const LISTA_PRO = {
   entrenador:{ gratis:['Tu sistema de juego y quién juega dónde', 'Tu plantilla con la ficha de cada jugador', 'El primer entreno de la semana, completo, y envío por WhatsApp', 'Apuntar tu primer partido', 'Ver los ejercicios de tu plan'],
-    pro:['Todos los entrenos de la semana, y una semana nueva cada semana', 'La semana cambia según el partido y lo que funcionó', 'Convocatoria y reparto de minutos', 'Pasar lista y asistencia de cada jugador', 'Todos los partidos, con lo que dicen los datos', 'Ficha del próximo rival', 'Biblioteca completa y cambiar cualquier ejercicio'] },
+    pro:['Todos los entrenos de la semana, y una semana nueva cada semana', 'La semana cambia según el partido y lo que funcionó', 'Convocatoria y reparto de minutos', 'Pasar lista y asistencia de cada jugador', 'Todos los partidos, con lo que dicen los datos', 'Análisis con IA de cada partido: hasta 50 por temporada para tu equipo', 'Ficha del próximo rival', 'Biblioteca completa y cambiar cualquier ejercicio'] },
   jugador:{ gratis:['Tu plan según tu posición', `Los ${GRATIS_RUTA} primeros ejercicios de cada sesión`, 'Tu racha y tus logros', 'Apuntar tu primer partido'],
     pro:['La sesión completa, con el reto del día', 'Tus marcas y cómo mejoran', 'Todos tus partidos, con lo que dicen los datos', 'Todos los ejercicios de tu posición', 'Otra sesión cuando quieras'] },
 };
@@ -35,6 +35,7 @@ PANT.pro = function () {
   <div class="tarjeta" style="border-color:var(--rojo)"><div class="eti rojo">Con Pro</div><ul class="ok">${L.pro.map(x => `<li>${x}</li>`).join('')}</ul></div>
   <div class="tarjeta"><div class="eti">Gratis</div><ul>${L.gratis.map(x => `<li>${x}</li>`).join('')}</ul></div>
   <div class="rej"><div class="tarjeta" style="border-color:var(--rojo)"><div class="eti rojo">Anual · el más elegido</div><b style="font-size:22px">${anual}</b><p class="peq gris">al año</p></div><div class="tarjeta"><div class="eti">Mensual</div><b style="font-size:22px">${mes}</b><p class="peq gris">al mes</p></div></div>
+  <p class="peq gris" style="text-align:center">${ent ? 'Cada suscripción vale para un solo equipo. ¿Sois un club con varios equipos? Escríbenos y os hacemos un plan de club.' : 'Cada suscripción vale para un solo jugador.'}</p>
   <p class="aviso">Demostración: aquí no se cobra nada y los precios son provisionales. El botón solo desbloquea el contenido para que veas cómo quedaría.</p>` + pie('<button class="btn" data-a="hacersePro">Probar 7 días gratis</button>');
 };
 // Un solo sitio para que todo lo de pago se vea igual: candado + «Pro»
