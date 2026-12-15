@@ -46,6 +46,10 @@ const EJEMPLO = {
 const TXT = k => ({ sala:'Fútbol sala', entero:'Campo entero', medio_campo:'Medio campo', cuarto:'Un cuarto de campo', pista:'Pista de fútbol sala', mediapista:'Media pista de sala', tercio:'Un tercio de pista', patio:'Patio o espacio pequeño', cierre:'Cierre', ala:'Ala', pivot:'Pívot', f7:'Fútbol 7', f11:'Fútbol 11', '6-9':'6 a 9 años', '10-11':'10 y 11 años', '12-13':'12 y 13 años', '14-18':'14 a 18 años', adultos:'Adultos',
   portero:'Portero', defensa:'Defensa', medio:'Centrocampista', extremo:'Extremo', delantero:'Delantero', empiezo:'Empezando', equipo:'Juega en un equipo', serio:'Compite en serio',
   casa:'En casa', pared:'Patio con pared', campo:'Parque o campo', control:'el control', pase:'el pase', regate:'el regate', tiro:'el tiro' }[k] || k);
+// Ficha corta (16/12/2026): 6 rasgos a la vista y el resto en «Más rasgos»
+const CHIPS_1 = ['portero', 'rapido', 'tecnico', 'pase', 'gol', 'defiende'];
+function chipsJ(i, j) { const mas = (S.masChips || []).includes(i), vis = CHIPS.filter(([k]) => mas || CHIPS_1.includes(k) || j.r[k]);
+  return vis.map(([k, t]) => `<button class="mini ${j.r[k] ? 'on' : ''}" data-a="chip" data-v="${i},${k}">${t}</button>`).join('') + (mas ? '' : `<button class="mini" style="border-style:dashed" data-a="masChips" data-v="${i}">+ Más rasgos</button>`); }
 const CHIPS = [['portero','Portero'],['defiende','Defiende bien'],['nodefiende','No defiende'],['rapido','Rápido'],['lento','Lento'],['fuerte','Fuerte'],['alto','Alto'],['bajo','Bajito'],['tecnico','Técnico'],['pase','Buen pase'],['gol','Tiene gol'],['zurdo','Zurdo'],['lider','Manda'],['resistencia','Aguanta']];
 const CONTRARIO = { rapido:'lento', lento:'rapido', defiende:'nodefiende', nodefiende:'defiende', alto:'bajo', bajo:'alto' };
 const TAM = { sala:5, f7:7, f11:11 };
@@ -228,7 +232,7 @@ function pInicio() {
   return cab(false) + `<h1 style="margin-top:34px;font-size:46px;line-height:1">Traje <span class="rojo">FC</span></h1>
   <p class="cursiva" style="font-size:19px;margin:12px 0 18px">Cuéntame cómo es tu equipo, o cómo eres tú, y te digo qué entrenar.</p>
   <div class="kpi" style="margin:0 0 6px"><div><b>${n}</b><span>Ejercicios de equipo</span></div><div><b>${m}</b><span>Ejercicios individuales</span></div><div><b>2 min</b><span>Para tener tu plan</span></div></div>
-  <button class="op puerta" data-a="rama" data-v="entrenador">Soy entrenador<small>Sistema de juego, entrenos de la semana, convocatoria y datos del partido</small></button>
+  <button class="op puerta" data-a="rama" data-v="entrenador">Soy entrenador<small>Entrenos de la semana, once y reloj del partido, convocatoria, minutos de cada uno y gráficas</small></button>
   <button class="op puerta" data-a="rama" data-v="jugador">Soy jugador<small>Sesiones cortas según tu posición para mejorar por tu cuenta</small></button>
   ${S.plan || S.ruta ? '<div style="margin-top:22px"><button class="mini on" data-a="seguir">Seguir donde lo dejé</button><button class="mini" data-a="borrar">Empezar de cero</button></div>' : ''}` + AVISO;
 }
@@ -258,7 +262,7 @@ function pFichas(o) {
     + pie(`<button class="btn" id="sig" data-a="convertir" ${o.jugadores.trim() ? '' : 'disabled'}>Pasar a fichas</button>`);
   const n = o.lista.filter(j => Object.keys(j.r).length).length;
   return o.lista.map((j, i) => `<div class="tarjeta"><div style="display:flex;gap:8px;align-items:center"><input type="text" class="mote" data-j="${i}" maxlength="12" placeholder="Dorsal o mote" value="${esc(j.mote)}" autocomplete="off" style="margin:0;flex:1"><button class="mini" data-a="delJug" data-v="${i}" style="margin:0" aria-label="Quitar jugador">✕</button></div>
-    <div>${CHIPS.map(([k, t]) => `<button class="mini ${j.r[k] ? 'on' : ''}" data-a="chip" data-v="${i},${k}">${t}</button>`).join('')}</div></div>`).join('')
+    <div>${chipsJ(i, j)}</div></div>`).join('')
     + `<div style="margin-top:8px"><button class="mini" data-a="masJug">+ Añadir jugador</button><button class="mini" data-a="ejemplo">Rellenar un ejemplo</button><button class="mini" data-a="modoJug" data-v="texto">Escribirlo o dictarlo de un tirón</button></div>
     <p class="peq gris" style="margin-top:12px">No pongas nombres completos: con el dorsal o el mote basta.</p>`
     + pie(`<button class="btn" id="sig" data-a="sig" ${n ? '' : 'disabled'}>Continuar${n ? ` · ${n} descrito${n === 1 ? '' : 's'}` : ''}</button>`);
@@ -300,8 +304,8 @@ function pSemana() {
   <p class="peq gris" style="margin-top:12px">${CONSEJO_ESPACIO[S.eq.espacio]}</p>
   ${S.eq.edad === '6-9' ? '<p class="peq gris" style="margin-top:12px">Con 6 a 9 años: explica en 30 segundos y que jueguen. Corrige mientras juegan.</p>' : ''}
   ${s.map(bloque).join('')}
-  <div class="tarjeta"><div class="eti">Invita a tus jugadores</div>${S.pro ? `<p>Código de equipo: <b>${S.plan.codigo}</b></p><p class="peq gris" style="margin-top:4px">Cada jugador recibirá deberes que complementan estos entrenos. Todavía no está en el prototipo.</p>` : '<p class="peq gris">Cada jugador recibe deberes que complementan tus entrenos, y tú ves quién los hace.</p><button class="mini on" data-a="pro">Desbloquear con Pro</button>'}</div>
-  ${S.eq.datos === 'si' ? `<div class="tarjeta" style="border-color:var(--rojo)"><div class="eti rojo">Datos del partido</div><p class="peq gris">El banquillo apunta con el móvil y los entrenos se ajustan a lo que pase. Nivel recomendado por edad: <b>${{ '6-9':'sencillo', '10-11':'sencillo', '12-13':'medio' }[S.eq.edad] || 'completo'}</b>.</p><button class="mini on" data-a="datos">Abrir contador</button></div>` : `<div class="tarjeta"><div class="eti">Modo sin datos</div><p class="peq gris">El plan sale de lo que tú nos cuentas. Si el banquillo apunta datos, se ajusta solo.</p><button class="mini" data-a="activarDatos">Activar datos</button></div>`}
+  <div class="tarjeta"><div class="eti">Invita a tus jugadores</div>${S.pro ? `<p>Código de equipo: <b>${S.plan.codigo}</b></p><p class="peq gris" style="margin-top:4px">Cada jugador recibirá deberes que complementan estos entrenos. Llegará con la app final.</p>` : '<p class="peq gris">Cada jugador recibe deberes que complementan tus entrenos, y tú ves quién los hace.</p><button class="mini on" data-a="pro">Desbloquear con Pro</button>'}</div>
+  ${S.eq.datos === 'si' ? `<div class="tarjeta" style="border-color:var(--rojo)"><div class="eti rojo">Datos del partido</div><p class="peq gris">El banquillo apunta con el móvil y los entrenos se ajustan a lo que pase. Nivel recomendado por edad: <b>${{ '6-9':'sencillo', '10-11':'sencillo', '12-13':'medio' }[S.eq.edad] || 'completo'}</b>.</p><button class="mini on" data-a="datos">Apuntar un partido</button></div>` : `<div class="tarjeta"><div class="eti">Modo sin datos</div><p class="peq gris">El plan sale de lo que tú nos cuentas. Si el banquillo apunta datos, se ajusta solo.</p><button class="mini" data-a="activarDatos">Activar datos</button></div>`}
   <div class="tarjeta"><div class="eti">Después del entreno</div><p class="peq gris">¿Cómo salió cada parte?</p>
     ${[1, 2].map(i => { const e = EJ(S.cambios[S.ses + '-' + i] || s[i].id), val = S.post[S.ses + '-' + i];
       return `<p style="margin-top:10px"><b>${e.nombre}</b></p><div>${[[1, 'Bien'], [0, 'Regular'], [-1, 'No salió']].map(([n, t]) => `<button class="mini ${val === n ? 'on' : ''}" data-a="post" data-v="${i},${n}">${t}</button>`).join('')}</div>`; }).join('')}
@@ -327,8 +331,8 @@ function pRuta() {
   return cab(true) + `<h1>La ruta de <span class="rojo">${esc(S.yo.nombre)}</span></h1><p class="gris" style="margin-top:8px">${fin ? 'Primer tramo completado. Racha: 1 día.' : `Ejercicio ${S.hechos + 1} de ${S.ruta.length}. Toca el que está en rojo.`}</p>
   <div class="ruta">${S.ruta.map((r, i) => { const e = EJ(r.id), est = i < S.hechos ? 'hecho' : i === S.hechos ? 'ahora' : 'cerrado';
     return `<button class="nodo ${est}" data-a="nodo" data-v="${i}"><span class="bola">${i < S.hechos ? '✓' : i + 1}</span><span><b>${e.nombre}</b><span class="peq gris">${e.seg} s${r.vuelta > 1 ? ' · ' + r.vuelta + '.ª vuelta' : ''}${i >= GRATIS_RUTA && !S.pro ? ' · Pro' : ''}</span></span></button>`; }).join('')}</div>
-  ${S.notaRuta ? `<div class="tarjeta" style="border-color:var(--rojo)"><div class="eti rojo">Qué ha cambiado</div><p>${S.notaRuta}</p></div>` : ''}${S.yo.datos === 'si' ? `<div class="tarjeta" style="border-color:var(--rojo)"><div class="eti rojo">Datos de tus partidos</div><p class="peq gris">Que te apunten lo que haces: tu ruta cambia según en qué falles.</p><button class="mini on" data-a="datos">Abrir contador</button></div>` : `<div class="tarjeta"><div class="eti">Modo sin datos</div><p class="peq gris">Tu ruta sale de lo que tú nos cuentas. Si alguien apunta tus partidos, se ajusta sola.</p><button class="mini" data-a="activarDatos">Activar datos</button></div>`}
-  <div class="tarjeta"><div class="eti">¿Tu entrenador usa la app?</div><p class="peq gris">Con su código de equipo verás aquí los deberes que complementan sus entrenos. Todavía no está en el prototipo.</p></div>` + AVISO;
+  ${S.notaRuta ? `<div class="tarjeta" style="border-color:var(--rojo)"><div class="eti rojo">Qué ha cambiado</div><p>${S.notaRuta}</p></div>` : ''}${S.yo.datos === 'si' ? `<div class="tarjeta" style="border-color:var(--rojo)"><div class="eti rojo">Datos de tus partidos</div><p class="peq gris">Que te apunten lo que haces: tu ruta cambia según en qué falles.</p><button class="mini on" data-a="datos">Apuntar un partido</button></div>` : `<div class="tarjeta"><div class="eti">Modo sin datos</div><p class="peq gris">Tu ruta sale de lo que tú nos cuentas. Si alguien apunta tus partidos, se ajusta sola.</p><button class="mini" data-a="activarDatos">Activar datos</button></div>`}
+  <div class="tarjeta"><div class="eti">¿Tu entrenador usa la app?</div><p class="peq gris">Con su código de equipo verás aquí los deberes que complementan sus entrenos. Llegará con la app final.</p></div>` + AVISO;
 }
 function pEjercicio() {
   const r = S.ruta[S.ej], e = EJ(r.id);
@@ -479,6 +483,7 @@ const ACC = {
   multi(v) { const a = obj()[PASOS[S.rama][S.paso].k], i = a.indexOf(v); i < 0 ? a.push(v) : a.splice(i, 1); pintar(); },
   num(v) { const p = PASOS[S.rama][S.paso]; S.eq.num = Math.max(p.min, Math.min(p.max, S.eq.num + +v)); pintar(); },
   ejemplo() { S.eq.lista = leerJugadores(EJEMPLO[S.eq.modalidad || 'f7']).map(j => ({ mote:j.mote, r:j.r })); pintar(); },
+  masChips(v) { (S.masChips = S.masChips || []).push(+v); const y = window.scrollY; pintar(); window.scrollTo(0, y); },
   chip(v) { const [i, k] = v.split(','), r = S.eq.lista[+i].r; if (r[k]) delete r[k]; else { r[k] = 1; if (CONTRARIO[k]) delete r[CONTRARIO[k]]; } const y = window.scrollY; pintar(); window.scrollTo(0, y); },
   masJug() { S.eq.lista.push({ mote:'', r:{} }); pintar(); },
   delJug(v) { S.eq.lista.splice(+v, 1); if (!S.eq.lista.length) S.eq.lista.push({ mote:'', r:{} }); pintar(); },
