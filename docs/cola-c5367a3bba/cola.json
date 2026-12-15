@@ -1,6 +1,6 @@
 {
   "nota": "Cola de Instagram de VDT. estado: pendiente (la publica nuestro publicador) · en_buffer (la publica Buffer; el publicador la ignora) · publicando · publicado · error · caducado · pausado.",
-  "actualizado": "2026-12-15T08:40:06+01:00",
+  "actualizado": "2026-12-15T22:53:45+01:00",
   "items": [
     {
       "id": "pareja_de_cubarsi_v4",
@@ -711,7 +711,7 @@
       "buffer_id": "6b1d6b1cbc9ba00e32745567",
       "trial": "auto",
       "hora": "2026-12-15T09:00:00+01:00",
-      "estado": "en_buffer",
+      "estado": "publicado",
       "texto": "Dicen que casi no entraba. Que regateaba una vez cada cinco partidos. Y él mismo lo dijo: «no soy Casemiro».\nPero ganó 6 Champions 👀\n\n465 partidos con el Madrid. 9 temporadas de Liga sin bajar del 92 % de acierto en el pase. Y se fue en la cima: Wembley, córner suyo, cabezazo de Carvajal y récord de Gento igualado.\n\n¿Qué era Kroos? A, un genio que hacía fácil el fútbol. B, un tipo con suerte al que tapaba Casemiro 👇\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#Kroos #RealMadrid #Champions #LaLiga #futbol",
       "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b1d69c176dbfb0a597963d5"
     },
@@ -722,7 +722,7 @@
       "buffer_id": "6b1ebdea5764005428885f55",
       "trial": "auto",
       "hora": "2026-12-15T11:00:00+01:00",
-      "estado": "en_buffer",
+      "estado": "publicado",
       "texto": "Barça 2011, Madrid 2017 o City 2023: un solo once, uno por puesto. ⚽\nSin opiniones: en cada puesto, el dato que importa en ese puesto (porterías a cero, pases clave, balones robados, regates, goles…). Si empatan, decide la final.\nY acaba en empate arriba… ¿Quién desempata? 👇\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#futbol #championsleague #realmadrid #fcbarcelona #mancity",
       "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b1ea4e327e599f27e67d10e"
     },
@@ -733,7 +733,7 @@
       "buffer_id": "6b200b5e99ba246cf2a373e5",
       "trial": "auto",
       "hora": "2026-12-15T13:00:00+01:00",
-      "estado": "en_buffer",
+      "estado": "publicado",
       "texto": "Dicen que Casemiro es el mejor escudo que ha tenido el Real Madrid. Revisé sus 209 partidos de Liga y lo comparé con Busquets, Rodri y Tchouaméni 👇\n\n🟥 Entradas: Casemiro, el primero (más de 3 cada 90 minutos).\n🟥 Intercepciones: Casemiro otra vez.\n⬜ Duelos ganados: Tchouaméni 65 %. Casemiro 57 %, el último.\n⬜ Lo regatean: a Tchouaméni casi nunca. A Casemiro, casi el triple.\n⬜ Por arriba manda Rodri: gana 7 de cada 10.\n⬜ Pase: Tchouaméni 92 %. Casemiro 86 %, otra vez el último.\n🟥 Eso sí: Casemiro marcó 24 goles, más que los otros tres juntos.\n\nTres para Casemiro, tres para Tchouaméni. Empate.\nDesempata tú: ¿A, Casemiro, o B, Tchouaméni?\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#realmadrid #casemiro #tchouameni #laliga #futbol",
       "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200aa1a895678db58e571f"
     },
@@ -744,33 +744,9 @@
       "buffer_id": "6b200b831bacbf95aed566da",
       "trial": "auto",
       "hora": "2026-12-15T14:30:00+01:00",
-      "estado": "en_buffer",
+      "estado": "publicado",
       "texto": "¿Lateral? No todos son iguales. Hay 4 tipos, y cada uno te cambia el equipo 👇\n\n1️⃣ Defensivo: se queda atrás, cierra su banda y cubre al central. Su error: quedarse un metro más atrás que el resto y romper el fuera de juego.\n2️⃣ Ofensivo: su extremo se va hacia dentro y él dobla por fuera y centra. El error clásico: que suban los dos a la vez. Dos centrales contra tres.\n3️⃣ Carrilero: con balón es un extremo; sin balón, son cinco atrás. Su error: quedarse arriba.\n4️⃣ Invertido: se mete por dentro y es un centrocampista más. El peligro: la contra por su banda.\n\nEl lateral perfecto sabe hacer las cuatro cosas.\n¿El mejor de la historia? A Roberto Carlos · B Cafú · C Dani Alves · D Marcelo\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#futbol #tactica #lateral #robertocarlos #marcelo",
       "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200aa7a895678db58e5727"
-    },
-    {
-      "id": "buffer_6b1ea0f774fb13340955d591",
-      "tema": "El 6 es el puesto más incomprendido del campo. Estas son s…",
-      "version": "",
-      "buffer_id": "6b1ea0f774fb13340955d591",
-      "trial": "auto",
-      "hora": "2026-12-15T21:15:00+01:00",
-      "estado": "en_buffer",
-      "texto": "El 6 es el puesto más incomprendido del campo. Estas son sus 5 tareas 👇\n\n🟥 1. El filtro: entre su 10 y tus centrales. Corta el pase antes de que salga.\n🟥 2. La posición: no persigas. Entre el balón y tu portería, y bascula.\n🟥 3. El primer pase: recupera y juega rápido hacia delante.\n🟥 4. La vigilancia: cuando tu equipo ataca, tú te quedas detrás del balón.\n🟥 5. La cobertura: si tu central sale, tú bajas a su sitio.\n\n❌ El error: entrar a lo loco. Mejor aguanta y espera la ayuda.\n\nGuárdalo y mándaselo a tu 6 📲\n¿A quién te explico ahora: un jugador o un sistema? 👇\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol #pivote #tactica #futbolamateur #entrenador",
-      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b1e8db475ca88f1d01c6919",
-      "nota": "15/12: la vía propia falló (Meta: API access blocked); pasa a Buffer"
-    },
-    {
-      "id": "buffer_6b200b247183951da0d65eb9",
-      "tema": "Si eres extremo y encaras siempre a toda velocidad, el def…",
-      "version": "",
-      "buffer_id": "6b200b247183951da0d65eb9",
-      "trial": "auto",
-      "hora": "2026-12-15T22:15:00+01:00",
-      "estado": "en_buffer",
-      "texto": "Si eres extremo y encaras siempre a toda velocidad, el defensor ya sabe lo que vas a hacer 👇\n\n3 trucos para fútbol 7:\n🟥 1 · Cambia de ritmo: llega despacio y, en el último metro, arranca con todo.\n🟥 2 · Toca y sigue: si te cierran, pásala al medio y pica al espacio. Te la devuelve y tu marca queda atrás.\n🟥 3 · Hacia dentro: cuando tu compañero pasa por fuera, conduce hacia dentro. El defensor no sabe a quién seguir.\n\n¿Con cuál te quedas? A, cambio de ritmo. B, toca y sigue. C, hacia dentro.\n\nGuárdalo y mándaselo a ese extremo que siempre encara a toda velocidad 📲\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol7 #pachanga #extremo #futbolamateur #regate",
-      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200a8bb887ecaaffd69ed5",
-      "nota": "15/12: la vía propia falló (Meta: API access blocked); pasa a Buffer"
     },
     {
       "id": "buffer_6b1ebde674fb1334095edf09",
@@ -779,7 +755,7 @@
       "buffer_id": "6b1ebde674fb1334095edf09",
       "trial": "auto",
       "hora": "2026-12-15T19:45:00+01:00",
-      "estado": "en_buffer",
+      "estado": "publicado",
       "texto": "Barça 2011, Madrid 2017 o City 2023: un solo once, uno por puesto. ⚽\nSin opiniones: en cada puesto, el dato que importa en ese puesto (porterías a cero, pases clave, balones robados, regates, goles…). Si empatan, decide la final.\nY acaba en empate arriba… ¿Quién desempata? 👇\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#futbol #championsleague #realmadrid #fcbarcelona #mancity",
       "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b1ea4e1936793d3fd2a26f4"
     },
@@ -790,7 +766,7 @@
       "buffer_id": "6b200b3a333fdb9bb51e5f1c",
       "trial": "auto",
       "hora": "2026-12-15T20:15:00+01:00",
-      "estado": "en_buffer",
+      "estado": "publicado",
       "texto": "Ningún jugador del Barça perdió más balones que Messi 👇\n\n🟥 3.628 veces, solo en la Liga.\n🟥 Más que Iniesta, Neymar y Suárez juntos.\n\nSuena fatal… hasta que ves por qué:\n⚪ Regateó a un rival 2.944 veces. Más que los siete siguientes del Barça juntos.\n⚪ Y por cada 100 veces que tocó el balón, lo perdió menos que Neymar y menos que Suárez.\n\nNo lo perdía por malo. Lo perdía porque nunca dejó de intentarlo.\n\n¿Y tú? A, prefieres al que arriesga y la pierde. B, al que nunca la pierde, pero nunca arriesga.\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#messi #barça #fcbarcelona #laliga #futbol",
       "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200af0573de89dc637c732"
     },
@@ -801,9 +777,21 @@
       "buffer_id": "6b1dadc0bc9ba00e3287e3d1",
       "trial": "auto",
       "hora": "2026-12-15T20:45:00+01:00",
-      "estado": "en_buffer",
+      "estado": "publicado",
       "texto": "Mbappé es el delantero que menos corre de LaLiga: 8,5 km por partido. De 114 jugadores de campo, solo un central corre menos 😳\n\nY aun así es el 4.º que más decide. Porque correr no da goles: sprintar, sí.\nAhí manda Raphinha: 25 sprints por partido, el primero de la Liga. Mbappé, 13.\n\nLa diferencia de verdad está en cuándo:\nMbappé: 17 sprints contra los grandes, 11 contra los flojos.\nRaphinha: 24 y 24. Siempre igual.\n\nEn el Clásico, Mbappé hizo 22 sprints, marcó dos y ganó. Pero en las tres derrotas del Madrid: 10 sprints y un gol.\n\nMbappé no es vago. Elige sus noches. Raphinha las juega todas.\n\n¿A quién prefieres? A: el de las noches grandes. B: el de todas las noches 👇\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#Mbappe #Raphinha #LaLiga #RealMadrid #Barcelona",
       "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b1dada69cca01611712d65f"
+    },
+    {
+      "id": "buffer_6b1ea0f774fb13340955d591",
+      "tema": "El 6 es el puesto más incomprendido del campo. Estas son s…",
+      "version": "",
+      "buffer_id": "6b1ea0f774fb13340955d591",
+      "trial": "auto",
+      "hora": "2026-12-15T21:15:00+01:00",
+      "estado": "publicado",
+      "texto": "El 6 es el puesto más incomprendido del campo. Estas son sus 5 tareas 👇\n\n🟥 1. El filtro: entre su 10 y tus centrales. Corta el pase antes de que salga.\n🟥 2. La posición: no persigas. Entre el balón y tu portería, y bascula.\n🟥 3. El primer pase: recupera y juega rápido hacia delante.\n🟥 4. La vigilancia: cuando tu equipo ataca, tú te quedas detrás del balón.\n🟥 5. La cobertura: si tu central sale, tú bajas a su sitio.\n\n❌ El error: entrar a lo loco. Mejor aguanta y espera la ayuda.\n\nGuárdalo y mándaselo a tu 6 📲\n¿A quién te explico ahora: un jugador o un sistema? 👇\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol #pivote #tactica #futbolamateur #entrenador",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b1e8db475ca88f1d01c6919",
+      "nota": "15/12: la vía propia falló (Meta: API access blocked); pasa a Buffer"
     },
     {
       "id": "buffer_6b1d7440e4127730e16f7eb6",
@@ -812,9 +800,21 @@
       "buffer_id": "6b1d7440e4127730e16f7eb6",
       "trial": "auto",
       "hora": "2026-12-15T21:45:00+01:00",
-      "estado": "en_buffer",
+      "estado": "publicado",
       "texto": "Chicharito fue el primer mexicano en llegar a 50 goles: en un Mundial, contra Corea del Sur 🏆\n\nPero 27 de sus 52 fueron en amistosos. En oficiales manda Borgetti.\n\n¿Chicharito o Borgetti? Te leo 👇\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#Chicharito #Borgetti #Mundial #Mexico #Futbol",
       "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b1d73ec76dbfb0a59796aff"
+    },
+    {
+      "id": "buffer_6b200b247183951da0d65eb9",
+      "tema": "Si eres extremo y encaras siempre a toda velocidad, el def…",
+      "version": "",
+      "buffer_id": "6b200b247183951da0d65eb9",
+      "trial": "auto",
+      "hora": "2026-12-15T22:15:00+01:00",
+      "estado": "publicado",
+      "texto": "Si eres extremo y encaras siempre a toda velocidad, el defensor ya sabe lo que vas a hacer 👇\n\n3 trucos para fútbol 7:\n🟥 1 · Cambia de ritmo: llega despacio y, en el último metro, arranca con todo.\n🟥 2 · Toca y sigue: si te cierran, pásala al medio y pica al espacio. Te la devuelve y tu marca queda atrás.\n🟥 3 · Hacia dentro: cuando tu compañero pasa por fuera, conduce hacia dentro. El defensor no sabe a quién seguir.\n\n¿Con cuál te quedas? A, cambio de ritmo. B, toca y sigue. C, hacia dentro.\n\nGuárdalo y mándaselo a ese extremo que siempre encara a toda velocidad 📲\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol7 #pachanga #extremo #futbolamateur #regate",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200a8bb887ecaaffd69ed5",
+      "nota": "15/12: la vía propia falló (Meta: API access blocked); pasa a Buffer"
     },
     {
       "id": "buffer_6b200b566d8133d02b39e18a",
@@ -823,7 +823,7 @@
       "buffer_id": "6b200b566d8133d02b39e18a",
       "trial": "auto",
       "hora": "2026-12-15T22:45:00+01:00",
-      "estado": "en_buffer",
+      "estado": "publicado",
       "texto": "Dicen que Casemiro es el mejor escudo que ha tenido el Real Madrid. Revisé sus 209 partidos de Liga y lo comparé con Busquets, Rodri y Tchouaméni 👇\n\n🟥 Entradas: Casemiro, el primero (más de 3 cada 90 minutos).\n🟥 Intercepciones: Casemiro otra vez.\n⬜ Duelos ganados: Tchouaméni 65 %. Casemiro 57 %, el último.\n⬜ Lo regatean: a Tchouaméni casi nunca. A Casemiro, casi el triple.\n⬜ Por arriba manda Rodri: gana 7 de cada 10.\n⬜ Pase: Tchouaméni 92 %. Casemiro 86 %, otra vez el último.\n🟥 Eso sí: Casemiro marcó 24 goles, más que los otros tres juntos.\n\nTres para Casemiro, tres para Tchouaméni. Empate.\nDesempata tú: ¿A, Casemiro, o B, Tchouaméni?\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#realmadrid #casemiro #tchouameni #laliga #futbol",
       "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200aa0573de89dc637c6cd"
     },
@@ -850,12 +850,232 @@
       "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b1ea4e5ee74fb26b3c1c281"
     },
     {
+      "id": "buffer_6b200b85333fdb9bb51e846a",
+      "tema": "¿Lateral? No todos son iguales. Hay 4 tipos, y cada uno te…",
+      "version": "",
+      "buffer_id": "6b200b85333fdb9bb51e846a",
+      "trial": "auto",
+      "hora": "2026-12-16T00:45:00+01:00",
+      "estado": "en_buffer",
+      "texto": "¿Lateral? No todos son iguales. Hay 4 tipos, y cada uno te cambia el equipo 👇\n\n1️⃣ Defensivo: se queda atrás, cierra su banda y cubre al central. Su error: quedarse un metro más atrás que el resto y romper el fuera de juego.\n2️⃣ Ofensivo: su extremo se va hacia dentro y él dobla por fuera y centra. El error clásico: que suban los dos a la vez. Dos centrales contra tres.\n3️⃣ Carrilero: con balón es un extremo; sin balón, son cinco atrás. Su error: quedarse arriba.\n4️⃣ Invertido: se mete por dentro y es un centrocampista más. El peligro: la contra por su banda.\n\nEl lateral perfecto sabe hacer las cuatro cosas.\n¿El mejor de la historia? A Roberto Carlos · B Cafú · C Dani Alves · D Marcelo\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#futbol #tactica #lateral #robertocarlos #marcelo",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200aa95bb306a184be4056"
+    },
+    {
+      "id": "buffer_6b200b0e1bacbf95aed53e93",
+      "tema": "Con este saque de banda marcas gol sin regatear a nadie… y…",
+      "version": "",
+      "buffer_id": "6b200b0e1bacbf95aed53e93",
+      "trial": "auto",
+      "hora": "2026-12-16T01:30:00+01:00",
+      "estado": "en_buffer",
+      "texto": "Con este saque de banda marcas gol sin regatear a nadie… y en tu pachanga nadie lo ensaya 👇\n\n🟥 Dos cerca del que saca: uno delante y otro detrás, en fila.\n🟥 Uno más en el punto de penalti, esperando.\n🟥 El que saca bota el balón una vez: esa es la señal.\n🟥 El primero viene corto a pedirla y se lleva a su marcador.\n🟥 El segundo arranca a su espalda, por la banda, hacia el fondo.\n🟥 Saque largo al espacio, llega solo, la pone atrás… y el del punto de penalti la empuja.\n\nFunciona porque todos miran al que viene corto… y nadie vigila al que corre a su espalda.\n\nGuárdalo y mándaselo a tu equipo 📲\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol7 #pachanga #saquedebanda #futbolamateur #jugadaensayada",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200a851af5426fa24e766e"
+    },
+    {
+      "id": "buffer_6b200b31333fdb9bb51e59f5",
+      "tema": "Si eres extremo y encaras siempre a toda velocidad, el def…",
+      "version": "",
+      "buffer_id": "6b200b31333fdb9bb51e59f5",
+      "trial": "auto",
+      "hora": "2026-12-16T02:15:00+01:00",
+      "estado": "en_buffer",
+      "texto": "Si eres extremo y encaras siempre a toda velocidad, el defensor ya sabe lo que vas a hacer 👇\n\n3 trucos para fútbol 7:\n🟥 1 · Cambia de ritmo: llega despacio y, en el último metro, arranca con todo.\n🟥 2 · Toca y sigue: si te cierran, pásala al medio y pica al espacio. Te la devuelve y tu marca queda atrás.\n🟥 3 · Hacia dentro: cuando tu compañero pasa por fuera, conduce hacia dentro. El defensor no sabe a quién seguir.\n\n¿Con cuál te quedas? A, cambio de ritmo. B, toca y sigue. C, hacia dentro.\n\nGuárdalo y mándaselo a ese extremo que siempre encara a toda velocidad 📲\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol7 #pachanga #extremo #futbolamateur #regate",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200a8d05b2060c46fe0824"
+    },
+    {
+      "id": "buffer_6b2146f367c669f021e6ea06",
+      "tema": "Dicen que el Messi contra Cristiano estuvo igualado. 16-11…",
+      "version": "",
+      "buffer_id": "6b2146f367c669f021e6ea06",
+      "trial": "auto",
+      "hora": "2026-12-16T03:00:00+01:00",
+      "estado": "en_buffer",
+      "texto": "Dicen que el Messi contra Cristiano estuvo igualado. 16-11. ¿Igualado? 🤔\n\nSe enfrentaron 36 veces, entre clubes y selecciones. El equipo de Messi ganó 16, el de Cristiano 11 y hubo 9 empates.\n\nEn goles, casi iguales: 22 a 21. En LaLiga, 18 Clásicos: Messi ganó 10 y Cristiano 4. En Champions, dos victorias cada uno, pero la final de 2009 fue de Messi, y de cabeza.\n\nEl giro: en la Copa del Rey, Cristiano 5 goles y Messi 0.\n\n¿Messi le tenía tomada la medida? A, sí. B, no, estuvo igualado. Te leo 👇\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#Messi #Cristiano #CR7 #ElClasico #Futbol",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b2146a666bc6a9751c6c44b"
+    },
+    {
+      "id": "buffer_6b200b441bacbf95aed54f5e",
+      "tema": "Ningún jugador del Barça perdió más balones que Messi",
+      "version": "",
+      "buffer_id": "6b200b441bacbf95aed54f5e",
+      "trial": "auto",
+      "hora": "2026-12-16T03:45:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "Ningún jugador del Barça perdió más balones que Messi 👇\n\n🟥 3.628 veces, solo en la Liga.\n🟥 Más que Iniesta, Neymar y Suárez juntos.\n\nSuena fatal… hasta que ves por qué:\n⚪ Regateó a un rival 2.944 veces. Más que los siete siguientes del Barça juntos.\n⚪ Y por cada 100 veces que tocó el balón, lo perdió menos que Neymar y menos que Suárez.\n\nNo lo perdía por malo. Lo perdía porque nunca dejó de intentarlo.\n\n¿Y tú? A, prefieres al que arriesga y la pierde. B, al que nunca la pierde, pero nunca arriesga.\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#messi #barça #fcbarcelona #laliga #futbol",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200af31af5426fa24e770d"
+    },
+    {
+      "id": "buffer_6b214e2f5054062236530433",
+      "tema": "¿Dónde quedaría tu equipo si los partidos acabaran en el m…",
+      "version": "",
+      "buffer_id": "6b214e2f5054062236530433",
+      "trial": "auto",
+      "hora": "2026-12-16T04:30:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "¿Dónde quedaría tu equipo si los partidos acabaran en el minuto 75? ⏱️\n\nBorramos los goles de los últimos 15 minutos de los 162 partidos de LaLiga. El Barça ni se mueve. El Madrid y el Atlético pierden cinco puntos cada uno. El Elche sale del descenso y el Levante cae en él.\n\nY hay un equipo al que los finales le están arruinando la temporada: 8 goles recibidos después del 75. Sin ellos tendría 7 puntos más y sería quinto, no decimotercero. El Espanyol.\n\n¿Y el tuyo? Dímelo abajo 👇\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#LaLiga #RealMadrid #Barça #Atleti #Futbol",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b2146b1e03d054b4f5578e8"
+    },
+    {
+      "id": "buffer_6b200b616d8133d02b39e25a",
+      "tema": "Dicen que Casemiro es el mejor escudo que ha tenido el Rea…",
+      "version": "",
+      "buffer_id": "6b200b616d8133d02b39e25a",
+      "trial": "auto",
+      "hora": "2026-12-16T05:15:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "Dicen que Casemiro es el mejor escudo que ha tenido el Real Madrid. Revisé sus 209 partidos de Liga y lo comparé con Busquets, Rodri y Tchouaméni 👇\n\n🟥 Entradas: Casemiro, el primero (más de 3 cada 90 minutos).\n🟥 Intercepciones: Casemiro otra vez.\n⬜ Duelos ganados: Tchouaméni 65 %. Casemiro 57 %, el último.\n⬜ Lo regatean: a Tchouaméni casi nunca. A Casemiro, casi el triple.\n⬜ Por arriba manda Rodri: gana 7 de cada 10.\n⬜ Pase: Tchouaméni 92 %. Casemiro 86 %, otra vez el último.\n🟥 Eso sí: Casemiro marcó 24 goles, más que los otros tres juntos.\n\nTres para Casemiro, tres para Tchouaméni. Empate.\nDesempata tú: ¿A, Casemiro, o B, Tchouaméni?\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#realmadrid #casemiro #tchouameni #laliga #futbol",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200aa3a91217fa065a04f4"
+    },
+    {
+      "id": "buffer_6b200b126d8133d02b39d2e5",
+      "tema": "Con este saque de banda marcas gol sin regatear a nadie… y…",
+      "version": "",
+      "buffer_id": "6b200b126d8133d02b39d2e5",
+      "trial": "auto",
+      "hora": "2026-12-16T09:00:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "Con este saque de banda marcas gol sin regatear a nadie… y en tu pachanga nadie lo ensaya 👇\n\n🟥 Dos cerca del que saca: uno delante y otro detrás, en fila.\n🟥 Uno más en el punto de penalti, esperando.\n🟥 El que saca bota el balón una vez: esa es la señal.\n🟥 El primero viene corto a pedirla y se lleva a su marcador.\n🟥 El segundo arranca a su espalda, por la banda, hacia el fondo.\n🟥 Saque largo al espacio, llega solo, la pone atrás… y el del punto de penalti la empuja.\n\nFunciona porque todos miran al que viene corto… y nadie vigila al que corre a su espalda.\n\nGuárdalo y mándaselo a tu equipo 📲\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol7 #pachanga #saquedebanda #futbolamateur #jugadaensayada",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200a870d8c60e65493428b"
+    },
+    {
+      "id": "buffer_6b200b4b7183951da0d66c92",
+      "tema": "Ningún jugador del Barça perdió más balones que Messi",
+      "version": "",
+      "buffer_id": "6b200b4b7183951da0d66c92",
+      "trial": "auto",
+      "hora": "2026-12-16T11:00:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "Ningún jugador del Barça perdió más balones que Messi 👇\n\n🟥 3.628 veces, solo en la Liga.\n🟥 Más que Iniesta, Neymar y Suárez juntos.\n\nSuena fatal… hasta que ves por qué:\n⚪ Regateó a un rival 2.944 veces. Más que los siete siguientes del Barça juntos.\n⚪ Y por cada 100 veces que tocó el balón, lo perdió menos que Neymar y menos que Suárez.\n\nNo lo perdía por malo. Lo perdía porque nunca dejó de intentarlo.\n\n¿Y tú? A, prefieres al que arriesga y la pierde. B, al que nunca la pierde, pero nunca arriesga.\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#messi #barça #fcbarcelona #laliga #futbol",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200af5573de89dc637c73a"
+    },
+    {
+      "id": "buffer_6b21470c9367833ada6f7dde",
+      "tema": "Dicen que el Messi contra Cristiano estuvo igualado. 16-11…",
+      "version": "",
+      "buffer_id": "6b21470c9367833ada6f7dde",
+      "trial": "auto",
+      "hora": "2026-12-16T13:00:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "Dicen que el Messi contra Cristiano estuvo igualado. 16-11. ¿Igualado? 🤔\n\nSe enfrentaron 36 veces, entre clubes y selecciones. El equipo de Messi ganó 16, el de Cristiano 11 y hubo 9 empates.\n\nEn goles, casi iguales: 22 a 21. En LaLiga, 18 Clásicos: Messi ganó 10 y Cristiano 4. En Champions, dos victorias cada uno, pero la final de 2009 fue de Messi, y de cabeza.\n\nEl giro: en la Copa del Rey, Cristiano 5 goles y Messi 0.\n\n¿Messi le tenía tomada la medida? A, sí. B, no, estuvo igualado. Te leo 👇\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#Messi #Cristiano #CR7 #ElClasico #Futbol",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b2146a77ebc09ac3e80400b"
+    },
+    {
+      "id": "buffer_6b200b667183951da0d67623",
+      "tema": "Dicen que Casemiro es el mejor escudo que ha tenido el Rea…",
+      "version": "",
+      "buffer_id": "6b200b667183951da0d67623",
+      "trial": "auto",
+      "hora": "2026-12-16T14:30:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "Dicen que Casemiro es el mejor escudo que ha tenido el Real Madrid. Revisé sus 209 partidos de Liga y lo comparé con Busquets, Rodri y Tchouaméni 👇\n\n🟥 Entradas: Casemiro, el primero (más de 3 cada 90 minutos).\n🟥 Intercepciones: Casemiro otra vez.\n⬜ Duelos ganados: Tchouaméni 65 %. Casemiro 57 %, el último.\n⬜ Lo regatean: a Tchouaméni casi nunca. A Casemiro, casi el triple.\n⬜ Por arriba manda Rodri: gana 7 de cada 10.\n⬜ Pase: Tchouaméni 92 %. Casemiro 86 %, otra vez el último.\n🟥 Eso sí: Casemiro marcó 24 goles, más que los otros tres juntos.\n\nTres para Casemiro, tres para Tchouaméni. Empate.\nDesempata tú: ¿A, Casemiro, o B, Tchouaméni?\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#realmadrid #casemiro #tchouameni #laliga #futbol",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200aa45bb306a184be404d"
+    },
+    {
+      "id": "buffer_6b200b327183951da0d663c8",
+      "tema": "Si eres extremo y encaras siempre a toda velocidad, el def…",
+      "version": "",
+      "buffer_id": "6b200b327183951da0d663c8",
+      "trial": "auto",
+      "hora": "2026-12-16T17:00:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "Si eres extremo y encaras siempre a toda velocidad, el defensor ya sabe lo que vas a hacer 👇\n\n3 trucos para fútbol 7:\n🟥 1 · Cambia de ritmo: llega despacio y, en el último metro, arranca con todo.\n🟥 2 · Toca y sigue: si te cierran, pásala al medio y pica al espacio. Te la devuelve y tu marca queda atrás.\n🟥 3 · Hacia dentro: cuando tu compañero pasa por fuera, conduce hacia dentro. El defensor no sabe a quién seguir.\n\n¿Con cuál te quedas? A, cambio de ritmo. B, toca y sigue. C, hacia dentro.\n\nGuárdalo y mándaselo a ese extremo que siempre encara a toda velocidad 📲\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol7 #pachanga #extremo #futbolamateur #regate",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200a8f05b2060c46fe0828"
+    },
+    {
+      "id": "buffer_6b200b866d8133d02b39fe30",
+      "tema": "¿Lateral? No todos son iguales. Hay 4 tipos, y cada uno te…",
+      "version": "",
+      "buffer_id": "6b200b866d8133d02b39fe30",
+      "trial": "auto",
+      "hora": "2026-12-16T17:45:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "¿Lateral? No todos son iguales. Hay 4 tipos, y cada uno te cambia el equipo 👇\n\n1️⃣ Defensivo: se queda atrás, cierra su banda y cubre al central. Su error: quedarse un metro más atrás que el resto y romper el fuera de juego.\n2️⃣ Ofensivo: su extremo se va hacia dentro y él dobla por fuera y centra. El error clásico: que suban los dos a la vez. Dos centrales contra tres.\n3️⃣ Carrilero: con balón es un extremo; sin balón, son cinco atrás. Su error: quedarse arriba.\n4️⃣ Invertido: se mete por dentro y es un centrocampista más. El peligro: la contra por su banda.\n\nEl lateral perfecto sabe hacer las cuatro cosas.\n¿El mejor de la historia? A Roberto Carlos · B Cafú · C Dani Alves · D Marcelo\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#futbol #tactica #lateral #robertocarlos #marcelo",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200aaa05b2060c46fe085d"
+    },
+    {
+      "id": "buffer_6b214e3250540622365304ce",
+      "tema": "¿Dónde quedaría tu equipo si los partidos acabaran en el m…",
+      "version": "",
+      "buffer_id": "6b214e3250540622365304ce",
+      "trial": "auto",
+      "hora": "2026-12-16T18:30:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "¿Dónde quedaría tu equipo si los partidos acabaran en el minuto 75? ⏱️\n\nBorramos los goles de los últimos 15 minutos de los 162 partidos de LaLiga. El Barça ni se mueve. El Madrid y el Atlético pierden cinco puntos cada uno. El Elche sale del descenso y el Levante cae en él.\n\nY hay un equipo al que los finales le están arruinando la temporada: 8 goles recibidos después del 75. Sin ellos tendría 7 puntos más y sería quinto, no decimotercero. El Espanyol.\n\n¿Y el tuyo? Dímelo abajo 👇\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#LaLiga #RealMadrid #Barça #Atleti #Futbol",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b2146b37ebc09ac3e80401b"
+    },
+    {
+      "id": "buffer_6b21470d67c669f021e6eb79",
+      "tema": "Dicen que el Messi contra Cristiano estuvo igualado. 16-11…",
+      "version": "",
+      "buffer_id": "6b21470d67c669f021e6eb79",
+      "trial": "auto",
+      "hora": "2026-12-16T19:15:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "Dicen que el Messi contra Cristiano estuvo igualado. 16-11. ¿Igualado? 🤔\n\nSe enfrentaron 36 veces, entre clubes y selecciones. El equipo de Messi ganó 16, el de Cristiano 11 y hubo 9 empates.\n\nEn goles, casi iguales: 22 a 21. En LaLiga, 18 Clásicos: Messi ganó 10 y Cristiano 4. En Champions, dos victorias cada uno, pero la final de 2009 fue de Messi, y de cabeza.\n\nEl giro: en la Copa del Rey, Cristiano 5 goles y Messi 0.\n\n¿Messi le tenía tomada la medida? A, sí. B, no, estuvo igualado. Te leo 👇\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#Messi #Cristiano #CR7 #ElClasico #Futbol",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b2146a839b52728219050ab"
+    },
+    {
+      "id": "buffer_6b200b4c99ba246cf2a36c73",
+      "tema": "Ningún jugador del Barça perdió más balones que Messi",
+      "version": "",
+      "buffer_id": "6b200b4c99ba246cf2a36c73",
+      "trial": "auto",
+      "hora": "2026-12-16T20:00:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "Ningún jugador del Barça perdió más balones que Messi 👇\n\n🟥 3.628 veces, solo en la Liga.\n🟥 Más que Iniesta, Neymar y Suárez juntos.\n\nSuena fatal… hasta que ves por qué:\n⚪ Regateó a un rival 2.944 veces. Más que los siete siguientes del Barça juntos.\n⚪ Y por cada 100 veces que tocó el balón, lo perdió menos que Neymar y menos que Suárez.\n\nNo lo perdía por malo. Lo perdía porque nunca dejó de intentarlo.\n\n¿Y tú? A, prefieres al que arriesga y la pierde. B, al que nunca la pierde, pero nunca arriesga.\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#messi #barça #fcbarcelona #laliga #futbol",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200af6573de89dc637c73b"
+    },
+    {
+      "id": "buffer_6b200b17333fdb9bb51e5605",
+      "tema": "Con este saque de banda marcas gol sin regatear a nadie… y…",
+      "version": "",
+      "buffer_id": "6b200b17333fdb9bb51e5605",
+      "trial": "auto",
+      "hora": "2026-12-16T20:45:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "Con este saque de banda marcas gol sin regatear a nadie… y en tu pachanga nadie lo ensaya 👇\n\n🟥 Dos cerca del que saca: uno delante y otro detrás, en fila.\n🟥 Uno más en el punto de penalti, esperando.\n🟥 El que saca bota el balón una vez: esa es la señal.\n🟥 El primero viene corto a pedirla y se lleva a su marcador.\n🟥 El segundo arranca a su espalda, por la banda, hacia el fondo.\n🟥 Saque largo al espacio, llega solo, la pone atrás… y el del punto de penalti la empuja.\n\nFunciona porque todos miran al que viene corto… y nadie vigila al que corre a su espalda.\n\nGuárdalo y mándaselo a tu equipo 📲\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol7 #pachanga #saquedebanda #futbolamateur #jugadaensayada",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200a88573de89dc637c69e"
+    },
+    {
+      "id": "buffer_6b200b811bacbf95aed564e1",
+      "tema": "Dicen que Casemiro es el mejor escudo que ha tenido el Rea…",
+      "version": "",
+      "buffer_id": "6b200b811bacbf95aed564e1",
+      "trial": "auto",
+      "hora": "2026-12-16T21:30:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "Dicen que Casemiro es el mejor escudo que ha tenido el Real Madrid. Revisé sus 209 partidos de Liga y lo comparé con Busquets, Rodri y Tchouaméni 👇\n\n🟥 Entradas: Casemiro, el primero (más de 3 cada 90 minutos).\n🟥 Intercepciones: Casemiro otra vez.\n⬜ Duelos ganados: Tchouaméni 65 %. Casemiro 57 %, el último.\n⬜ Lo regatean: a Tchouaméni casi nunca. A Casemiro, casi el triple.\n⬜ Por arriba manda Rodri: gana 7 de cada 10.\n⬜ Pase: Tchouaméni 92 %. Casemiro 86 %, otra vez el último.\n🟥 Eso sí: Casemiro marcó 24 goles, más que los otros tres juntos.\n\nTres para Casemiro, tres para Tchouaméni. Empate.\nDesempata tú: ¿A, Casemiro, o B, Tchouaméni?\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#realmadrid #casemiro #tchouameni #laliga #futbol",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200aa65bb306a184be4052"
+    },
+    {
+      "id": "buffer_6b200b887183951da0d69bd9",
+      "tema": "¿Lateral? No todos son iguales. Hay 4 tipos, y cada uno te…",
+      "version": "",
+      "buffer_id": "6b200b887183951da0d69bd9",
+      "trial": "auto",
+      "hora": "2026-12-16T22:15:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "¿Lateral? No todos son iguales. Hay 4 tipos, y cada uno te cambia el equipo 👇\n\n1️⃣ Defensivo: se queda atrás, cierra su banda y cubre al central. Su error: quedarse un metro más atrás que el resto y romper el fuera de juego.\n2️⃣ Ofensivo: su extremo se va hacia dentro y él dobla por fuera y centra. El error clásico: que suban los dos a la vez. Dos centrales contra tres.\n3️⃣ Carrilero: con balón es un extremo; sin balón, son cinco atrás. Su error: quedarse arriba.\n4️⃣ Invertido: se mete por dentro y es un centrocampista más. El peligro: la contra por su banda.\n\nEl lateral perfecto sabe hacer las cuatro cosas.\n¿El mejor de la historia? A Roberto Carlos · B Cafú · C Dani Alves · D Marcelo\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#futbol #tactica #lateral #robertocarlos #marcelo",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200aaca91217fa065a04ff"
+    },
+    {
+      "id": "buffer_6b214e3378173da2d339a8c1",
+      "tema": "¿Dónde quedaría tu equipo si los partidos acabaran en el m…",
+      "version": "",
+      "buffer_id": "6b214e3378173da2d339a8c1",
+      "trial": "auto",
+      "hora": "2026-12-16T23:00:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "¿Dónde quedaría tu equipo si los partidos acabaran en el minuto 75? ⏱️\n\nBorramos los goles de los últimos 15 minutos de los 162 partidos de LaLiga. El Barça ni se mueve. El Madrid y el Atlético pierden cinco puntos cada uno. El Elche sale del descenso y el Levante cae en él.\n\nY hay un equipo al que los finales le están arruinando la temporada: 8 goles recibidos después del 75. Sin ellos tendría 7 puntos más y sería quinto, no decimotercero. El Espanyol.\n\n¿Y el tuyo? Dímelo abajo 👇\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#LaLiga #RealMadrid #Barça #Atleti #Futbol",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b2146b5bf963e0fe5d7a934"
+    },
+    {
       "id": "buffer_6b1ea0e874fb13340955cc30",
       "tema": "Esta falta lateral te pone 1-0 desde el primer minuto… y e…",
       "version": "",
       "buffer_id": "6b1ea0e874fb13340955cc30",
       "trial": "auto",
-      "hora": "2026-12-16T12:00:00+01:00",
+      "hora": "2026-12-17T12:00:00+01:00",
       "estado": "borrador_buffer",
       "texto": "Esta falta lateral te pone 1-0 desde el primer minuto… y en tu pachanga nadie la ensaya 👇\n\n🟥 Dos juntos en el punto de penalti, pegados como si fueran uno.\n🟥 Uno en la frontal, esperando el rechace.\n🟥 El que saca levanta el brazo. Cuando lo baja, arrancan.\n🟥 El primero sale al primer palo y se lleva a su marcador.\n🟥 Balón raso y fuerte al segundo palo: el segundo llega solo y la empuja.\n\n¿Y si la despejan? El de la frontal ya está esperando.\nFunciona porque todos miran al que sale al primer palo… y nadie vigila al que llega por detrás.\n\nGuárdalo y mándaselo a tu entrenador 📲\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol7 #pachanga #balonparado #futbolamateur #entrenador",
       "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b1e8daeee74fb26b3c1b15e"
@@ -866,109 +1086,10 @@
       "version": "",
       "buffer_id": "6b1ebdec4e5641fbcccf7031",
       "trial": "auto",
-      "hora": "2026-12-16T12:00:00+01:00",
+      "hora": "2026-12-17T12:00:00+01:00",
       "estado": "borrador_buffer",
       "texto": "Barça 2011, Madrid 2017 o City 2023: un solo once, uno por puesto. ⚽\nSin opiniones: en cada puesto, el dato que importa en ese puesto (porterías a cero, pases clave, balones robados, regates, goles…). Si empatan, decide la final.\nY acaba en empate arriba… ¿Quién desempata? 👇\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#futbol #championsleague #realmadrid #fcbarcelona #mancity",
       "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b1ea4e775ca88f1d01c7a8d"
-    },
-    {
-      "id": "buffer_6b200b887183951da0d69bd9",
-      "tema": "¿Lateral? No todos son iguales. Hay 4 tipos, y cada uno te…",
-      "version": "",
-      "buffer_id": "6b200b887183951da0d69bd9",
-      "trial": "auto",
-      "hora": "2026-12-16T12:00:00+01:00",
-      "estado": "borrador_buffer",
-      "texto": "¿Lateral? No todos son iguales. Hay 4 tipos, y cada uno te cambia el equipo 👇\n\n1️⃣ Defensivo: se queda atrás, cierra su banda y cubre al central. Su error: quedarse un metro más atrás que el resto y romper el fuera de juego.\n2️⃣ Ofensivo: su extremo se va hacia dentro y él dobla por fuera y centra. El error clásico: que suban los dos a la vez. Dos centrales contra tres.\n3️⃣ Carrilero: con balón es un extremo; sin balón, son cinco atrás. Su error: quedarse arriba.\n4️⃣ Invertido: se mete por dentro y es un centrocampista más. El peligro: la contra por su banda.\n\nEl lateral perfecto sabe hacer las cuatro cosas.\n¿El mejor de la historia? A Roberto Carlos · B Cafú · C Dani Alves · D Marcelo\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#futbol #tactica #lateral #robertocarlos #marcelo",
-      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200aaca91217fa065a04ff"
-    },
-    {
-      "id": "buffer_6b200b866d8133d02b39fe30",
-      "tema": "¿Lateral? No todos son iguales. Hay 4 tipos, y cada uno te…",
-      "version": "",
-      "buffer_id": "6b200b866d8133d02b39fe30",
-      "trial": "auto",
-      "hora": "2026-12-16T12:00:00+01:00",
-      "estado": "borrador_buffer",
-      "texto": "¿Lateral? No todos son iguales. Hay 4 tipos, y cada uno te cambia el equipo 👇\n\n1️⃣ Defensivo: se queda atrás, cierra su banda y cubre al central. Su error: quedarse un metro más atrás que el resto y romper el fuera de juego.\n2️⃣ Ofensivo: su extremo se va hacia dentro y él dobla por fuera y centra. El error clásico: que suban los dos a la vez. Dos centrales contra tres.\n3️⃣ Carrilero: con balón es un extremo; sin balón, son cinco atrás. Su error: quedarse arriba.\n4️⃣ Invertido: se mete por dentro y es un centrocampista más. El peligro: la contra por su banda.\n\nEl lateral perfecto sabe hacer las cuatro cosas.\n¿El mejor de la historia? A Roberto Carlos · B Cafú · C Dani Alves · D Marcelo\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#futbol #tactica #lateral #robertocarlos #marcelo",
-      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200aaa05b2060c46fe085d"
-    },
-    {
-      "id": "buffer_6b200b85333fdb9bb51e846a",
-      "tema": "¿Lateral? No todos son iguales. Hay 4 tipos, y cada uno te…",
-      "version": "",
-      "buffer_id": "6b200b85333fdb9bb51e846a",
-      "trial": "auto",
-      "hora": "2026-12-16T12:00:00+01:00",
-      "estado": "borrador_buffer",
-      "texto": "¿Lateral? No todos son iguales. Hay 4 tipos, y cada uno te cambia el equipo 👇\n\n1️⃣ Defensivo: se queda atrás, cierra su banda y cubre al central. Su error: quedarse un metro más atrás que el resto y romper el fuera de juego.\n2️⃣ Ofensivo: su extremo se va hacia dentro y él dobla por fuera y centra. El error clásico: que suban los dos a la vez. Dos centrales contra tres.\n3️⃣ Carrilero: con balón es un extremo; sin balón, son cinco atrás. Su error: quedarse arriba.\n4️⃣ Invertido: se mete por dentro y es un centrocampista más. El peligro: la contra por su banda.\n\nEl lateral perfecto sabe hacer las cuatro cosas.\n¿El mejor de la historia? A Roberto Carlos · B Cafú · C Dani Alves · D Marcelo\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#futbol #tactica #lateral #robertocarlos #marcelo",
-      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200aa95bb306a184be4056"
-    },
-    {
-      "id": "buffer_6b200b811bacbf95aed564e1",
-      "tema": "Dicen que Casemiro es el mejor escudo que ha tenido el Rea…",
-      "version": "",
-      "buffer_id": "6b200b811bacbf95aed564e1",
-      "trial": "auto",
-      "hora": "2026-12-16T12:00:00+01:00",
-      "estado": "borrador_buffer",
-      "texto": "Dicen que Casemiro es el mejor escudo que ha tenido el Real Madrid. Revisé sus 209 partidos de Liga y lo comparé con Busquets, Rodri y Tchouaméni 👇\n\n🟥 Entradas: Casemiro, el primero (más de 3 cada 90 minutos).\n🟥 Intercepciones: Casemiro otra vez.\n⬜ Duelos ganados: Tchouaméni 65 %. Casemiro 57 %, el último.\n⬜ Lo regatean: a Tchouaméni casi nunca. A Casemiro, casi el triple.\n⬜ Por arriba manda Rodri: gana 7 de cada 10.\n⬜ Pase: Tchouaméni 92 %. Casemiro 86 %, otra vez el último.\n🟥 Eso sí: Casemiro marcó 24 goles, más que los otros tres juntos.\n\nTres para Casemiro, tres para Tchouaméni. Empate.\nDesempata tú: ¿A, Casemiro, o B, Tchouaméni?\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#realmadrid #casemiro #tchouameni #laliga #futbol",
-      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200aa65bb306a184be4052"
-    },
-    {
-      "id": "buffer_6b200b667183951da0d67623",
-      "tema": "Dicen que Casemiro es el mejor escudo que ha tenido el Rea…",
-      "version": "",
-      "buffer_id": "6b200b667183951da0d67623",
-      "trial": "auto",
-      "hora": "2026-12-16T12:00:00+01:00",
-      "estado": "borrador_buffer",
-      "texto": "Dicen que Casemiro es el mejor escudo que ha tenido el Real Madrid. Revisé sus 209 partidos de Liga y lo comparé con Busquets, Rodri y Tchouaméni 👇\n\n🟥 Entradas: Casemiro, el primero (más de 3 cada 90 minutos).\n🟥 Intercepciones: Casemiro otra vez.\n⬜ Duelos ganados: Tchouaméni 65 %. Casemiro 57 %, el último.\n⬜ Lo regatean: a Tchouaméni casi nunca. A Casemiro, casi el triple.\n⬜ Por arriba manda Rodri: gana 7 de cada 10.\n⬜ Pase: Tchouaméni 92 %. Casemiro 86 %, otra vez el último.\n🟥 Eso sí: Casemiro marcó 24 goles, más que los otros tres juntos.\n\nTres para Casemiro, tres para Tchouaméni. Empate.\nDesempata tú: ¿A, Casemiro, o B, Tchouaméni?\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#realmadrid #casemiro #tchouameni #laliga #futbol",
-      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200aa45bb306a184be404d"
-    },
-    {
-      "id": "buffer_6b200b616d8133d02b39e25a",
-      "tema": "Dicen que Casemiro es el mejor escudo que ha tenido el Rea…",
-      "version": "",
-      "buffer_id": "6b200b616d8133d02b39e25a",
-      "trial": "auto",
-      "hora": "2026-12-16T12:00:00+01:00",
-      "estado": "borrador_buffer",
-      "texto": "Dicen que Casemiro es el mejor escudo que ha tenido el Real Madrid. Revisé sus 209 partidos de Liga y lo comparé con Busquets, Rodri y Tchouaméni 👇\n\n🟥 Entradas: Casemiro, el primero (más de 3 cada 90 minutos).\n🟥 Intercepciones: Casemiro otra vez.\n⬜ Duelos ganados: Tchouaméni 65 %. Casemiro 57 %, el último.\n⬜ Lo regatean: a Tchouaméni casi nunca. A Casemiro, casi el triple.\n⬜ Por arriba manda Rodri: gana 7 de cada 10.\n⬜ Pase: Tchouaméni 92 %. Casemiro 86 %, otra vez el último.\n🟥 Eso sí: Casemiro marcó 24 goles, más que los otros tres juntos.\n\nTres para Casemiro, tres para Tchouaméni. Empate.\nDesempata tú: ¿A, Casemiro, o B, Tchouaméni?\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#realmadrid #casemiro #tchouameni #laliga #futbol",
-      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200aa3a91217fa065a04f4"
-    },
-    {
-      "id": "buffer_6b200b4c99ba246cf2a36c73",
-      "tema": "Ningún jugador del Barça perdió más balones que Messi",
-      "version": "",
-      "buffer_id": "6b200b4c99ba246cf2a36c73",
-      "trial": "auto",
-      "hora": "2026-12-16T12:00:00+01:00",
-      "estado": "borrador_buffer",
-      "texto": "Ningún jugador del Barça perdió más balones que Messi 👇\n\n🟥 3.628 veces, solo en la Liga.\n🟥 Más que Iniesta, Neymar y Suárez juntos.\n\nSuena fatal… hasta que ves por qué:\n⚪ Regateó a un rival 2.944 veces. Más que los siete siguientes del Barça juntos.\n⚪ Y por cada 100 veces que tocó el balón, lo perdió menos que Neymar y menos que Suárez.\n\nNo lo perdía por malo. Lo perdía porque nunca dejó de intentarlo.\n\n¿Y tú? A, prefieres al que arriesga y la pierde. B, al que nunca la pierde, pero nunca arriesga.\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#messi #barça #fcbarcelona #laliga #futbol",
-      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200af6573de89dc637c73b"
-    },
-    {
-      "id": "buffer_6b200b4b7183951da0d66c92",
-      "tema": "Ningún jugador del Barça perdió más balones que Messi",
-      "version": "",
-      "buffer_id": "6b200b4b7183951da0d66c92",
-      "trial": "auto",
-      "hora": "2026-12-16T12:00:00+01:00",
-      "estado": "borrador_buffer",
-      "texto": "Ningún jugador del Barça perdió más balones que Messi 👇\n\n🟥 3.628 veces, solo en la Liga.\n🟥 Más que Iniesta, Neymar y Suárez juntos.\n\nSuena fatal… hasta que ves por qué:\n⚪ Regateó a un rival 2.944 veces. Más que los siete siguientes del Barça juntos.\n⚪ Y por cada 100 veces que tocó el balón, lo perdió menos que Neymar y menos que Suárez.\n\nNo lo perdía por malo. Lo perdía porque nunca dejó de intentarlo.\n\n¿Y tú? A, prefieres al que arriesga y la pierde. B, al que nunca la pierde, pero nunca arriesga.\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#messi #barça #fcbarcelona #laliga #futbol",
-      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200af5573de89dc637c73a"
-    },
-    {
-      "id": "buffer_6b200b441bacbf95aed54f5e",
-      "tema": "Ningún jugador del Barça perdió más balones que Messi",
-      "version": "",
-      "buffer_id": "6b200b441bacbf95aed54f5e",
-      "trial": "auto",
-      "hora": "2026-12-16T12:00:00+01:00",
-      "estado": "borrador_buffer",
-      "texto": "Ningún jugador del Barça perdió más balones que Messi 👇\n\n🟥 3.628 veces, solo en la Liga.\n🟥 Más que Iniesta, Neymar y Suárez juntos.\n\nSuena fatal… hasta que ves por qué:\n⚪ Regateó a un rival 2.944 veces. Más que los siete siguientes del Barça juntos.\n⚪ Y por cada 100 veces que tocó el balón, lo perdió menos que Neymar y menos que Suárez.\n\nNo lo perdía por malo. Lo perdía porque nunca dejó de intentarlo.\n\n¿Y tú? A, prefieres al que arriesga y la pierde. B, al que nunca la pierde, pero nunca arriesga.\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#messi #barça #fcbarcelona #laliga #futbol",
-      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200af31af5426fa24e770d"
     },
     {
       "id": "buffer_6b200b336d8133d02b39da04",
@@ -976,65 +1097,10 @@
       "version": "",
       "buffer_id": "6b200b336d8133d02b39da04",
       "trial": "auto",
-      "hora": "2026-12-16T12:00:00+01:00",
+      "hora": "2026-12-17T12:00:00+01:00",
       "estado": "borrador_buffer",
       "texto": "Si eres extremo y encaras siempre a toda velocidad, el defensor ya sabe lo que vas a hacer 👇\n\n3 trucos para fútbol 7:\n🟥 1 · Cambia de ritmo: llega despacio y, en el último metro, arranca con todo.\n🟥 2 · Toca y sigue: si te cierran, pásala al medio y pica al espacio. Te la devuelve y tu marca queda atrás.\n🟥 3 · Hacia dentro: cuando tu compañero pasa por fuera, conduce hacia dentro. El defensor no sabe a quién seguir.\n\n¿Con cuál te quedas? A, cambio de ritmo. B, toca y sigue. C, hacia dentro.\n\nGuárdalo y mándaselo a ese extremo que siempre encara a toda velocidad 📲\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol7 #pachanga #extremo #futbolamateur #regate",
       "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200a905bb306a184be4029"
-    },
-    {
-      "id": "buffer_6b200b327183951da0d663c8",
-      "tema": "Si eres extremo y encaras siempre a toda velocidad, el def…",
-      "version": "",
-      "buffer_id": "6b200b327183951da0d663c8",
-      "trial": "auto",
-      "hora": "2026-12-16T12:00:00+01:00",
-      "estado": "borrador_buffer",
-      "texto": "Si eres extremo y encaras siempre a toda velocidad, el defensor ya sabe lo que vas a hacer 👇\n\n3 trucos para fútbol 7:\n🟥 1 · Cambia de ritmo: llega despacio y, en el último metro, arranca con todo.\n🟥 2 · Toca y sigue: si te cierran, pásala al medio y pica al espacio. Te la devuelve y tu marca queda atrás.\n🟥 3 · Hacia dentro: cuando tu compañero pasa por fuera, conduce hacia dentro. El defensor no sabe a quién seguir.\n\n¿Con cuál te quedas? A, cambio de ritmo. B, toca y sigue. C, hacia dentro.\n\nGuárdalo y mándaselo a ese extremo que siempre encara a toda velocidad 📲\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol7 #pachanga #extremo #futbolamateur #regate",
-      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200a8f05b2060c46fe0828"
-    },
-    {
-      "id": "buffer_6b200b31333fdb9bb51e59f5",
-      "tema": "Si eres extremo y encaras siempre a toda velocidad, el def…",
-      "version": "",
-      "buffer_id": "6b200b31333fdb9bb51e59f5",
-      "trial": "auto",
-      "hora": "2026-12-16T12:00:00+01:00",
-      "estado": "borrador_buffer",
-      "texto": "Si eres extremo y encaras siempre a toda velocidad, el defensor ya sabe lo que vas a hacer 👇\n\n3 trucos para fútbol 7:\n🟥 1 · Cambia de ritmo: llega despacio y, en el último metro, arranca con todo.\n🟥 2 · Toca y sigue: si te cierran, pásala al medio y pica al espacio. Te la devuelve y tu marca queda atrás.\n🟥 3 · Hacia dentro: cuando tu compañero pasa por fuera, conduce hacia dentro. El defensor no sabe a quién seguir.\n\n¿Con cuál te quedas? A, cambio de ritmo. B, toca y sigue. C, hacia dentro.\n\nGuárdalo y mándaselo a ese extremo que siempre encara a toda velocidad 📲\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol7 #pachanga #extremo #futbolamateur #regate",
-      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200a8d05b2060c46fe0824"
-    },
-    {
-      "id": "buffer_6b200b17333fdb9bb51e5605",
-      "tema": "Con este saque de banda marcas gol sin regatear a nadie… y…",
-      "version": "",
-      "buffer_id": "6b200b17333fdb9bb51e5605",
-      "trial": "auto",
-      "hora": "2026-12-16T12:00:00+01:00",
-      "estado": "borrador_buffer",
-      "texto": "Con este saque de banda marcas gol sin regatear a nadie… y en tu pachanga nadie lo ensaya 👇\n\n🟥 Dos cerca del que saca: uno delante y otro detrás, en fila.\n🟥 Uno más en el punto de penalti, esperando.\n🟥 El que saca bota el balón una vez: esa es la señal.\n🟥 El primero viene corto a pedirla y se lleva a su marcador.\n🟥 El segundo arranca a su espalda, por la banda, hacia el fondo.\n🟥 Saque largo al espacio, llega solo, la pone atrás… y el del punto de penalti la empuja.\n\nFunciona porque todos miran al que viene corto… y nadie vigila al que corre a su espalda.\n\nGuárdalo y mándaselo a tu equipo 📲\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol7 #pachanga #saquedebanda #futbolamateur #jugadaensayada",
-      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200a88573de89dc637c69e"
-    },
-    {
-      "id": "buffer_6b200b126d8133d02b39d2e5",
-      "tema": "Con este saque de banda marcas gol sin regatear a nadie… y…",
-      "version": "",
-      "buffer_id": "6b200b126d8133d02b39d2e5",
-      "trial": "auto",
-      "hora": "2026-12-16T12:00:00+01:00",
-      "estado": "borrador_buffer",
-      "texto": "Con este saque de banda marcas gol sin regatear a nadie… y en tu pachanga nadie lo ensaya 👇\n\n🟥 Dos cerca del que saca: uno delante y otro detrás, en fila.\n🟥 Uno más en el punto de penalti, esperando.\n🟥 El que saca bota el balón una vez: esa es la señal.\n🟥 El primero viene corto a pedirla y se lleva a su marcador.\n🟥 El segundo arranca a su espalda, por la banda, hacia el fondo.\n🟥 Saque largo al espacio, llega solo, la pone atrás… y el del punto de penalti la empuja.\n\nFunciona porque todos miran al que viene corto… y nadie vigila al que corre a su espalda.\n\nGuárdalo y mándaselo a tu equipo 📲\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol7 #pachanga #saquedebanda #futbolamateur #jugadaensayada",
-      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200a870d8c60e65493428b"
-    },
-    {
-      "id": "buffer_6b200b0e1bacbf95aed53e93",
-      "tema": "Con este saque de banda marcas gol sin regatear a nadie… y…",
-      "version": "",
-      "buffer_id": "6b200b0e1bacbf95aed53e93",
-      "trial": "auto",
-      "hora": "2026-12-16T12:00:00+01:00",
-      "estado": "borrador_buffer",
-      "texto": "Con este saque de banda marcas gol sin regatear a nadie… y en tu pachanga nadie lo ensaya 👇\n\n🟥 Dos cerca del que saca: uno delante y otro detrás, en fila.\n🟥 Uno más en el punto de penalti, esperando.\n🟥 El que saca bota el balón una vez: esa es la señal.\n🟥 El primero viene corto a pedirla y se lleva a su marcador.\n🟥 El segundo arranca a su espalda, por la banda, hacia el fondo.\n🟥 Saque largo al espacio, llega solo, la pone atrás… y el del punto de penalti la empuja.\n\nFunciona porque todos miran al que viene corto… y nadie vigila al que corre a su espalda.\n\nGuárdalo y mándaselo a tu equipo 📲\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol7 #pachanga #saquedebanda #futbolamateur #jugadaensayada",
-      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200a851af5426fa24e766e"
     },
     {
       "id": "buffer_6b1ea0fb74fb13340955d5d4",
@@ -1042,7 +1108,7 @@
       "version": "",
       "buffer_id": "6b1ea0fb74fb13340955d5d4",
       "trial": "auto",
-      "hora": "2026-12-16T13:00:00+01:00",
+      "hora": "2026-12-17T12:00:00+01:00",
       "estado": "borrador_buffer",
       "texto": "El 6 es el puesto más incomprendido del campo. Estas son sus 5 tareas 👇\n\n🟥 1. El filtro: entre su 10 y tus centrales. Corta el pase antes de que salga.\n🟥 2. La posición: no persigas. Entre el balón y tu portería, y bascula.\n🟥 3. El primer pase: recupera y juega rápido hacia delante.\n🟥 4. La vigilancia: cuando tu equipo ataca, tú te quedas detrás del balón.\n🟥 5. La cobertura: si tu central sale, tú bajas a su sitio.\n\n❌ El error: entrar a lo loco. Mejor aguanta y espera la ayuda.\n\nGuárdalo y mándaselo a tu 6 📲\n¿A quién te explico ahora: un jugador o un sistema? 👇\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol #pivote #tactica #futbolamateur #entrenador",
       "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b1e8db675ca88f1d01c691a"
@@ -1053,7 +1119,7 @@
       "version": "",
       "buffer_id": "6b1ebdedcc218f1d97b36218",
       "trial": "auto",
-      "hora": "2026-12-16T19:00:00+01:00",
+      "hora": "2026-12-17T12:00:00+01:00",
       "estado": "borrador_buffer",
       "texto": "Barça 2011, Madrid 2017 o City 2023: un solo once, uno por puesto. ⚽\nSin opiniones: en cada puesto, el dato que importa en ese puesto (porterías a cero, pases clave, balones robados, regates, goles…). Si empatan, decide la final.\nY acaba en empate arriba… ¿Quién desempata? 👇\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#futbol #championsleague #realmadrid #fcbarcelona #mancity",
       "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b1ea4e9ee74fb26b3c1c284"
@@ -1090,6 +1156,61 @@
       "estado": "borrador_buffer",
       "texto": "Con este saque de banda marcas gol sin regatear a nadie… y en tu pachanga nadie lo ensaya 👇\n\n🟥 Dos cerca del que saca: uno delante y otro detrás, en fila.\n🟥 Uno más en el punto de penalti, esperando.\n🟥 El que saca bota el balón una vez: esa es la señal.\n🟥 El primero viene corto a pedirla y se lleva a su marcador.\n🟥 El segundo arranca a su espalda, por la banda, hacia el fondo.\n🟥 Saque largo al espacio, llega solo, la pone atrás… y el del punto de penalti la empuja.\n\nFunciona porque todos miran al que viene corto… y nadie vigila al que corre a su espalda.\n\nGuárdalo y mándaselo a tu equipo 📲\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol7 #pachanga #saquedebanda #futbolamateur #jugadaensayada",
       "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b200a8a0d8c60e654934290"
+    },
+    {
+      "id": "buffer_6b2147149367833ada6f7e97",
+      "tema": "El Madrid estaría a 14 puntos del Barça si los partidos ac…",
+      "version": "",
+      "buffer_id": "6b2147149367833ada6f7e97",
+      "trial": "auto",
+      "hora": "2026-12-17T12:00:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "El Madrid estaría a 14 puntos del Barça si los partidos acabaran en el minuto 75 🤯\n\nBorramos todos los goles de los últimos 15 minutos de LaLiga. El Barça sigue líder, con un punto más. El Madrid pierde cinco.\n\nUno de esos partidos es el Clásico: 1-1 en el 75 y gol del Madrid en el 87. También ganó al Espanyol en el 90 y al Celta en el 85. De 8 puntos de ventaja a 14.\n\n¿El Madrid tiene suerte o sabe ganar al final? A, suerte. B, sabe ganar. Te leo 👇\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#RealMadrid #Barça #ElClasico #LaLiga #Futbol",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b2146b008eac9f46dc2fe23"
+    },
+    {
+      "id": "buffer_6b21471267c669f021e6ebc0",
+      "tema": "El Madrid estaría a 14 puntos del Barça si los partidos ac…",
+      "version": "",
+      "buffer_id": "6b21471267c669f021e6ebc0",
+      "trial": "auto",
+      "hora": "2026-12-17T12:00:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "El Madrid estaría a 14 puntos del Barça si los partidos acabaran en el minuto 75 🤯\n\nBorramos todos los goles de los últimos 15 minutos de LaLiga. El Barça sigue líder, con un punto más. El Madrid pierde cinco.\n\nUno de esos partidos es el Clásico: 1-1 en el 75 y gol del Madrid en el 87. También ganó al Espanyol en el 90 y al Celta en el 85. De 8 puntos de ventaja a 14.\n\n¿El Madrid tiene suerte o sabe ganar al final? A, suerte. B, sabe ganar. Te leo 👇\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#RealMadrid #Barça #ElClasico #LaLiga #Futbol",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b2146aebf963e0fe5d7a92a"
+    },
+    {
+      "id": "buffer_6b2147119367833ada6f7e84",
+      "tema": "El Madrid estaría a 14 puntos del Barça si los partidos ac…",
+      "version": "",
+      "buffer_id": "6b2147119367833ada6f7e84",
+      "trial": "auto",
+      "hora": "2026-12-17T12:00:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "El Madrid estaría a 14 puntos del Barça si los partidos acabaran en el minuto 75 🤯\n\nBorramos todos los goles de los últimos 15 minutos de LaLiga. El Barça sigue líder, con un punto más. El Madrid pierde cinco.\n\nUno de esos partidos es el Clásico: 1-1 en el 75 y gol del Madrid en el 87. También ganó al Espanyol en el 90 y al Celta en el 85. De 8 puntos de ventaja a 14.\n\n¿El Madrid tiene suerte o sabe ganar al final? A, suerte. B, sabe ganar. Te leo 👇\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#RealMadrid #Barça #ElClasico #LaLiga #Futbol",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b2146ad650440c191edee0d"
+    },
+    {
+      "id": "buffer_6b214710e41235971b168a05",
+      "tema": "Dicen que el Messi contra Cristiano estuvo igualado. 16-11…",
+      "version": "",
+      "buffer_id": "6b214710e41235971b168a05",
+      "trial": "auto",
+      "hora": "2026-12-17T12:00:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "Dicen que el Messi contra Cristiano estuvo igualado. 16-11. ¿Igualado? 🤔\n\nSe enfrentaron 36 veces, entre clubes y selecciones. El equipo de Messi ganó 16, el de Cristiano 11 y hubo 9 empates.\n\nEn goles, casi iguales: 22 a 21. En LaLiga, 18 Clásicos: Messi ganó 10 y Cristiano 4. En Champions, dos victorias cada uno, pero la final de 2009 fue de Messi, y de cabeza.\n\nEl giro: en la Copa del Rey, Cristiano 5 goles y Messi 0.\n\n¿Messi le tenía tomada la medida? A, sí. B, no, estuvo igualado. Te leo 👇\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#Messi #Cristiano #CR7 #ElClasico #Futbol",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b2146ab976c538c47851a1b"
+    },
+    {
+      "id": "buffer_6b21470f9367833ada6f7de4",
+      "tema": "Dicen que el Messi contra Cristiano estuvo igualado. 16-11…",
+      "version": "",
+      "buffer_id": "6b21470f9367833ada6f7de4",
+      "trial": "auto",
+      "hora": "2026-12-17T12:00:00+01:00",
+      "estado": "borrador_buffer",
+      "texto": "Dicen que el Messi contra Cristiano estuvo igualado. 16-11. ¿Igualado? 🤔\n\nSe enfrentaron 36 veces, entre clubes y selecciones. El equipo de Messi ganó 16, el de Cristiano 11 y hubo 9 empates.\n\nEn goles, casi iguales: 22 a 21. En LaLiga, 18 Clásicos: Messi ganó 10 y Cristiano 4. En Champions, dos victorias cada uno, pero la final de 2009 fue de Messi, y de cabeza.\n\nEl giro: en la Copa del Rey, Cristiano 5 goles y Messi 0.\n\n¿Messi le tenía tomada la medida? A, sí. B, no, estuvo igualado. Te leo 👇\n\n🍺 Ya tienes algo que contar en la próxima cerveza. Esto es La vuelta del traje.\n\n#Messi #Cristiano #CR7 #ElClasico #Futbol",
+      "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b2146aa66bc6a9751c6c44e"
     }
   ]
 }
