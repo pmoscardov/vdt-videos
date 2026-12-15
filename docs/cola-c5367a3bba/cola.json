@@ -758,9 +758,9 @@
       "estado": "pendiente",
       "texto": "El 6 es el puesto más incomprendido del campo. Estas son sus 5 tareas 👇\n\n🟥 1. El filtro: entre su 10 y tus centrales. Corta el pase antes de que salga.\n🟥 2. La posición: no persigas. Entre el balón y tu portería, y bascula.\n🟥 3. El primer pase: recupera y juega rápido hacia delante.\n🟥 4. La vigilancia: cuando tu equipo ataca, tú te quedas detrás del balón.\n🟥 5. La cobertura: si tu central sale, tú bajas a su sitio.\n\n❌ El error: entrar a lo loco. Mejor aguanta y espera la ayuda.\n\nGuárdalo y mándaselo a tu 6 📲\n¿A quién te explico ahora: un jugador o un sistema? 👇\n\n⚽ Ya tienes algo que enseñar en la próxima pachanga. Esto es La vuelta del traje.\n\n#futbol #pivote #tactica #futbolamateur #entrenador",
       "video_url": "https://buffer-media-uploads.s3.amazonaws.com/6b049b828feb499a865191f1/6b1e8db475ca88f1d01c6919",
-      "intento": "2026-12-15T16:01:10+00:00",
-      "intentos": 1,
-      "error": "intento 1: HTTP 400 en 17841414815915822/media: {\"error\":{\"message\":\"API access blocked.\",\"code\":200,\"type\":\"OAuthException\",\"error_subcode\":5258005,\"fbtrace_id\":\"AKD-Mi96YdWTtAW41jwINyz\"}}"
+      "intento": "2026-12-15T16:05:31+00:00",
+      "intentos": 2,
+      "error": "intento 2: HTTP 400 en 17841414815915822/media: {\"error\":{\"message\":\"API access blocked.\",\"code\":200,\"type\":\"OAuthException\",\"error_subcode\":5258005,\"fbtrace_id\":\"AoEE_Gtof33etVUEp8ZvU3-\"}}"
     },
     {
       "id": "buffer_6b200b247183951da0d65eb9",
