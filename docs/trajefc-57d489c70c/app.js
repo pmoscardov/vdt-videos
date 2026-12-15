@@ -224,11 +224,13 @@ const pie = h => `<div class="pie"><div>${h}</div></div>`;
 const AVISO = '<p class="aviso">Prototipo: sin cuentas ni pagos. Los ejercicios son borradores pendientes de que los revise un entrenador, y las recomendaciones salen de reglas sencillas, no todavía de la IA.</p>';
 
 function pInicio() {
-  return cab(false) + `<h1 style="margin-top:34px">Entrenos<br><span class="rojo">a medida</span></h1>
-  <p class="cursiva" style="font-size:19px;margin:14px 0 26px">Cuéntame cómo es tu equipo, o cómo eres tú, y te digo qué entrenar.</p>
-  <button class="op puerta" data-a="rama" data-v="entrenador">Soy entrenador<small>Sistema de juego y entrenos para tu equipo</small></button>
-  <button class="op puerta" data-a="rama" data-v="jugador">Soy jugador<small>Entrenos cortos para mejorar por tu cuenta</small></button>
-  ${S.plan || S.ruta ? '<button class="mini" style="margin-top:22px" data-a="seguir">Seguir donde lo dejé</button><button class="mini" data-a="borrar">Empezar de cero</button>' : ''}` + AVISO;
+  const n = EJERCICIOS.length, m = INDIVIDUALES.length;
+  return cab(false) + `<h1 style="margin-top:34px;font-size:46px;line-height:1">Traje <span class="rojo">FC</span></h1>
+  <p class="cursiva" style="font-size:19px;margin:12px 0 18px">Cuéntame cómo es tu equipo, o cómo eres tú, y te digo qué entrenar.</p>
+  <div class="kpi" style="margin:0 0 6px"><div><b>${n}</b><span>Ejercicios de equipo</span></div><div><b>${m}</b><span>Ejercicios individuales</span></div><div><b>2 min</b><span>Para tener tu plan</span></div></div>
+  <button class="op puerta" data-a="rama" data-v="entrenador">Soy entrenador<small>Sistema de juego, entrenos de la semana, convocatoria y datos del partido</small></button>
+  <button class="op puerta" data-a="rama" data-v="jugador">Soy jugador<small>Sesiones cortas según tu posición para mejorar por tu cuenta</small></button>
+  ${S.plan || S.ruta ? '<div style="margin-top:22px"><button class="mini on" data-a="seguir">Seguir donde lo dejé</button><button class="mini" data-a="borrar">Empezar de cero</button></div>' : ''}` + AVISO;
 }
 function pQuiz() {
   const lista = PASOS[S.rama], p = lista[S.paso], o = S.rama === 'entrenador' ? S.eq : S.yo, v = o[p.k], ops = typeof p.ops === 'function' ? p.ops() : p.ops;
