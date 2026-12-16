@@ -130,8 +130,9 @@ hacerRuta = function (yo) {
   S.rutaDia = HOY(); S.serie = 0;
   return ruta;
 };
-const nSeries = r => r.parte === 'Reto del día' || vispera() ? 1 : Math.max(1, ({ 10:2, 20:3, 30:3 }[+S.yo.tiempo] || 2) + S.ajuste);
-const minSesion = () => Math.round(S.ruta.reduce((a, r) => a + nSeries(r) * (EJ(r.id).seg + 30), 0) / 60);
+const nSeries = r => r.parte === 'Reto del día' || vispera() ? 1 : Math.max(1, ({ 10:2, 20:3, 30:3 }[+S.yo.tiempo] || 2) + S.ajuste + (typeof ajustePersonal === 'function' ? ajustePersonal() : 0));
+const descanso = () => (typeof descansoPersonal === 'function' ? descansoPersonal() : 30);
+const minSesion = () => Math.round(S.ruta.reduce((a, r) => a + nSeries(r) * (EJ(r.id).seg + descanso()), 0) / 60);
 function alDia() { prep(); if (S.rama === 'jugador' && S.ruta && S.rutaDia !== HOY() && S.hechos >= S.ruta.length) { S.sesN++; S.ruta = hacerRuta(S.yo); S.hechos = 0; } }
 function apunta(e, series) { let d = S.diario.find(x => x.f === HOY()); if (!d) { d = { f:HOY(), seg:0, ids:[] }; S.diario.push(d); } d.seg += series * e.seg; d.ids.push(e.id); }
 function trasEjercicio() {
@@ -253,7 +254,7 @@ PANT.ruta = function () {
 PANT.ejercicio = function () {
   const r = S.ruta[S.ej], e = EJ(r.id), tot = nSeries(r), nota = (e.nota || {})[PK(S.yo.pos)], t = TESTS[e.id] && r.parte === 'Reto del día';
   return cab(true) + `<div class="eti">${r.parte} · ejercicio ${S.ej + 1} de ${S.ruta.length}</div><h1>${e.nombre}</h1>
-  <p class="chips"><span>${tot} ${tot === 1 ? 'serie' : 'series'} de ${e.seg} s</span>${tot > 1 ? '<span>30 s de descanso</span>' : ''}${e.ayuda ? '<span>En pareja</span>' : ''}</p>
+  <p class="chips"><span>${tot} ${tot === 1 ? 'serie' : 'series'} de ${e.seg} s</span>${tot > 1 ? `<span>${descanso()} s de descanso</span>` : ''}${e.ayuda ? '<span>En pareja</span>' : ''}</p>
   <p style="margin-top:12px">${e.desc}</p>${dibujo(e.dib)}
   ${nota ? `<div class="tarjeta" style="border-color:var(--rojo)"><div class="eti rojo">Para ti, que juegas de ${POSN[S.yo.pos].toLowerCase()}</div><p>${nota}</p></div>` : ''}
   ${t ? `<div class="tarjeta"><div class="eti">Reto</div><p>${TESTS[e.id].como} Al acabar te pido la marca.</p></div>` : ''}
