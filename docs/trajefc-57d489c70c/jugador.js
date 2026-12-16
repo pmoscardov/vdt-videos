@@ -8,27 +8,27 @@ const MODN = { sala:'Fútbol sala', f7:'Fútbol 7', f11:'Fútbol 11' };
 const POS = {
   portero:{ arq:'El Guardián',
     claves:['Blocar sin dejar rechace: el balón que se queda en tus manos ya no es peligro.', 'Colocarte antes del tiro: pies activos y pasos cortos, no saltos largos.', 'Jugar con los pies: eres el primer pase de tu equipo.'],
-    focos:[['blocaje','Blocar el balón','Que se quede en tus manos'],['caida','Tirarme a por el balón','Caer bien a los dos lados'],['alto','Los balones altos','Centros y córners'],['uno','El uno contra uno','Cuando el delantero se queda solo'],['pies','Jugar con los pies','Pase y control'],['agilidad','Rapidez de pies','Llegar antes y bien colocado']],
+    focos:[['blocaje','Blocar el balón','Que se quede en tus manos'],['caida','Tirarme a por el balón','Caer bien a los dos lados'],['alto','Los balones altos','Centros y córners'],['uno','El uno contra uno','Cuando el delantero se queda solo'],['pies','Jugar con los pies','Pase y control'],['agilidad','Rapidez de pies','Llegar antes y bien colocado'],['largo','El saque largo','Con el pie y con la mano']],
     botones:[['par','Parada'],['blo','Blocaje sin rechace'],['enc','Gol encajado'],['sal','Salida que gano'],['salm','Salida que pierdo'],['alt','Balón alto que atrapo'],['pb','Pase bueno'],['pm','Pase fallado']],
     tests:['g_blocaje_pie','g_cuadrado','pared_pases','malabares'] },
   defensa:{ arq:'El Muro',
     claves:['El uno contra uno: perfilado, sin tirarte al suelo, llevando al rival hacia fuera.', 'El primer pase: tenso y al pie, para que tu equipo salga jugando.', 'Girarte y correr hacia atrás sin perder de vista el balón.'],
-    focos:[['defensa','Ganar el uno contra uno','Que no te regateen'],['pase','Sacar el balón jugado','Pase tenso y seguro'],['control','El primer control','Recibir bajo presión'],['largo','El pase largo','Cambiar el juego']],
+    focos:[['defensa','Ganar el uno contra uno','Que no te regateen'],['pase','Sacar el balón jugado','Pase tenso y seguro'],['control','El primer control','Recibir bajo presión'],['largo','El pase largo','Cambiar el juego'],['agilidad','Rapidez y reacción','Llegar antes al cruce'],['regate','Salir conduciendo','Romper la primera línea']],
     botones:[['duel','Duelo ganado'],['duelm','Duelo perdido'],['rob','Robo o corte'],['desp','Despeje'],['pb','Pase bueno'],['pm','Pase fallado'],['falta','Falta que hago'],['gol','Gol']],
     tests:['pared_pases','pase_largo','malabares'] },
   medio:{ arq:'El Cerebro',
     claves:['Mirar antes de recibir: saber qué vas a hacer antes de que te llegue.', 'Recibir de lado y girar hacia delante en un toque.', 'El pase: mucho y bien, corto y largo, con las dos piernas.'],
-    focos:[['pase','El pase','Corto, largo y a un toque'],['control','Recibir y girar','Salir hacia delante'],['regate','Salir de la presión','Cuando te aprietan'],['tiro','El tiro de lejos','Llegar desde atrás'],['defensa','Robar el balón','Cerrar y recuperar']],
+    focos:[['pase','El pase','Corto, largo y a un toque'],['control','Recibir y girar','Salir hacia delante'],['regate','Salir de la presión','Cuando te aprietan'],['tiro','El tiro de lejos','Llegar desde atrás'],['defensa','Robar el balón','Cerrar y recuperar'],['largo','El cambio de juego','Pase largo al otro lado'],['agilidad','Rapidez y giros','Salir de la presión con el cuerpo']],
     botones:[['pb','Pase bueno'],['pm','Pase fallado'],['clave','Pase que deja tirar'],['rob','Robo'],['perd','Pérdida'],['tiro','Tiro'],['gol','Gol'],['fr','Falta recibida']],
     tests:['pared_pases','malabares','pase_largo'] },
   extremo:{ arq:'El Regateador',
     claves:['El uno contra uno: cambio de ritmo antes que mil bicicletas.', 'Acabar la jugada: centro o tiro, no perderla al final.', 'El control en carrera: que el balón no te frene.'],
-    focos:[['regate','El uno contra uno','Encarar y salir'],['tiro','El tiro y el centro','Acabar la jugada'],['control','El control en carrera','Sin frenarte'],['pase','El pase','Asociarte por dentro'],['defensa','Ayudar atrás','Bajar y cerrar tu banda']],
+    focos:[['regate','El uno contra uno','Encarar y salir'],['tiro','El tiro y el centro','Acabar la jugada'],['control','El control en carrera','Sin frenarte'],['pase','El pase','Asociarte por dentro'],['defensa','Ayudar atrás','Bajar y cerrar tu banda'],['agilidad','Velocidad y cambio de ritmo','Ganar la espalda al lateral']],
     botones:[['reg','Regate que sale'],['regm','Regate fallado'],['cen','Centro que llega'],['tiro','Tiro'],['gol','Gol'],['pb','Pase bueno'],['perd','Pérdida'],['rob','Robo']],
     tests:['zigzag','malabares','diana'] },
   delantero:{ arq:'El Nueve',
     claves:['Definir pronto: un control y tiro, o tiro directo.', 'Jugar de espaldas: aguantar el balón y descargar de cara.', 'Moverte antes de que te la den: el desmarque empieza sin balón.'],
-    focos:[['tiro','La definición','Marcar más de lo que tiras'],['control','Jugar de espaldas','Aguantar y descargar'],['regate','El regate en el área','Hacerte el hueco'],['pase','La descarga','Jugar de cara a un toque']],
+    focos:[['tiro','La definición','Marcar más de lo que tiras'],['control','Jugar de espaldas','Aguantar y descargar'],['regate','El regate en el área','Hacerte el hueco'],['pase','La descarga','Jugar de cara a un toque'],['agilidad','El desmarque y el arranque','Ganar el primer metro'],['defensa','Presionar arriba','Robar cerca de su área']],
     botones:[['gol','Gol'],['tp','Tiro a puerta'],['tiro','Tiro fuera'],['ctl','Balón que aguanto de espaldas'],['perd','Pérdida'],['pb','Pase bueno'],['fr','Falta recibida'],['fj','Fuera de juego']],
     tests:['diana','malabares','pared_pases'] },
 };
@@ -73,6 +73,8 @@ INDIVIDUALES.push(
 );
 const CAMPO = (id, nombre, foco, lugar, seg, pos, desc, corregir, dib) => ({ id, nombre, foco, lugar, seg, pos, desc, corregir, dib, fuente:'no', nota:{} });
 INDIVIDUALES.push(
+  CAMPO('a_arranques', 'Arranques de cinco metros', ['agilidad'], ['pared','campo'], 30, ['defensa','medio','extremo','delantero'], 'Dos marcas a cinco metros. Colócate de espaldas, de lado o sentado junto a la primera. Da una palmada, gírate y esprinta hasta la otra marca. Vuelve andando y cambia la forma de salir en cada repetición.', ['Primeros pasos cortos y rápidos', 'Los brazos empujan', 'Sal mirando adelante, no al suelo'], [['c',20,32],['c',76,32],['p',16,32,'A',''],['a',22,32,72,32,'carrera']]),
+  CAMPO('a_suela_cuadrado', 'Pies rápidos en el cuadrado', ['agilidad','control'], ['casa','pared','campo'], 30, ['defensa','medio','extremo','delantero'], 'Cuatro marcas en un cuadrado de dos pasos de lado. Con el balón en los pies, ve tocando cada marca con la suela en orden, lo más rápido que puedas sin que se te escape el balón. Cambia de sentido en cada serie.', ['Peso en las puntas', 'Toques cortos con la suela', 'Cabeza arriba entre marca y marca'], [['c',38,20],['c',62,20],['c',38,44],['c',62,44],['p',50,32,'A',''],['b',54,34],['a',46,30,40,22,'cond'],['a',42,20,58,20,'cond'],['a',62,24,62,40,'cond']]),
   CAMPO('d_perfil', 'Perfil defensivo y carrera atrás', ['defensa'], ['casa','pared','campo'], 40, ['defensa'], 'Dos marcas a cinco metros. Colócate de lado, con un pie adelantado. Retrocede con pasos cortos hasta la otra marca sin cruzar los pies; al llegar, gira la cadera y cambia el pie adelantado. Imagina que un extremo te encara.', ['Siempre de lado, nunca de frente', 'Pasos cortos y peso en las puntas', 'Mira el balón, no las piernas del rival'], [['c',26,32],['c',74,32],['p',70,32,'A',''],['a',66,32,30,32,'carrera']]),
   CAMPO('m_giro', 'Mira, recibe y gira', ['control','pase'], ['pared','campo'], 45, ['medio'], 'De espaldas a un cono que hace de rival, a unos metros de la pared. Pasa contra la pared y, antes de que vuelva el balón, mira por encima del hombro. Recibe de lado y gira hacia el lado contrario al cono en un solo toque.', ['Mira antes de que te llegue el balón', 'Recibe con el pie más alejado', 'Un toque para girar, otro para salir'], [['z',88,6,4,52],['p',50,32,'A',''],['c',36,34],['a',54,32,86,30,'pase'],['a',86,36,54,36,'pase'],['a',48,28,30,16,'cond']]),
   CAMPO('e_cambio_ritmo', 'Encara el cono y cambia de ritmo', ['regate'], ['pared','campo'], 40, ['extremo'], 'Un cono a diez metros hace de lateral. Conduce despacio hacia él, amaga hacia un lado y sal explosivo por el otro cinco metros. Alterna el lado por el que sales.', ['Despacio antes, explosivo después', 'El amago se hace con el cuerpo', 'El primer toque de salida, largo'], [['p',16,32,'A',''],['c',54,32],['a',20,32,48,32,'cond'],['a',52,28,84,14,'cond']]),
@@ -114,12 +116,14 @@ function calendario() {
 }
 
 // ---------- Sesión del jugador ----------
+// Tiempo al día (16/12/2026, Pablo: más opciones): ejercicios y series por sesión. Criterio propio, sin validar.
+const TIEMPO_EJ = { 10:4, 15:4, 20:5, 30:6, 45:7, 60:8 }, TIEMPO_SER = { 10:2, 15:3, 20:3, 30:3, 45:4, 60:4 };
 const candidatos = yo => { const pk = PK(yo.pos); return INDIVIDUALES.filter(e => e.lugar.includes(yo.lugar) && (!e.ayuda || yo.ayuda === 'ayuda') && (pk === 'portero' ? (e.pos || []).includes('portero') : !e.gk)); };
 function punt(e, yo) { const pk = PK(yo.pos); let s = e.foco[0] === yo.foco ? 3 : e.foco.includes(yo.foco) ? 1.5 : 0; if (pk === 'portero' ? e.gk : (e.pos || []).includes(pk)) s += 1.5; if ((e.pos || []).length === 1) s += 0.5; if (yo.modalidad === 'sala' && e.sala) s += 0.5; return s; }
 const vispera = () => hayPartido(masDias(HOY(), 1));
 hacerRuta = function (yo) {
   prep();
-  const ok = candidatos(yo), n = vispera() ? 3 : { 10:4, 20:5, 30:6 }[+yo.tiempo] || 5, k = S.sesN, ruta = [];
+  const ok = candidatos(yo), n = vispera() ? 3 : TIEMPO_EJ[+yo.tiempo] || 5, k = S.sesN, ruta = [];
   const cals = ok.filter(e => e.cal), cal = cals.length ? cals[k % cals.length] : null;
   const ts = cfg().tests.filter(id => ok.some(e => e.id === id) && (!cal || cal.id !== id)), reto = ts.length ? ts[k % ts.length] : null;
   const resto = ok.filter(e => e !== cal && e.id !== reto).sort((a, b) => punt(b, yo) - punt(a, yo)), hueco = n - (cal ? 1 : 0) - (reto ? 1 : 0);
@@ -130,7 +134,7 @@ hacerRuta = function (yo) {
   S.rutaDia = HOY(); S.serie = 0;
   return ruta;
 };
-const nSeries = r => r.parte === 'Reto del día' || vispera() ? 1 : Math.max(1, ({ 10:2, 20:3, 30:3 }[+S.yo.tiempo] || 2) + S.ajuste + (typeof ajustePersonal === 'function' ? ajustePersonal() : 0));
+const nSeries = r => r.parte === 'Reto del día' || vispera() ? 1 : Math.max(1, (S.serBase || TIEMPO_SER[+S.yo.tiempo] || 2) + S.ajuste + (typeof ajustePersonal === 'function' ? ajustePersonal() : 0));
 const descanso = () => (typeof descansoPersonal === 'function' ? descansoPersonal() : 30);
 const minSesion = () => Math.round(S.ruta.reduce((a, r) => a + nSeries(r) * (EJ(r.id).seg + descanso()), 0) / 60);
 function alDia() { prep(); if (S.rama === 'jugador' && S.ruta && S.rutaDia !== HOY() && S.hechos >= S.ruta.length) { S.sesN++; S.ruta = hacerRuta(S.yo); S.hechos = 0; } }

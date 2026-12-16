@@ -80,6 +80,11 @@ const PLAN_EQ = {
   salida:{ todo:['gf','gc','sal','per','pl','tc'], ataque:['gf','tf','lla','cf','rec'], defensa:['gc','tc','sal','per','pl'] },
   sin_ocasiones:{ todo:['gf','gc','tf','lla','pa','rec'], ataque:['gf','tf','tpu','lla','pa','cf'], defensa:['gc','tc','rec','per','dg'] },
   intensidad:{ todo:['gf','gc','dg','dp','seg','rec'], ataque:['gf','tf','lla','rec','seg'], defensa:['gc','tc','dg','dp','seg'] },
+  gol:{ todo:['gf','gc','tf','tpu','lla','tc'], ataque:['gf','tf','tpu','lla','pa','cf'], defensa:['gc','tc','rec','per','dg'] },
+  posesion:{ todo:['gf','gc','per','rec','pl','tf'], ataque:['gf','tf','lla','per','sal'], defensa:['gc','tc','rec','per','dg'] },
+  duelos:{ todo:['gf','gc','dg','dp','tc','rec'], ataque:['gf','tf','dg','dp','lla'], defensa:['gc','tc','dg','dp','llc'] },
+  estaticos:{ todo:['gf','gc','lla','tf','per','rec'], ataque:['gf','tf','lla','pa','per'], defensa:['gc','tc','rec','per','dg'] },
+  robar:{ todo:['gf','gc','rec','robn','tc','dg'], ataque:['gf','tf','lla','rec'], defensa:['gc','tc','rec','robn','dg','dp'] },
 };
 const PUESTO_T = { todo:'Todo en uno', ataque:'Ataque nuestro', defensa:'Defensa nuestra' };
 Object.entries(PLAN_EQ).forEach(([pr, P]) => Object.entries(P).forEach(([pu, ks]) => {
@@ -112,16 +117,4 @@ analisis = function (ps, ent) {
     de('sal', 'pl', (a, n) => `Salís jugando ${a} de ${n} veces; el resto, pelotazo sin dueño.`);
     de('dg', 'dp', (a, n) => `Duelos: ganáis ${a} de ${n}.`);
     if (f('pcon')) out.push(`${f('pcon')} ${f('pcon') === 1 ? 'pérdida acabó' : 'pérdidas acabaron'} en contraataque de ellos${f('rtr') ? `, y recuperasteis rápido ${f('rtr')} ${f('rtr') === 1 ? 'vez' : 'veces'}` : ''}.`);
-    if (f('llc')) out.push(`Llegaron ${f('llc')} ${f('llc') === 1 ? 'vez' : 'veces'} a vuestra área.`);
-    if (f('seg')) out.push(`Segundas jugadas ganadas: ${f('seg')}.`);
-  } else {
-    de('duel', 'duelm', (a, n) => `Duelos: ganaste ${a} de ${n}.`);
-    de('reg', 'regm', (a, n) => `Regates: te salieron ${a} de ${n}.`);
-    de('ctlb', 'ctlm', (a, n) => `Controles con presión: ${a} buenos de ${n}.`);
-    de('plb', 'plm', (a, n) => `Pases largos: llegaron ${a} de ${n}.`);
-    de('tp', 'tiro', (a, n) => `Tiros: ${a} a puerta de ${n}.`);
-    de('uno', 'unom', (a, n) => `Uno contra uno: ganaste ${a} de ${n}.`);
-    de('alt', 'altm', (a, n) => `Balones altos: atrapaste ${a} de ${n}.`);
-  }
-  return out;
-};
+    if (f('llc')) out.push(`Llegaron ${f('llc')} ${f('llc') === 1 ?

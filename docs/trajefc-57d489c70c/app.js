@@ -33,7 +33,7 @@ const PASOS = {
     { k:'pos', t:'uno', q:'¿De qué juegas?', ops:() => S.yo.modalidad === 'sala' ? [['portero','Portero'],['cierre','Cierre'],['ala','Ala'],['pivot','Pívot']] : [['portero','Portero'],['defensa','Defensa'],['medio','Centrocampista'],['extremo','Extremo'],['delantero','Delantero']] },
     { k:'nivel', t:'uno', q:'¿Cuál es tu nivel?', ops:[['empiezo','Estoy empezando'],['equipo','Juego en un equipo'],['serio','Compito en serio']] },
     { k:'foco', t:'uno', q:'¿Qué quieres mejorar primero?', ops:[['control','El control'],['pase','El pase'],['regate','El regate'],['tiro','El tiro'],['defensa','Defender']] },
-    { k:'tiempo', t:'uno', q:'¿Cuánto tiempo tienes al día?', ops:[['10','10 minutos'],['20','20 minutos'],['30','30 minutos']] },
+    { k:'tiempo', t:'uno', q:'¿Cuánto tiempo tienes al día?', sub:'Lo que puedas casi todos los días. Si un día tienes más, lo cambias en tu panel.', ops:[['10','10 minutos','Lo justo para no perder el toque'],['15','15 minutos'],['20','20 minutos'],['30','30 minutos'],['45','45 minutos'],['60','1 hora','Sesión larga: más ejercicios y más series']] },
     { k:'lugar', t:'uno', q:'¿Dónde vas a entrenar?', ops:[['casa','En casa','Poco espacio y sin pared'],['pared','En un patio o una calle con pared'],['campo','En un parque o un campo']] },
     { k:'datos', t:'uno', q:'¿Alguien puede apuntar tus datos en los partidos?', ops:[['si','Sí, mi padre, mi madre o un amigo','Tu ruta cambia según en qué falles de verdad'],['no','De momento no','Tu ruta sale de lo que tú nos cuentas. Puedes activarlo cuando quieras']] },
   ],
@@ -554,4 +554,4 @@ pintar();
 
 if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-(() => { const d = document.createElement('div'); d.className = 'arranque'; d.innerHTML = '<div><span>La vuelta del traje</span><b>TRAJE FC</b></div>'; document.body.appendChild(d); setTimeout(() => d.classList.add('fuera'), 700); setTimeout(() => d.remove(), 1200); })();
+(() => { const d = document.createElement('d

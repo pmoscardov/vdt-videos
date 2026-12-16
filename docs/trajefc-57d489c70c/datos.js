@@ -89,6 +89,11 @@ const NORMA_PARTIDO = {
   salida:'Norma: cada jugada empieza desde el portero en corto. No se puede sacar en largo.',
   contra:'Norma: si robas y marcas en menos de 10 segundos, vale doble. Quien pierde el balón repliega.',
   intensidad:'Norma: máximo 3 toques. Si el balón sale, el entrenador mete otro enseguida.',
+  gol:'Norma: el gol a un toque o de rechace vale doble.',
+  posesion:'Norma: el gol solo vale si antes el equipo da 4 pases seguidos.',
+  duelos:'Norma: si regateas a tu par y acaba en gol, vale doble.',
+  estaticos:'Norma: quien pasa tiene que moverse a otro sitio. Si se queda quieto, balón para el rival.',
+  robar:'Norma: si robáis en su campo y marcáis en menos de 10 segundos, vale doble.',
 };
 
 const PROBLEMAS = {
@@ -97,6 +102,11 @@ const PROBLEMAS = {
   salida:{ t:'Perdemos el balón al salir', tags:['salida','posesion'], dijiste:'Dijiste que perdéis el balón al salir, así que la semana trabaja la salida desde el portero.', prio:'Salir jugando: abrirse a lo ancho y tener siempre un apoyo por detrás.' },
   contra:{ t:'Nos pillan a la contra', tags:['contra','defensa'], dijiste:'Dijiste que os pillan a la contra, así que la semana trabaja el repliegue.', prio:'No quedarse mirando tras perder el balón: correr hacia la portería propia.' },
   intensidad:{ t:'Nos falta intensidad', tags:['intensidad','duelo'], dijiste:'Dijiste que falta intensidad, así que la semana va de duelos y partidos cortos.', prio:'Ganar los duelos: ejercicios cortos, a tope, con descanso.' },
+  gol:{ t:'Fallamos mucho de cara a gol', tags:['gol','ocasiones'], dijiste:'Dijiste que falláis mucho de cara a gol, así que la semana va de finalizar: muchos tiros y remates en poco tiempo.', prio:'Definir: tiro pronto, raso y a los palos, y siempre alguien al rechace.' },
+  posesion:{ t:'Perdemos el balón enseguida', tags:['posesion','pase'], dijiste:'Dijiste que perdéis el balón enseguida, así que la semana trabaja tenerlo: rondos, posesiones y apoyos.', prio:'Tener el balón: siempre dos apoyos cerca del que lo lleva y pase al pie.' },
+  duelos:{ t:'Perdemos los uno contra uno', tags:['duelo','defensa'], dijiste:'Dijiste que perdéis los uno contra uno, así que la semana va de duelos: defender perfilado y encarar sin miedo.', prio:'En el uno contra uno: perfilado, sin tirarse al suelo y con una ayuda cerca.' },
+  estaticos:{ t:'Nos quedamos parados sin balón', tags:['ataque','posesion'], dijiste:'Dijiste que os quedáis parados sin balón, así que la semana trabaja moverse para recibir: desmarques y apoyos.', prio:'Moverse sin balón: pasar y moverse, nadie se queda mirando.' },
+  robar:{ t:'Nos cuesta robar el balón', tags:['defensa','intensidad'], dijiste:'Dijiste que os cuesta robar el balón, así que la semana trabaja presionar juntos para recuperarlo pronto.', prio:'Presionar juntos: el más cercano aprieta y los demás cierran los pases.' },
 };
 
 // Puestos: qué rasgos se buscan en cada uno
@@ -159,9 +169,4 @@ const INDIVIDUALES = [
   { id:'pase_largo', nombre:'Pase largo a una zona', foco:['pase','tiro'], lugar:['campo'], seg:120,
     desc:'Marca un cuadrado de tres metros a veinte de distancia. Diez envíos por alto intentando que el balón bote dentro. Cinco con cada pierna.', corregir:['Golpear por debajo del centro del balón','Cuerpo ligeramente atrás','Mirar la zona antes de golpear'],
     dib:[['z',72,22,16,20],['p',16,32,'A',''],['b',22,32],['a',24,30,78,30,'pase']] },
-  {"id": "i_lado_lado", "fuente": "media", "sala": true, "nombre": "Toques de lado a lado", "foco": ["control", "regate"], "lugar": ["casa", "pared", "campo"], "seg": 45, "src": "FourFourTwo, ejercicio de Coerver Coaching (09/08/2016)", "desc": "Un pie a cada lado del balón. Trotando en el sitio, pasa el balón de un pie a otro con el interior, sin parar. Cuenta 20 toques, descansa y repite. Empieza despacio y sube el ritmo cuando salga bien.", "corregir": ["Rodillas un poco flexionadas", "Cabeza arriba", "Los dos pies por igual"], "dib": [["p", 50, 38, "A", ""], ["b", 50, 26], ["a", 44, 28, 56, 28, "cond"], ["a", 56, 24, 44, 24, "cond"]]},
-  {"id": "i_dos_y_pisada", "fuente": "media", "sala": true, "nombre": "Dos toques y pisada", "foco": ["control", "regate"], "lugar": ["casa", "pared", "campo"], "seg": 60, "src": "FourFourTwo, ejercicio de Coerver Coaching (09/08/2016)", "desc": "Dos toques de lado a lado con el interior y, al tercero, rueda el balón con la suela hacia el otro lado. Diez veces hacia cada lado.", "corregir": ["Toques suaves", "Balón siempre cerca", "Sube el ritmo poco a poco"], "dib": [["p", 50, 38, "A", ""], ["b", 46, 26], ["a", 44, 28, 56, 28, "cond"], ["a", 56, 22, 36, 22, "cond"]]},
-  {"id": "i_interior_exterior", "fuente": "media", "nombre": "Exterior e interior entre dos conos", "foco": ["regate", "control"], "lugar": ["pared", "campo"], "seg": 60, "src": "FourFourTwo, ejercicio de Coerver Coaching (09/08/2016)", "desc": "Dos conos separados unos 9 metros. Conduce de uno a otro llevando el balón hacia fuera con el exterior del pie y devolviéndolo con el interior del mismo pie, con toques cortos y rápidos. A la vuelta, con el otro pie. Cuando salga, añade una bicicleta antes del toque.", "corregir": ["Toques cortos y rápidos", "Los dos pies", "Cabeza arriba"], "dib": [["c", 18, 32], ["c", 82, 32], ["p", 22, 32, "A", ""], ["a", 26, 30, 44, 24, "cond"], ["a", 46, 24, 60, 36, "cond"], ["a", 62, 36, 78, 30, "cond"]]},
-];
-
-const ARQUETIPO = { portero:'El Guardián', defensa:'El Muro', medio:'El Cerebro', extremo:'El Regateador', delantero:'El Nueve', cierre:'El Muro', ala:'El Regateador', pivot:'El Nueve' };
+  {"id": "i_lado_lado", "fuente": "media", "sala": true, "nombre": "Toques de lado a lado", "foco": ["control", "regate"], "lugar": ["casa", "pared", "campo"], "seg": 45, "src": "FourFourTwo, ejercicio de Coerver Coaching (09/08/2016)", "desc": "Un pie a cada lado del balón. Trotando en el sitio, pasa el balón de un pie a otro con el interior, sin parar. Cuenta 20 toques, descansa 
