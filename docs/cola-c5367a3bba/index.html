@@ -98,7 +98,7 @@ dialog::backdrop{background:rgba(4,8,20,.75)}
 <dialog id="dlg"><div class="det" id="det"></div></dialog>
 <script>
 const TZ = "Europe/Madrid", OBJETIVO = 20;
-const NOMBRE = {pendiente:"Programado", en_buffer:"En Buffer", borrador_buffer:"En cola", publicando:"Publicando", publicado:"Publicado", error:"Error", caducado:"Caducado", pausado:"Pausado"};
+const NOMBRE = {pendiente:"Programado", en_buffer:"En Buffer", borrador_buffer:"En cola", publicando:"Publicando", publicado:"Publicado", error:"Error", caducado:"Caducado", pausado:"Pausado", sin_confirmar:"Sin confirmar"};
 const CUENTAN = ["pendiente","en_buffer","borrador_buffer","publicando","publicado"];
 const FRANJAS = [["Madrugada · Latinoamérica", 0, 7], ["Mañana · España", 7, 16], ["Tarde-noche · todos", 16, 24]];
 const fDia = new Intl.DateTimeFormat("en-CA", {timeZone: TZ, year:"numeric", month:"2-digit", day:"2-digit"});
@@ -132,9 +132,15 @@ function unir() {
       items.push({id: "ig_" + m.id, tema: m.texto || "(sin texto)", version: "", hora: m.hora, estado: "publicado", enlace: m.enlace, trial: m.prueba ? "auto" : "no", m});
     }
   }
-  // restos viejos de la cola (marcados «en Buffer» pero ya pasados y sin vídeo publicado que casar): fuera
-  const hace3h = Date.now() - 3 * 36e5;
-  return items.filter(i => i.m || new Date(i.hora).getTime() > hace3h || !["en_buffer", "borrador_buffer"].includes(i.estado));
+  // 16/12/2026: si Meta no da cifras, lo programado en Buffer cuya hora ya pasó se da por salido (Buffer publica
+  // solo); un borrador pasado sin confirmar se marca «sin confirmar» en vez de esconderlo.
+  const ahora = Date.now() - 10 * 60e3;
+  for (const i of items) {
+    if (i.m || new Date(i.hora).getTime() > ahora) continue;
+    if (i.estado === "en_buffer") i.estado = "publicado";
+    else if (i.estado === "borrador_buffer") i.estado = "sin_confirmar";
+  }
+  return items;
 }
 
 function seguidoresDe(d) {
@@ -160,7 +166,7 @@ function avisosDe(items) {
   const arch = {};
   vivos.forEach(i => { if (i.archivo) (arch[i.archivo] = arch[i.archivo] || []).push(i); });
   for (const [a, l] of Object.entries(arch)) if (l.length > 1) out.push(`El archivo ${a} está dos veces.`);
-  items.filter(i => i.estado === "error" || i.estado === "caducado").forEach(i => out.push(`${i.tema} ${i.version}: ${NOMBRE[i.estado].toLowerCase()}.`));
+  items.filter(i => i.estado === "error" || i.estado === "caducado" || i.estado === "sin_confirmar").forEach(i => out.push(`${i.tema} ${i.version}: ${NOMBRE[i.estado].toLowerCase()}.`));
   return out;
 }
 
