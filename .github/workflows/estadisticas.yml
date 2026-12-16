@@ -1,10 +1,10 @@
 # Cifras de Instagram para el panel de VDT. Va en .github/workflows/ del repo vdt-videos.
-# Cada hora apunta los seguidores y las cifras de los vídeos. Solo lee de Instagram: no publica nada.
+# 16/12/2026 (Pablo): APAGADO. Meta bloqueó la cuenta de desarrollador dos veces por «actividad inusual»;
+# las cifras se piden ahora desde el Mac de Pablo cada 3 h (~/.vdt/cifras/cifras.sh, launchd com.vdt.cifras).
+# Si cron-job.org lo lanza, el trabajo se salta y no llama a Meta.
 name: Cifras Instagram
 
 on:
-  schedule:
-    - cron: "17 * * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   cifras:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
