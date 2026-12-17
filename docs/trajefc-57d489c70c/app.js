@@ -554,4 +554,4 @@ pintar();
 
 if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-(() => { const d = document.createElement('d
+(() => { const d = document.createElement('div'); d.className = 'arranque'; d.innerHTML = '<div><span>La vuelta del traje</span><b>TRAJE FC</b></div>'; document.body.appendChild(d); setTimeout(() => d.classList.add('fuera'), 700); setTimeout(() => d.remove(), 1200); })();

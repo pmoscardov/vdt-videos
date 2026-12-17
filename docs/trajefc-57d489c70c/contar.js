@@ -117,4 +117,16 @@ analisis = function (ps, ent) {
     de('sal', 'pl', (a, n) => `Salís jugando ${a} de ${n} veces; el resto, pelotazo sin dueño.`);
     de('dg', 'dp', (a, n) => `Duelos: ganáis ${a} de ${n}.`);
     if (f('pcon')) out.push(`${f('pcon')} ${f('pcon') === 1 ? 'pérdida acabó' : 'pérdidas acabaron'} en contraataque de ellos${f('rtr') ? `, y recuperasteis rápido ${f('rtr')} ${f('rtr') === 1 ? 'vez' : 'veces'}` : ''}.`);
-    if (f('llc')) out.push(`Llegaron ${f('llc')} ${f('llc') === 1 ?
+    if (f('llc')) out.push(`Llegaron ${f('llc')} ${f('llc') === 1 ? 'vez' : 'veces'} a vuestra área.`);
+    if (f('seg')) out.push(`Segundas jugadas ganadas: ${f('seg')}.`);
+  } else {
+    de('duel', 'duelm', (a, n) => `Duelos: ganaste ${a} de ${n}.`);
+    de('reg', 'regm', (a, n) => `Regates: te salieron ${a} de ${n}.`);
+    de('ctlb', 'ctlm', (a, n) => `Controles con presión: ${a} buenos de ${n}.`);
+    de('plb', 'plm', (a, n) => `Pases largos: llegaron ${a} de ${n}.`);
+    de('tp', 'tiro', (a, n) => `Tiros: ${a} a puerta de ${n}.`);
+    de('uno', 'unom', (a, n) => `Uno contra uno: ganaste ${a} de ${n}.`);
+    de('alt', 'altm', (a, n) => `Balones altos: atrapaste ${a} de ${n}.`);
+  }
+  return out;
+};
