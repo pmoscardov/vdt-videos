@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101c40">
-<title>Traje FC · Apúntate</title>
-<meta name="description" content="La IA analiza tus partidos y te monta los entrenos que necesitas, para tu equipo o para ti solo. Sale el 29 de diciembre. Apúntate y entra el primero.">
-<meta property="og:title" content="Traje FC · Entrenos para tu equipo o para ti solo">
-<meta property="og:description" content="Sale el 29 de diciembre. Apúntate y entra el primero, con precio de fundador.">
-<meta property="og:image" content="icono-512.png">
+<title>Traje FC · La revolución del fútbol</title>
+<meta name="description" content="Traje FC analiza los datos de tus partidos con IA, te dice qué está fallando y te monta el entreno para arreglarlo. Sale el 29 de diciembre.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://trajefc.com/">
+<meta property="og:title" content="Traje FC · La revolución del fútbol">
+<meta property="og:description" content="Tus partidos, analizados con IA. Apúntate: precio especial para los 100 primeros.">
+<meta property="og:image" content="https://trajefc.com/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icono-192.png">
 <link rel="apple-touch-icon" href="icono-192.png">
 <style>
@@ -17,232 +20,266 @@
 @font-face{font-family:Inter;font-weight:800;src:url(fonts/inter800.woff) format('woff');font-display:swap}
 @font-face{font-family:Playfair;font-style:italic;src:url(fonts/pf_italic.woff) format('woff');font-display:swap}
 @font-face{font-family:Playfair;font-weight:700;src:url(fonts/pf_bold.woff) format('woff');font-display:swap}
-:root{--azul1:rgb(34,54,104);--azul2:rgb(16,28,64);--rojo:#E8403C;--marino:#16234d;--linea:rgba(255,255,255,.14);--gris:#b9c3dc}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0}
-body{font-family:Inter,system-ui,sans-serif;color:#fff;line-height:1.45;min-height:100vh;
- background:radial-gradient(ellipse at 50% -10%,rgba(255,255,255,.10),transparent 55%),linear-gradient(180deg,var(--azul1),var(--azul2)) fixed}
-main{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 26px) 20px 48px}
-h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.5px;margin:0;line-height:1.05;text-wrap:balance}
-h1{font-size:44px}h2{font-size:24px;margin-top:34px}
-p{margin:0}
-.rojo{color:var(--rojo)}.gris{color:var(--gris)}
-.cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
-.logo{line-height:1}.logo i{font-family:Playfair,serif;font-style:italic;color:var(--gris);font-size:13px;display:block}
-.logo b{font-family:Anton;font-weight:400;color:var(--rojo);font-size:24px;letter-spacing:1px}
-.fecha{font-family:Anton;background:var(--rojo);padding:7px 12px;font-size:15px;letter-spacing:1px;box-shadow:4px 4px 0 -1px var(--azul2),4px 4px 0 0 #fff}
-.antes{font-family:Playfair,serif;font-style:italic;color:var(--gris);font-size:19px;margin-bottom:10px}
-.sub{font-size:17px;margin-top:16px;color:#e6ebf7}
-.pasos{margin-top:26px;display:grid;gap:10px}
-.paso{display:flex;gap:14px;align-items:center;background:var(--marino);border:1px solid var(--linea);border-radius:14px;padding:14px 16px}
-.paso b{font-family:Anton;font-weight:400;font-size:26px;color:var(--rojo);min-width:22px;text-align:center}
-.paso span{font-size:15px}.paso strong{display:block;font-size:16px}
-.fundador{margin-top:26px;border:1.5px solid var(--rojo);border-radius:16px;padding:16px;background:rgba(232,64,60,.12)}
-.fundador .t{font-family:Anton;font-size:20px;text-transform:uppercase;letter-spacing:.5px}
-form{margin-top:16px}
-label.eti{display:block;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gris);margin:18px 0 8px}
-input[type=email],select{width:100%;background:var(--marino);border:1.5px solid var(--linea);border-radius:14px;color:#fff;font:inherit;font-size:17px;padding:15px;outline:none;-webkit-appearance:none;appearance:none}
-input:focus,select:focus{border-color:var(--rojo)}
-.ops{display:flex;flex-wrap:wrap;gap:8px}
-.ops input{position:absolute;opacity:0;pointer-events:none}
+:root{--rojo:#E8403C;--marino:#16234d;--linea:rgba(255,255,255,.15);--gris:#b9c3dc;--claro:#e6ebf7}
+html{scroll-behavior:smooth}html,body{margin:0}
+body{font:400 17px/1.5 Inter,system-ui,sans-serif;color:#fff;min-height:100vh;background:linear-gradient(180deg,rgb(34,54,104),rgb(16,28,64)) fixed}
+main{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 22px) 20px 110px;overflow:hidden}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.3px;margin:0;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(46px,14.6vw,66px)}h2{font-size:38px;line-height:1.15}h1{line-height:1.12}h3{font-size:25px}p{margin:0}b{font-weight:800}a{color:#fff}
+.rojo{color:var(--rojo)}.txt{margin-top:14px;color:var(--claro)}
+section>.bl{margin-top:76px}
+.cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.logo{line-height:1}.logo i{font:italic 400 13px Playfair,serif;color:var(--gris);display:block}.logo b{font:400 24px Anton;letter-spacing:1px}
+.fecha{font:400 15px Anton;background:var(--rojo);padding:7px 12px;letter-spacing:1px;box-shadow:4px 4px 0 -1px rgb(16,28,64),4px 4px 0 0 #fff}
+.antes{font:italic 400 20px/1.3 Playfair,serif;color:var(--gris);margin-bottom:8px}
+/* formulario */
+form{margin-top:24px}
+.lab{display:block;font-weight:800;font-size:15px;margin:0 0 8px}
+input[type=email]{width:100%;background:#fff;border:3px solid #fff;border-radius:14px;color:#14224e;font:400 18px Inter,sans-serif;padding:15px;outline:none}
+input[type=email]::placeholder{color:#66708f}input[type=email]:focus{border-color:var(--rojo)}
+.mas{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s}.mas>div{overflow:hidden;min-height:0}
+form.abre .mas{grid-template-rows:1fr;visibility:visible}
+fieldset{border:0;margin:18px 0 0;padding:0}legend{font-weight:800;font-size:15px;padding:0;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}.ops input{position:absolute;opacity:0;pointer-events:none}
 .ops label{background:var(--marino);border:1.5px solid var(--linea);border-radius:999px;padding:10px 15px;font-size:15px;font-weight:800;cursor:pointer}
-.ops input:checked+label{border-color:var(--rojo);background:rgba(232,64,60,.25)}
-.ops input:focus-visible+label{outline:2px solid #fff}
-.acepto{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13px;color:var(--gris)}
-.acepto input{width:20px;height:20px;margin-top:1px;accent-color:var(--rojo);flex:none}
-.btn{display:block;width:100%;margin-top:20px;background:var(--rojo);color:#fff;border:0;border-radius:14px;font-family:Anton;font-size:22px;letter-spacing:1px;text-transform:uppercase;padding:17px;cursor:pointer}
-.btn:disabled{opacity:.45}
-.btn.sec{background:var(--marino);border:1.5px solid var(--linea);font-size:18px}
-.error{color:#ffb3b1;font-size:14px;margin-top:12px;min-height:1em}
-.contador{margin-top:14px;font-size:14px;color:var(--gris);text-align:center}
+.ops input:checked+label{background:var(--rojo);border-color:var(--rojo)}.ops input:focus-visible+label{outline:2px solid #fff;outline-offset:2px}
+.acepto{display:flex;gap:10px;margin-top:18px;font-size:13px;color:var(--gris)}.acepto input{width:22px;height:22px;margin:0;accent-color:var(--rojo);flex:none}
+.btn{display:block;width:100%;margin-top:14px;background:var(--rojo);color:#fff;border:0;border-radius:14px;font:400 23px/1.2 Anton,sans-serif;letter-spacing:.8px;text-transform:uppercase;padding:17px 14px;cursor:pointer;text-align:center;text-decoration:none}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.5}.btn:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.sec{background:none;border:1.5px solid var(--linea);font-size:18px}
+.error{color:#ffc2c0;font-size:15px}.error:not(:empty){margin-top:12px}
+.nota{margin-top:12px;font-size:15px;color:var(--claro);text-align:center}
 .hp{position:absolute;left:-9999px}
-.hecho{text-align:center;padding-top:30px}
-.hecho h1{font-size:52px}
-.pie{margin-top:40px;font-size:12px;color:var(--gris);border-top:1px solid var(--linea);padding-top:16px}
-.pie details summary{cursor:pointer}
-.pie p{margin-top:8px}
-.anun{margin-top:22px;border:1.5px solid var(--rojo);border-radius:18px;padding:18px 16px;background:linear-gradient(160deg,rgba(232,64,60,.16),rgba(0,0,0,.14))}
-.chip{display:inline-block;background:var(--rojo);font-weight:800;font-size:11px;letter-spacing:.08em;padding:4px 9px;border-radius:6px}
-.pest{display:flex;gap:8px;margin-top:14px}
-.pest button{background:none;border:1.5px solid var(--linea);color:#fff;border-radius:999px;font:inherit;font-weight:800;font-size:14px;padding:9px 16px;cursor:pointer}
-.pest button[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo)}
-.caja{background:rgba(0,0,0,.28);border-radius:16px;padding:18px 16px;margin-top:14px}
-.mini-eti{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gris)}
-.que{font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-top:12px}
-.nums{display:flex;justify-content:space-between;font:400 84px/.95 Anton,sans-serif;margin-top:6px}
-.nums small{display:block;font:800 15px/1.3 Inter,sans-serif;margin-top:8px;color:var(--gris)}
-.nums span:first-child{color:var(--rojo)}.nums span:last-child{text-align:right;color:var(--gris)}
-.tira{display:flex;gap:4px;height:16px;margin-top:12px}.tira i{border-radius:6px;background:var(--rojo);transition:flex .4s}.tira i+i{background:var(--gris)}
-.gr{display:block;font:400 30px/1.1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.5px;margin-top:6px}
-.toca{background:var(--rojo);border-radius:14px;padding:16px;margin-top:18px}.toca .mini-eti{color:#fff}.toca small{display:block;font-size:14px;margin-top:8px}
-a.btn{text-align:center;text-decoration:none}
-.biblio{text-align:center;font-size:14px;color:var(--gris);margin-top:20px}.biblio b{color:#fff}
+/* demostración */
+.demo{position:relative;margin-top:44px;border-radius:22px;overflow:hidden;background:rgb(11,20,48);border:1px solid var(--linea)}
+.datos{position:relative;padding:20px 18px 22px}
+.ej{display:flex;justify-content:space-between;font-size:14px;color:var(--gris)}
+.fila{display:flex;align-items:center;gap:14px;margin-top:14px}.fila>b{font:400 58px/1 Anton;flex:0 0 56px}
+.fila span{display:block;font-size:14px;color:var(--gris);margin-bottom:6px}
+.pts{display:flex;flex-wrap:wrap;gap:6px}.pts i{width:21px;height:21px;border-radius:50%;background:var(--gris);animation:cae .4s both;animation-delay:calc(var(--n)*70ms)}
+.tu .pts i{background:var(--rojo)}.tu>b{color:var(--rojo)}
+@keyframes cae{from{opacity:0;transform:translateY(-14px) scale(.4)}}
+.escaner{position:absolute;top:0;bottom:0;left:0;width:90px;background:linear-gradient(90deg,transparent,rgba(232,64,60,.38));border-right:3px solid var(--rojo);animation:pasa 1.5s 1.4s both cubic-bezier(.5,0,.4,1)}
+@keyframes pasa{from{transform:translateX(-100px)}to{transform:translateX(520px)}}
+.ve,.da{padding:18px;animation:sale .5s both}.ve{border-top:1px solid var(--linea);animation-delay:2.5s}.da{background:var(--rojo);animation-delay:3.1s}
+@keyframes sale{from{opacity:0;transform:translateY(16px)}}
+.ve p,.da p{font-weight:800;font-size:15px;margin-bottom:4px}.ve p{color:var(--gris)}.ve h3,.da h3{font-size:29px}.da span{display:block;margin-top:8px;font-size:15px}
+/* pasos */
+.paso{margin-top:44px}.paso .num{display:flex;align-items:center;gap:14px}.paso .num b{font:400 60px/1 Anton;color:var(--rojo)}
+.paso p{margin-top:10px;color:var(--claro)}
+.movil{margin:20px auto 0;width:min(290px,82%);height:430px;border:6px solid #0a1230;border-bottom:0;border-radius:34px 34px 0 0;overflow:hidden;box-shadow:0 0 0 1.5px var(--linea);-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.movil img{display:block;width:100%;height:auto}
+/* antes y ahora */
+.camb{margin-top:24px;border-top:1px solid var(--linea)}.camb div{padding:18px 0;border-bottom:1px solid var(--linea)}
+.camb s{display:block;text-decoration-color:var(--rojo);text-decoration-thickness:2px;color:var(--gris);font-size:16px}.camb b{display:block;font-size:19px;line-height:1.35;margin-top:5px}
+.quien{margin-top:22px;display:grid;gap:22px}.quien p{color:var(--claro);margin-top:5px}
+/* los 100 */
+.cien{margin:76px -20px 0;padding:44px 20px 40px;background:var(--rojo)}.cien h2{font-size:52px}
+.sitios{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin-top:22px}.sitios i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.4)}.sitios i.tuyo{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.45)}
+.pest{display:flex;gap:8px;margin-top:26px}.pest button{background:none;border:2px solid #fff;color:#fff;border-radius:999px;font:800 15px Inter,sans-serif;padding:9px 16px;cursor:pointer}.pest button[aria-pressed=true]{background:#fff;color:#a91d1a}
+.precio{display:flex;align-items:flex-end;gap:14px;margin-top:18px;white-space:nowrap}.precio b{font:400 clamp(60px,18.4vw,76px)/.95 Anton}.precio span{font-weight:800;font-size:15px;line-height:1.3;padding-bottom:5px}
+.ahorro{margin-top:16px;font-weight:800;font-size:19px;line-height:1.4}
+.cien ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:11px;font-weight:800;font-size:16px}.cien li{padding-left:28px;position:relative}.cien li:before{content:"✓";position:absolute;left:0}
+.cien .btn{background:#fff;color:#a91d1a;margin-top:26px}.cien .nota{color:#fff;font-size:14px}
+.faq{margin-top:18px;border-top:1px solid var(--linea)}.faq details{border-bottom:1px solid var(--linea)}.faq summary{cursor:pointer;font-weight:800;padding:16px 0}.faq p{padding-bottom:16px;font-size:16px;color:var(--claro)}
+.hecho{text-align:center;padding-top:24px}
+.pie{margin-top:56px;font-size:13px;color:var(--gris);border-top:1px solid var(--linea);padding-top:16px}.pie summary{cursor:pointer}.pie p{margin-top:8px}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgb(16,28,64);border-top:1px solid var(--linea);padding:10px 20px calc(env(safe-area-inset-bottom) + 10px);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.barra.ve2{transform:none;visibility:visible}.barra div{max-width:440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.barra span{font-size:13px;line-height:1.35;color:var(--gris)}.barra span b{display:block;color:#fff;font-size:16px}.barra .btn{width:auto;margin:0;font-size:18px;padding:12px 18px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.escaner{display:none}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-  <div class="cab">
-    <div class="logo"><i>La vuelta del</i><b>TRAJE</b> <b style="color:#fff">FC</b></div>
-    <div class="fecha">29 DE DICIEMBRE</div>
-  </div>
+  <div class="cab"><div class="logo"><i>La vuelta del</i><b class="rojo">TRAJE</b> <b>FC</b></div><div class="fecha">29 DE DICIEMBRE</div></div>
 
   <section id="portada">
-    <p class="antes">Para tu equipo o para ti solo</p>
-    <h1 id="tit">La IA te dice <span class="rojo">qué está fallando</span></h1>
-    <p class="sub">Analiza tus partidos y te monta los entrenos que necesitas para crecer. Fútbol 7, fútbol 11 y sala.</p>
+    <p class="antes">Tus partidos, analizados con IA</p>
+    <h1>Llega la <span class="rojo">revolución</span> del fútbol</h1>
+    <p class="txt">Traje FC mira los datos de tu partido, te dice <b>qué está fallando</b> y te monta <b>el entreno para arreglarlo</b>.</p>
 
-    <div class="anun">
-      <span class="chip">ANÁLISIS DE DATOS CON IA</span>
-      <div class="pest"><button type="button" data-v="equipo" aria-pressed="true">Equipo</button><button type="button" data-v="jugador" aria-pressed="false">Jugador</button></div>
-      <div class="caja" aria-live="polite">
-        <div class="mini-eti">Ejemplo</div>
-        <div class="que" id="eQue">Tiros por partido</div>
-        <div class="nums"><span><b id="eA" style="font-weight:400">5</b><small id="eTa">vosotros</small></span><span><b id="eB" style="font-weight:400">11</b><small id="eTb">ellos</small></span></div>
-        <div class="tira"><i id="eIa" style="flex:5"></i><i id="eIb" style="flex:11"></i></div>
-        <div style="margin-top:22px"><div class="mini-eti">La IA lo ve</div><span class="gr" id="eVe">Os llegan el doble de lo que llegáis</span></div>
-        <div class="toca"><div class="mini-eti">Y te da el entreno</div><span class="gr" id="eEn">Defender juntos y volver rápido</span><small id="ePie">Con el dibujo de cada ejercicio y lo que les tienes que decir.</small></div>
-      </div>
-    </div>
-    <a class="btn" href="#apuntate">Quiero entrar el primero</a>
-
-    <h2>Cómo funciona</h2>
-    <div class="pasos">
-      <div class="paso"><b>1</b><span><strong>Tu equipo o tú</strong>Cuéntanos cómo es tu equipo, o tu posición y qué quieres mejorar.</span></div>
-      <div class="paso"><b>2</b><span><strong>Tus partidos</strong>Apuntas lo que pasa en el campo, con un toque.</span></div>
-      <div class="paso"><b>3</b><span><strong>El análisis</strong>La IA te dice qué está fallando y qué toca trabajar.</span></div>
-      <div class="paso"><b>4</b><span><strong>Tus entrenos</strong>De equipo o individuales, dibujados paso a paso.</span></div>
-    </div>
-
-    <p class="biblio"><b>+180 ejercicios</b> dibujados paso a paso, la mayoría a partir de sesiones de entrenadores profesionales.</p>
-
-    <div class="fundador">
-      <p class="t">Precio de <span class="rojo">fundador</span></p>
-      <p id="txtFundador" style="margin-top:6px;font-size:15px">Los que se apunten ahora entran antes que nadie y con un precio especial para siempre.</p>
-    </div>
-
-    <h2 id="apuntate">Apúntate</h2>
     <form id="f" novalidate>
-      <label class="eti" for="email">Tu email</label>
+      <label class="lab" for="email">Apúntate gratis y entra antes que nadie</label>
       <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="tu@email.com" required>
-
-      <label class="eti">Soy</label>
-      <div class="ops">
-        <input type="radio" name="rol" id="r1" value="entrenador"><label for="r1">Entrenador</label>
-        <input type="radio" name="rol" id="r2" value="jugador"><label for="r2">Jugador</label>
-        <input type="radio" name="rol" id="r3" value="padre_madre"><label for="r3">Padre o madre</label>
-        <input type="radio" name="rol" id="r4" value="coordinador"><label for="r4">Coordinador de club</label>
-      </div>
-
-      <label class="eti">Juego / entreno a</label>
-      <div class="ops">
-        <input type="radio" name="modalidad" id="m1" value="f7"><label for="m1">Fútbol 7</label>
-        <input type="radio" name="modalidad" id="m2" value="f11"><label for="m2">Fútbol 11</label>
-        <input type="radio" name="modalidad" id="m3" value="sala"><label for="m3">Sala</label>
-      </div>
-
-      <label class="eti" for="pais">País</label>
-      <select id="pais" name="pais" required>
-        <option value="">Elige tu país</option>
-        <option>España</option><option>México</option><option>Colombia</option><option>Argentina</option>
-        <option>Chile</option><option>Perú</option><option>Ecuador</option><option>Venezuela</option>
-        <option>Estados Unidos</option><option>Uruguay</option><option>Paraguay</option><option>Bolivia</option>
-        <option>Guatemala</option><option>Costa Rica</option><option>Panamá</option><option>Honduras</option>
-        <option>El Salvador</option><option>Nicaragua</option><option>República Dominicana</option><option>Puerto Rico</option>
-        <option>Otro</option>
-      </select>
-
+      <div class="mas"><div>
+        <fieldset><legend>¿Qué eres?</legend><div class="ops">
+          <input type="radio" name="rol" id="r1" value="entrenador"><label for="r1">Entrenador</label>
+          <input type="radio" name="rol" id="r2" value="jugador"><label for="r2">Jugador</label>
+          <input type="radio" name="rol" id="r3" value="padre_madre"><label for="r3">Padre o madre</label>
+          <input type="radio" name="rol" id="r4" value="coordinador"><label for="r4">Coordinador de club</label>
+        </div></fieldset>
+        <label class="acepto"><input type="checkbox" id="acepto" required><span>Acepto que Traje FC me escriba al email sobre el lanzamiento y la oferta para los 100 primeros. Puedo darme de baja cuando quiera. Si tienes menos de 14 años, que se apunte tu padre o tu madre.</span></label>
+      </div></div>
       <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-      <label class="acepto"><input type="checkbox" id="acepto" required>
-        <span>Acepto que Traje FC me escriba al email sobre el lanzamiento y la oferta de fundador. Puedo darme de baja cuando quiera. Si tienes menos de 14 años, que se apunte tu padre o tu madre.</span></label>
-
-      <button class="btn" id="enviar" type="submit">Quiero entrar el primero</button>
+      <button class="btn" id="enviar" type="submit">Quiero ser de los 100</button>
       <p class="error" id="error" role="alert"></p>
-      <p class="contador" id="contador" hidden></p>
     </form>
+    <p class="nota">Los 100 primeros: <b data-p="mini"></b>. Después, <span data-p="anual"></span>.</p>
+    <p class="nota" id="contador" hidden></p>
+
+    <div class="demo">
+      <div class="datos">
+        <div class="ej"><span>Ejemplo de un partido</span><span>Tiros</span></div>
+        <div class="fila tu"><b>5</b><div><span id="eTu">Vosotros</span><div class="pts" data-n="5"></div></div></div>
+        <div class="fila"><b>14</b><div><span>Ellos</span><div class="pts" data-n="14"></div></div></div>
+        <div class="escaner" aria-hidden="true"></div>
+      </div>
+      <div class="ve"><p>La IA lo ve</p><h3 id="eVe">Os cansáis y dejáis de salir jugando</h3></div>
+      <div class="da"><p>Y te da el entreno</p><h3>Salir con calma</h3><span>Con cada ejercicio dibujado y lo que tienes que decir.</span></div>
+    </div>
+
+    <div class="bl">
+      <h2>Los grandes clubes tienen analistas. <span class="rojo">Ahora tú también.</span></h2>
+      <p class="txt">En el fútbol profesional, los datos ayudan a decidir qué se entrena. En tu equipo se decide de memoria, el martes, de camino al campo. Eso es lo que cambia.</p>
+    </div>
+
+    <div class="bl">
+      <h2>Así funciona</h2>
+      <div class="paso"><div class="num"><b>1</b><h3>Cuentas cómo fue el partido</h3></div><p>Resultado, tiros y cuatro preguntas rápidas. Todo con el dedo, desde la banda o en casa.</p><div class="movil"><img src="app-test.jpg" width="600" height="1230" loading="lazy" alt="Pantalla de la app: cómo habéis defendido, con nota del 1 al 5 y por dónde os han hecho daño"></div></div>
+      <div class="paso"><div class="num"><b>2</b><h3>La IA encuentra qué falla</h3></div><p>Cruza los números con lo que has visto tú y te lo explica con palabras normales: qué está pasando y por qué puede ser.</p><div class="movil"><img src="app-analisis.jpg" width="600" height="1230" loading="lazy" alt="Pantalla de la app: análisis con IA de un partido, con tiros, notas y la explicación de lo que está pasando"></div></div>
+      <div class="paso"><div class="num"><b>3</b><h3>Llegas al campo con el entreno hecho</h3></div><p>Minuto a minuto, para tu edad, tu material y los que vienen ese día. Lo mandas por WhatsApp y a entrenar.</p><div class="movil"><img src="app-entreno.jpg" width="600" height="1230" loading="lazy" alt="Pantalla de la app: la semana de un equipo alevín, con el entreno de 75 minutos dividido en bloques"></div></div>
+    </div>
+
+    <div class="bl">
+      <h2>Qué cambia para ti</h2>
+      <div class="camb">
+        <div><s>«Hemos perdido y no sé por qué»</s><b>Sabes qué ha fallado y por dónde os hacen daño.</b></div>
+        <div><s>«¿Y hoy qué entreno?»</s><b>El entreno de la semana ya está montado.</b></div>
+        <div><s>Ejercicios sueltos de internet</s><b>+180 ejercicios dibujados, elegidos por lo que necesita tu equipo.</b></div>
+        <div><s>Entrenar siempre lo mismo</s><b>Cada partido que apuntas ayuda a decidir lo siguiente.</b></div>
+      </div>
+    </div>
+
+    <div class="bl">
+      <h2>¿Es para ti?</h2>
+      <div class="quien">
+        <div><h3>Si entrenas a un equipo</h3><p>De niños, de amigos o de club. Fútbol 7, fútbol 11 o sala. No hace falta título.</p></div>
+        <div><h3>Si juegas</h3><p>Analiza tus partidos y te da sesiones cortas, según tu posición, para hacer por tu cuenta.</p></div>
+        <div><h3>Si tu hijo o tu hija juega</h3><p>Apuntas lo que ves desde la grada y sabéis qué practicar juntos.</p></div>
+      </div>
+    </div>
+
+    <div class="cien" id="oferta">
+      <h2>Solo 100 pagarán este precio</h2>
+      <div class="sitios" id="sitios" aria-hidden="true"></div>
+      <div class="pest" id="zonas"><button type="button" data-z="es" aria-pressed="true">España</button><button type="button" data-z="la" aria-pressed="false">Latinoamérica</button></div>
+      <div aria-live="polite">
+        <div class="precio"><b data-p="fund"></b><span>al año<br><span data-p="mes" style="padding:0"></span></span></div>
+        <p class="ahorro">Los demás pagarán <span data-p="anual"></span>. Te ahorras <span data-p="ahorro"></span> cada año.</p>
+        <ul>
+          <li>No te sube nunca mientras sigas.</li>
+          <li>14 días de prueba: si no te convence, te devolvemos el dinero.</li>
+          <li>Entrenos cada semana y hasta 50 análisis con IA por temporada.</li>
+          <li>Entras el 29 de diciembre, antes que nadie.</li>
+        </ul>
+        <a class="btn" href="#f">Quiero ser de los 100</a>
+        <p class="nota">Hoy no pagas nada. Precio para un equipo<span data-p="iva"></span> Si eres jugador, apúntate y te avisamos con el tuyo. Sin la oferta también se podrá pagar al mes: <span data-p="mensual"></span>.</p>
+      </div>
+    </div>
+
+    <div class="bl">
+      <h2>Lo que nos preguntan</h2>
+      <div class="faq">
+        <details><summary>¿Tengo que pagar ahora?</summary><p>No. Solo dejas tu email. El 29 de diciembre decides si entras.</p></details>
+        <details><summary>¿Apuntarme me asegura el precio?</summary><p>Te da ventaja: te avisamos antes que a nadie. El precio es para los 100 primeros que entren, así que abre el correo en cuanto te llegue.</p></details>
+        <details><summary>¿Tengo que saber de datos?</summary><p>No. Tú cuentas el partido con el dedo y la IA te lo explica con palabras normales.</p></details>
+        <details><summary>¿Hay que grabar los partidos?</summary><p>No. Ni cámaras ni chalecos. Solo tu móvil.</p></details>
+        <details><summary>¿La IA puede equivocarse?</summary><p>Sí, y con un solo partido más. Te da una pista con los datos delante. El que decide eres tú.</p></details>
+        <details><summary>¿Y si no me convence?</summary><p>Tienes 14 días. Si no es para ti, te devolvemos el dinero.</p></details>
+      </div>
+    </div>
+
+    <div class="bl">
+      <h2>El próximo partido, <span class="rojo">con ventaja</span></h2>
+      <a class="btn" href="#f">Apuntarme gratis</a>
+    </div>
   </section>
 
   <section id="hecho" class="hecho" hidden>
     <h1>Estás <span class="rojo">dentro</span></h1>
-    <p class="sub">El 29 de diciembre te llega el enlace con tu precio de fundador. Mientras, te iremos contando cómo va.</p>
-    <p class="sub" style="margin-top:24px"><b>¿Conoces a otro entrenador que lo necesite?</b></p>
+    <p class="txt">El <b>29 de diciembre</b> te llega el enlace al email, antes que a nadie.</p>
+    <p class="txt">El precio de <b data-p="mini"></b> es para los 100 primeros en entrar: ábrelo en cuanto te llegue.</p>
+    <p class="txt" style="margin-top:32px"><b>¿Conoces a otro entrenador que lo necesite?</b></p>
     <button class="btn" id="compartir" type="button">Pásaselo por WhatsApp</button>
-    <a class="btn sec" href="https://instagram.com/lavueltadeltraje" style="text-decoration:none">Volver a Instagram</a>
+    <a class="btn sec" href="https://instagram.com/lavueltadeltraje">Volver a Instagram</a>
   </section>
 
   <div class="pie">
     <details><summary>Privacidad</summary>
       <p>Responsable: Pablo Moscardó (La vuelta del traje). Contacto: lavueltadeltraje@gmail.com.</p>
-      <p>Guardamos tu email, lo que nos dices (rol, modalidad y país) y de qué vídeo vienes, solo para avisarte del lanzamiento de Traje FC y saber a quién le interesa. No lo vendemos ni lo cedemos a nadie. Los datos se guardan en una hoja de cálculo de Google. Para ver, corregir o borrar tus datos, escríbenos a <a href="mailto:lavueltadeltraje@gmail.com" style="color:#fff">lavueltadeltraje@gmail.com</a> o responde a cualquier email con «baja». También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+      <p>Guardamos tu email, lo que nos dices (si eres entrenador, jugador, padre o coordinador), la zona del precio que has visto (España o Latinoamérica), el idioma del móvil y de qué vídeo vienes, solo para avisarte del lanzamiento de Traje FC y saber a quién le interesa. No lo vendemos ni lo cedemos a nadie. Los datos se guardan en una hoja de cálculo de Google. También contamos las visitas a esta página de forma anónima y sin cookies, con Cloudflare Web Analytics, para saber cuánta gente entra. Para ver, corregir o borrar tus datos, escríbenos a <a href="mailto:lavueltadeltraje@gmail.com" style="color:#fff">lavueltadeltraje@gmail.com</a> o responde a cualquier email con «baja». También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
     </details>
     <p>Traje FC · de La vuelta del traje</p>
   </div>
 </main>
+<div class="barra" id="barra"><div><span><b data-p="mini"></b>Los 100 primeros</span><a class="btn" href="#f">Me apunto</a></div></div>
 
 <script>
 // === CONFIGURACIÓN ===
 // URL de la aplicación web de Google Apps Script (ver lista/LEEME.md). Vacía = modo prueba (no guarda nada).
 const URL_LISTA = 'https://script.google.com/macros/s/AKfycbxGPjHZfmwk_-wRi6pvZiHxGBn_oTJj9PdoW_nHNqSm3DE8iqyGPcetIc7ul5T4G3A/exec';
-// Texto de la oferta de fundador. Se cambia aquí cuando Pablo decida precio y plazas.
-const TXT_FUNDADOR = '';
+// Precios (Pablo, 19/12/2026). Se cambian solo aquí.
+const PRECIOS = {
+  es:{ fund:'24,99 €', mes:'2,08 € al mes', anual:'39,99 € al año', mensual:'5,99 €', mini:'24,99 € al año', ahorro:'15 €', iva:', IVA incluido.' },
+  la:{ fund:'14,99 $', mes:'1,25 $ al mes', anual:'24,99 $ al año', mensual:'3,99 $', mini:'14,99 $ al año', ahorro:'10 $', iva:', en dólares de EE. UU.' },
+};
 // El contador solo se enseña a partir de esta cifra (por debajo da pena).
 const MINIMO_CONTADOR = 50;
 // =====================
+const $ = id => document.getElementById(id), todos = s => document.querySelectorAll(s);
+const origen = (new URLSearchParams(location.search).get('r') || 'directo').slice(0, 40).replace(/[^\w-]/g, '');
 
-const $ = id => document.getElementById(id);
-const q = new URLSearchParams(location.search);
-const origen = (q.get('r') || 'directo').slice(0, 40).replace(/[^\w-]/g, '');
-if (TXT_FUNDADOR) $('txtFundador').textContent = TXT_FUNDADOR;
+// Dibujos: tiros del ejemplo y los 100 sitios
+todos('.pts').forEach(p => { p.innerHTML = Array.from({ length:+p.dataset.n }, (_, i) => `<i style="--n:${i}"></i>`).join(''); });
+$('sitios').innerHTML = Array.from({ length:100 }, (_, i) => `<i${i === 47 ? ' class="tuyo"' : ''}></i>`).join('');
 
-// Ejemplo grande: equipo o jugador (mismos datos que la portada de la app, prototipo/ia.js)
-const EJ = {
-  equipo:{ tit:'La IA te dice <span class="rojo">qué está fallando</span>', que:'Tiros por partido', a:5, b:11, ta:'vosotros', tb:'ellos', ve:'Os llegan el doble de lo que llegáis', en:'Defender juntos y volver rápido', pie:'Con el dibujo de cada ejercicio y lo que les tienes que decir.' },
-  jugador:{ tit:'La IA te dice <span class="rojo">qué te frena</span>', que:'Tus pases', a:14, b:12, ta:'buenos', tb:'fallados', ve:'Fallas casi la mitad de tus pases', en:'Mirar antes y jugar a dos toques', pie:'Sesiones cortas, para hacer por tu cuenta.' },
-};
-function verEjemplo(k) { const e = EJ[k]; $('tit').innerHTML = e.tit;
-  [['eQue', e.que], ['eA', e.a], ['eB', e.b], ['eTa', e.ta], ['eTb', e.tb], ['eVe', e.ve], ['eEn', e.en], ['ePie', e.pie]].forEach(([i, t]) => { $(i).textContent = t; });
-  $('eIa').style.flex = e.a; $('eIb').style.flex = e.b;
-  document.querySelectorAll('.pest button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === k)); }
-document.querySelectorAll('.pest button').forEach(b => b.addEventListener('click', () => verEjemplo(b.dataset.v)));
+// Precio y trato (vosotros/ustedes) según la zona horaria del móvil; se puede cambiar a mano
+let zonaPrecio = 'es';
+function verZona(z) { zonaPrecio = z; todos('[data-p]').forEach(e => { e.textContent = PRECIOS[z][e.dataset.p]; });
+  todos('#zonas button').forEach(b => b.setAttribute('aria-pressed', b.dataset.z === z));
+  $('eTu').textContent = z === 'la' ? 'Ustedes' : 'Vosotros'; $('eVe').textContent = z === 'la' ? 'Se cansan y dejan de salir jugando' : 'Os cansáis y dejáis de salir jugando'; }
+todos('#zonas button').forEach(b => b.addEventListener('click', () => verZona(b.dataset.z)));
+let zona = ''; try { zona = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) {}
+verZona(/^America\//.test(zona) ? 'la' : 'es');
 
-// Contador de apuntados
 if (URL_LISTA) fetch(URL_LISTA + '?accion=cuenta').then(r => r.json()).then(d => {
   if (d && d.n >= MINIMO_CONTADOR) { $('contador').textContent = `Ya somos ${d.n.toLocaleString('es')} apuntados`; $('contador').hidden = false; }
 }).catch(() => {});
 
-$('f').addEventListener('submit', async e => {
+// Formulario: primero solo el email; al tocarlo se abre el resto
+const f = $('f'), abrir = () => f.classList.add('abre');
+f.email.addEventListener('focus', abrir);
+todos('a[href="#f"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); abrir(); f.email.focus({ preventScroll:true }); scrollTo({ top:f.getBoundingClientRect().top + scrollY - 20 }); }));
+f.addEventListener('submit', async e => {
   e.preventDefault();
-  const f = e.target, err = $('error');
-  const email = f.email.value.trim().toLowerCase();
-  const rol = (f.querySelector('[name=rol]:checked') || {}).value || '';
-  const modalidad = (f.querySelector('[name=modalidad]:checked') || {}).value || '';
+  const err = $('error'), btn = $('enviar'), cerrado = !f.classList.contains('abre'); abrir();
+  const email = f.email.value.trim().toLowerCase(), rol = (f.querySelector('[name=rol]:checked') || {}).value || '';
   err.textContent = '';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err.textContent = 'Revisa el email.';
-  if (!rol) return err.textContent = 'Dinos si eres entrenador, jugador, padre o coordinador.';
-  if (!modalidad) return err.textContent = 'Elige fútbol 7, fútbol 11 o sala.';
-  if (!f.pais.value) return err.textContent = 'Elige tu país.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err.textContent = 'Escribe bien tu email.';
+  if (cerrado) return;
+  if (!rol) return err.textContent = 'Dinos qué eres: entrenador, jugador, padre o coordinador.';
   if (!$('acepto').checked) return err.textContent = 'Marca la casilla para que podamos escribirte.';
   if (f.web.value) return mostrarHecho(); // bot
-
-  const btn = $('enviar'); btn.disabled = true; btn.textContent = 'Apuntando…';
-  const datos = new URLSearchParams({ email, rol, modalidad, pais: f.pais.value, origen, idioma: navigator.language || '' });
+  btn.disabled = true; btn.textContent = 'Apuntando…';
+  const datos = new URLSearchParams({ email, rol, modalidad:'', pais:zonaPrecio === 'la' ? 'Latinoamérica (zona)' : 'España (zona)', origen, idioma:navigator.language || '' });
   try {
-    if (URL_LISTA) await fetch(URL_LISTA, { method: 'POST', mode: 'no-cors', body: datos });
+    if (URL_LISTA) await fetch(URL_LISTA, { method:'POST', mode:'no-cors', body:datos });
     else console.log('[modo prueba] no se guarda:', Object.fromEntries(datos));
-    try { localStorage.setItem('trajefc_apuntado', '1'); } catch (_) {}
     mostrarHecho();
-  } catch (_) {
-    err.textContent = 'No se ha podido apuntar. Prueba otra vez en un momento.';
-    btn.disabled = false; btn.textContent = 'Quiero entrar el primero';
-  }
+  } catch (_) { err.textContent = 'No se ha podido apuntar. Prueba otra vez en un momento.'; btn.disabled = false; btn.textContent = 'Quiero ser de los 100'; }
 });
+function mostrarHecho() { $('portada').hidden = true; $('hecho').hidden = false; $('barra').hidden = true; scrollTo(0, 0); }
 
-function mostrarHecho() { $('portada').hidden = true; $('hecho').hidden = false; scrollTo(0, 0); }
+// Barra de abajo: sale al pasar el formulario y se quita mientras se ve la oferta
+function verBarra() { const c = x => x.getBoundingClientRect(), o = c($('oferta'));
+  $('barra').classList.toggle('ve2', c(f).bottom < 0 && !(o.bottom > 0 && o.top < innerHeight)); }
+addEventListener('scroll', verBarra, { passive:true }); addEventListener('resize', verBarra);
 
 $('compartir').addEventListener('click', () => {
-  const url = location.origin + location.pathname + '?r=whatsapp';
-  const txt = `Mira esto: Traje FC analiza tus partidos con IA y te monta los entrenos, para tu equipo o para ti solo. Sale el 29 de diciembre y los primeros tienen precio de fundador 👉 ${url}`;
+  const txt = `Mira esto: Traje FC analiza tus partidos con IA, te dice qué falla y te monta el entreno. Sale el 29 de diciembre y los 100 primeros tienen precio especial 👉 ${location.origin + location.pathname}?r=whatsapp`;
   location.href = 'https://wa.me/?text=' + encodeURIComponent(txt);
 });
 </script>
