@@ -192,7 +192,7 @@ function pintar() {
   const conM = del.filter(i => i.m), suma = k => conM.reduce((t, i) => t + (i.m[k] || 0), 0);
   // Totales de la cuenta en ese día (00:00-24:00, España): todo lo que pasó ese día, salga de vídeos de hoy o de antes.
   const dd = (totales.dias || {})[sel] || {};
-  const gan = dd.seguidores != null ? dd.seguidores : seguidoresDe(sel);
+  const gan = dd.seguidores || (seguidoresDe(sel) ?? dd.seguidores);   // Meta da 0 hasta que cierra el día: mientras, cuenta propia
   const total = (v, t, cls) => { if (v == null) return; const d = dato((cls && v > 0 ? "+" : "") + num(v), null, t); if (cls) d.firstChild.classList.add(v >= 0 ? "sube" : "baja"); res.append(d); };
   if (dd.vistas != null) {
     total(dd.vistas, "vistas del día"); total(gan, "seguidores", true); total(dd.comentarios, "comentarios");
